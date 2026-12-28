@@ -8,7 +8,7 @@ Krita UI plugins and the patched Krita build used by OVX.
 2. Download this repository as a ZIP from GitHub and unpack it.
 3. Close Krita. In the unpacked folder run:
 
-```sh
+```bash
 bash install.sh
 ```
 
@@ -30,7 +30,7 @@ the brush preview, and how to uninstall everything.
 
 | Part | What it gives you |
 | --- | --- |
-| `canvasstudio/` | Main Krita plugin: compact surfaces, bars, brush panel, layer tools, lasso fill/erase, colour drop, smart shape, reference window and preset editing. |
+| `canvasstudio/` | Main Krita plugin: compact surfaces, bars, brush panel, layer tools, LassoFill brush switching, colour drop, smart shape, reference window and preset editing. |
 | `chromacraft-krita/` | Colour plugin: ChromaCraft palettes, harmonies and the OmniColor material engine. |
 | `krita-shell-ui/` | Shell UI plugin for the Krita window and toolbars. |
 | `krita-ibis/` | Patched Krita C++ files and build scripts for the brush stroke preview cache and UI changes, plus the ibis UI plugin and docs. |
