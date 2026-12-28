@@ -118,9 +118,10 @@ class _LassoOverlay(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(_ANTIALIAS, True)
         path = QPainterPath()
-        path.moveTo(self._points[0])
+        first = self._points[0]
+        path.moveTo(QPointF(first[0], first[1]))
         for point in self._points[1:]:
-            path.lineTo(point)
+            path.lineTo(QPointF(point[0], point[1]))
         path.closeSubpath()
         if self._mode == "erase":
             fill = QColor(255, 255, 255, 110)
