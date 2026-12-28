@@ -65,8 +65,10 @@ Then tick the three plugins in the Python Plugin Manager and restart Krita.
 
 - **Canvas Studio:** the main controls bar, toolbox and brush panel appear on
   the Krita window after a document is open. Use the **Lasso** button and its
-  Lasso Fill / Lasso Erase rows to switch to the LassoFill brush, in brush mode
-  or eraser mode. Colour drop and smart shape are in the floating brush panel.
+  Lasso Fill / Lasso Erase rows to turn on the lasso tool: Fill fills the lasso
+  with the foreground colour, Erase clears it solidly. It does not change your
+  brush or load a brush preset. Colour drop and smart shape are in the floating
+  brush panel.
 - **ChromaCraft:** click **Colour** on the Canvas Studio bar. In the panel tab
   bar click the **+** button (tooltip `Open ChromaCraft`). ChromaCraft needs
   Canvas Studio.

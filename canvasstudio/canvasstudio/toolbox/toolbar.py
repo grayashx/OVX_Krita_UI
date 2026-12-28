@@ -749,8 +749,8 @@ class ToolboxBar(FloatingSurface):
                         pinned=True):
         """The Lasso button's list: Lasso Fill and Lasso Erase.
 
-        Both rows pick the LassoFill brush preset: Lasso Fill in brush mode,
-        Lasso Erase in eraser mode.
+        Both rows switch on the plugin lasso tool: Lasso Fill fills with the
+        foreground colour, Lasso Erase clears solidly. No brush preset is used.
         """
         controls = self.peer
         icon = (controls.default_button_icon("lasso")

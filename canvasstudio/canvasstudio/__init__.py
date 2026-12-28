@@ -27,6 +27,7 @@ class CanvasStudio:
         self.brush_editor = None
         self.colour_drop = None
         self._shape_filter = None
+        self.lasso_filter = None
         self._sessions = {}
         self._tools_ready = False
         self._timer = QTimer()
@@ -135,11 +136,14 @@ class CanvasStudio:
         if not self._tools_ready:
             from .brush.colour_drop import ColourDropFilter
             from .brush.shape import ShapeFilter
+            from .brush.lasso import LassoFilter
 
             self.colour_drop = ColourDropFilter(self)
             self.colour_drop.install()
             self._shape_filter = ShapeFilter(self)
             self._shape_filter.install()
+            self.lasso_filter = LassoFilter(self)
+            self.lasso_filter.install()
             self._tools_ready = True
             try:
                 from PyQt6.QtWidgets import QApplication
@@ -151,6 +155,19 @@ class CanvasStudio:
                     app.aboutToQuit.connect(self.shutdown)
                 except Exception:
                     pass
+    def lasso_active(self):
+        """True while Lasso Fill or Lasso Erase is on in any window."""
+        for session in list(self._sessions.values()):
+            controls = session.get("controls")
+            if controls is None:
+                continue
+            try:
+                if controls._lasso_state() is not None:
+                    return True
+            except Exception:
+                continue
+        return False
+
     def _drop_session(self, qwindow):
         session = self._sessions.pop(qwindow, None)
         if session is None:
@@ -315,7 +332,7 @@ class CanvasStudio:
             self._hide_session(session)
 
     def shutdown(self):
-        for attr in ("_shape_filter", "colour_drop"):
+        for attr in ("_shape_filter", "colour_drop", "lasso_filter"):
             tool = getattr(self, attr, None)
             if tool is not None:
                 try:

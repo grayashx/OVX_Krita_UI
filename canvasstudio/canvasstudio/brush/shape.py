@@ -189,6 +189,13 @@ class ShapeFilter(QObject):
 
     # -------------------------------------------------------------- helpers
     def _is_brush_tool(self):
+        checker = getattr(self.controller, "lasso_active", None)
+        if checker is not None:
+            try:
+                if checker():
+                    return False
+            except Exception:
+                pass
         view = bridge.view()
         if view is None:
             return False
