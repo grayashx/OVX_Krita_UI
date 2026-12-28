@@ -70,7 +70,7 @@ untouched; probe enabled with `CANVASSTUDIO_CAPTURE=1`.
 | Startup visibility | on Krita's start screen, with no document, all three surfaces are hidden (`visible=[False, False, False]`); they appear when a document opens |
 | Inventory | 37 tools in the 7 native panels: main 5, shape 10, transform 3, fill 6, view 3, select 8, navigation 2 |
 | Group rows | 7 rows, 32×30 each, icon only (no text), every icon non-null; the group name is the tooltip; Undo and Redo rows follow them at y=246 and y=280 (toolbox 44×314) |
-| Control icons | all eight non-null: toolbox freehand/eraser, colour `theme:color-picker`, layers `theme:dialog-layers`, native fill and transform group icons, lasso `edit-select-lasso`, reference `theme:insert-image`; Undo/Redo live in the toolbox bar with `action:edit_undo` / `action:edit_redo` |
+| Control icons | all eight non-null: toolbox freehand/eraser, colour `theme:color-picker`, layers `theme:dialog-layers`, native fill and transform group icons, lasso `edit-select-lasso`, reference `theme:insert-image`; Undo/Redo live in the toolbox bar with `action:edit_undo` / `action:edit_redo`; Lasso Fill and Lasso Erase activate the LassoFill brush preset (Fill in brush mode, Erase in eraser mode) |
 | Docker adoption | one panel per role, linked dockers as its tabs: Brush Presets, Wide Gamut Color Selector + Palette, Layers; 4 dockers in 3 panels; Brush Preset History is not included |
 | Colour tabs (live clone) | `color tabs=['Wide Gamut Color Selector', 'Palette']` |
 | Fill and Transform | moved from the toolbox strip to the main controls bar; tool buttons like the toolbox groups: hovering opens their native tool lists (`Color Sampler, Gradient Tool, Smart Patch Tool, Enclose and Fill Tool, Colorize Mask Tool, Fill Tool`; `Crop Tool, Move Tool, Transform Tool`), leaving hides them, clicking the group turns its active tool off and clicking again toggles the list; only tool buttons open on hover, the other bar buttons are click-driven |
@@ -89,7 +89,7 @@ untouched; probe enabled with `CANVASSTUDIO_CAPTURE=1`.
 | Painting opacity | set 0.42, readback 0.42 |
 | Brush bar fields | Size and Opacity sliders only; rotation is not shown |
 | Eraser mode | False → True, restored |
-| Undo/redo | buttons live in the toolbox bar under the 7 group rows, icons from `edit_undo` / `edit_redo`, enabled state synced from both actions |
+| Undo/redo | buttons live in the toolbox bar under the 7 group rows, icons from `edit_undo` / `edit_redo`, enabled state synced from both actions; the pair follows its bar's orientation (side by side when horizontal, stacked when vertical) wherever it is placed |
 | Snap area | each bar's `workspace_area()` is the real visible `KisOpenGLCanvas2` widget (`KisCanvas2` fallback), `(0, 122, 1366, 646)`, not the screen area `(0, 20, 1366, 748)`; all three bars report `area_is_workspace=True` |
 | Snap top/bottom | horizontal; top edge lands at `y=132` (workspace top + 10), bottom edge at workspace bottom − height − 10 + 1; all inside the workspace |
 | Snap left/right | vertical; left edge at `x=10`, right edge at workspace right − width − 10 + 1; all inside the workspace |
@@ -309,8 +309,8 @@ The measurement probe is **not part of the package**. No probe code or test
 module is installed with the plugin; the measurements above were recorded from
 isolated test runs with a separate test plugin, so an installed plugin carries
 only product code. The installed plugin was also checked live for colour drop
-(RGBA8, RGBA16, GRAYA8, GRAYA16, CMYKA8), lasso vector refusal, group
-fill/erase, lasso canvas clipping, and the reference board.
+(RGBA8, RGBA16, GRAYA8, GRAYA16, CMYKA8), group fill/erase, and the
+reference board.
 
 ## Why the test Krita never opened the document passed on the command line
 

@@ -749,11 +749,10 @@ class ToolboxBar(FloatingSurface):
                         pinned=True):
         """The Lasso button's list: Lasso Fill and Lasso Erase.
 
-        Same flyout rows as a tool group, driven by the controls bar's
-        LassoFilter instead of native tool actions.
+        Both rows pick the LassoFill brush preset: Lasso Fill in brush mode,
+        Lasso Erase in eraser mode.
         """
         controls = self.peer
-        lasso = getattr(controls, "lasso", None) if controls is not None else None
         icon = (controls.default_button_icon("lasso")
                 if controls is not None else QIcon())
         if icon is None:
@@ -763,7 +762,12 @@ class ToolboxBar(FloatingSurface):
         self._open_category = "lasso"
         self._flyout_owner = button
         self.flyout.set_appearance_kind(kind, host=surface)
-        current = getattr(lasso, "mode", None) if lasso is not None else None
+        current = None
+        if controls is not None:
+            try:
+                current = controls._lasso_state()
+            except Exception:
+                current = None
         rows = []
         for mode, label in (("fill", "Lasso Fill"), ("erase", "Lasso Erase")):
             rows.append(_FlyoutRow("lasso:" + mode, label, icon,
@@ -790,14 +794,17 @@ class ToolboxBar(FloatingSurface):
         Fill / Erase list.
         """
         controls = self.peer
-        lasso = getattr(controls, "lasso", None) if controls is not None else None
-        if lasso is not None and getattr(lasso, "mode", None) is not None:
-            lasso.set_mode(None)
-            if controls is not None:
-                try:
-                    controls._sync_lasso_button()
-                except Exception:
-                    pass
+        state = None
+        if controls is not None:
+            try:
+                state = controls._lasso_state()
+            except Exception:
+                state = None
+        if state is not None:
+            try:
+                controls._pick_lasso(state)
+            except Exception:
+                pass
             self.flyout.hide()
             return
         if (self.flyout.isVisible() and self._open_category == "lasso"

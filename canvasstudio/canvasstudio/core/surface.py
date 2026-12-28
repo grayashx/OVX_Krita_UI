@@ -485,6 +485,11 @@ class FloatingSurface(QWidget):
         # surface would stay tall/skinny after snapping to a horizontal edge.
         self.body_layout.invalidate()
         self.body_layout.activate()
+        try:
+            from . import bar_settings
+            bar_settings.sync_history_direction(self)
+        except Exception:
+            pass
         self.updateGeometry()
         self.update()
 

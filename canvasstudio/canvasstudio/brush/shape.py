@@ -256,9 +256,6 @@ class ShapeFilter(QObject):
             kind = event.type()
         except Exception:
             return False
-        lasso = getattr(self.controller, "lasso", None)
-        if lasso is not None and getattr(lasso, "mode", None):
-            return False
         types = _Types()
         if kind == types.key_press and self._press is not None:
             if event.key() == types.key_escape:

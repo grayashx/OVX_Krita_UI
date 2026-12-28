@@ -22,7 +22,7 @@ Restart Krita; the three surfaces attach to the active window. Log:
 | Surface | Contents |
 |---|---|
 | Toolbox | The live tool groups as a strip of icons only: Main, Shape, View, Select, Navigation and Mirror, followed by Undo and Redo. Fill and Transform moved to the main controls bar. The group name is the row's tooltip. Hovering or clicking a row opens that group's tool list, one row per tool: native icon with the tool name beside it. Mirror opens Krita's Horizontal Mirror Tool and Vertical Mirror Tool. |
-| Main controls | Eight icon buttons: Brush, Colour, Layers, Fill, Transform, Lasso, Reference, Brush/Eraser. Brush opens the Brush Presets docker in one pinned panel, Colour opens Wide Gamut Color Selector + Palette as tabs of one panel, Layers opens the Layers docker. Fill and Transform are tool buttons: hovering shows their native tool list, leaving hides it, and clicking the group turns its active tool off again. The Lasso button turns Lasso fill/erase on and off. The other buttons work on click. Reference and Brush/Eraser are on/off controls and show their state: an on control is filled with the accent colour and keeps its frame. |
+| Main controls | Eight icon buttons: Brush, Colour, Layers, Fill, Transform, Lasso, Reference, Brush/Eraser. Brush opens the Brush Presets docker in one pinned panel, Colour opens Wide Gamut Color Selector + Palette as tabs of one panel, Layers opens the Layers docker. Fill and Transform are tool buttons: hovering shows their native tool list, leaving hides it, and clicking the group turns its active tool off again. The Lasso button lists Lasso Fill and Lasso Erase: both pick the LassoFill brush preset, Fill in brush mode and Erase in eraser mode. Picking the active row again puts the previous brush back. The other buttons work on click. Reference and Brush/Eraser are on/off controls and show their state: an on control is filled with the accent colour and keeps its frame. |
 | Brush editor | A floating brush bar and colour-dot colour picker: a colour dot, brush and eraser buttons, two hand-painted slider tracks (Size and Opacity) with saved notches, a modify handle to drag the bar, and Undo/Redo. Tapping or dragging a track opens a panel with the field name and percentage, a live brush shape at the current size (or opacity) and notch buttons to save or remove the value. Across a bar the tracks lie horizontally; on a side edge they stand vertically with rotated labels. Each slider is painted as a rounded pill track with a clipped pill fill and its own rounded handle. Icon colour tints the fill and labels, while the handle uses a contrasting shade of that colour so it stays easy to see against the track. |
 
 The surfaces appear when a document exists: they are hidden on Krita's start
@@ -202,7 +202,9 @@ enabled:
   `edit-select-lasso`, reference from `theme:insert-image`. They sit in the
   one existing bar, in this order: brush, colour, layers, fill, transform,
   lasso, reference, mode. Undo and Redo show `action:edit_undo` /
-  `action:edit_redo` in the toolbox bar with the group icons.
+  `action:edit_redo` in the toolbox bar with the group icons. The pair
+  follows its bar's orientation: side by side on a horizontal bar and
+  stacked on a vertical bar.
 - All 7 tool lists open with exactly their own tools, all enabled, sized to
   their own content (e.g. Shape 10 tools / 188×330, Navigation 2 / 126×74).
 - Pinned panels: `movable=False`, docker title-bar height 0, features
@@ -272,7 +274,7 @@ canvasstudio/
     core/                     bridge, floating surface, dockers, icons, appearance, bar settings, preset edit, log
     toolbox/                  inventory discovery, group strip with undo/redo, tool list
     controls/                 eight-control bar, pinned docker panel, ChromaCraft + button
-    brush/                    floating brush editor, colour drop, smart shape, lasso fill/erase
+    brush/                    floating brush editor, colour drop, smart shape
     layers/                   one-button clipping menu inside the Layers docker
     reference/                floating reference board
 ```

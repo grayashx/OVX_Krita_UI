@@ -26,7 +26,6 @@ class CanvasStudio:
         self.controls = None
         self.brush_editor = None
         self.colour_drop = None
-        self.lasso = None
         self._shape_filter = None
         self._sessions = {}
         self._tools_ready = False
@@ -136,10 +135,7 @@ class CanvasStudio:
         if not self._tools_ready:
             from .brush.colour_drop import ColourDropFilter
             from .brush.shape import ShapeFilter
-            from .brush.lasso import LassoFilter
 
-            self.lasso = LassoFilter(self)
-            self.lasso.install()
             self.colour_drop = ColourDropFilter(self)
             self.colour_drop.install()
             self._shape_filter = ShapeFilter(self)
@@ -155,11 +151,6 @@ class CanvasStudio:
                     app.aboutToQuit.connect(self.shutdown)
                 except Exception:
                     pass
-        try:
-            controls.lasso = self.lasso
-        except Exception:
-            pass
-
     def _drop_session(self, qwindow):
         session = self._sessions.pop(qwindow, None)
         if session is None:
@@ -324,7 +315,7 @@ class CanvasStudio:
             self._hide_session(session)
 
     def shutdown(self):
-        for attr in ("_shape_filter", "colour_drop", "lasso"):
+        for attr in ("_shape_filter", "colour_drop"):
             tool = getattr(self, attr, None)
             if tool is not None:
                 try:

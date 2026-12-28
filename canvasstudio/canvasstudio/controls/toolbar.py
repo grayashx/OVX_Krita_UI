@@ -21,7 +21,10 @@ from ..core.surface import FloatingSurface
 from ..style import STYLE
 from ..toolbox import inventory
 
+from krita import Krita
+
 _LEFT = getattr(Qt, "MouseButton", Qt).LeftButton
+LASSO_PRESET = "lassofill"
 
 BUTTON = 32
 ICON = 20
@@ -409,14 +412,104 @@ class MainControls(FloatingSurface):
             self._set_mode_icon(not current)
 
     # ----------------------------------------------------------------- lasso
+    @staticmethod
+    def _lasso_presets():
+        """Every installed copy of the LassoFill brush preset."""
+        try:
+            resources = Krita.instance().resources("preset")
+        except Exception:
+            return []
+        items = (list(resources.values()) if hasattr(resources, "values")
+                 else list(resources))
+        found = []
+        for item in items:
+            try:
+                name = (item.name() or "").lower()
+                filename = (item.filename() or "").lower()
+            except Exception:
+                continue
+            if (filename in (LASSO_PRESET + ".kpp", LASSO_PRESET)
+                    or name == LASSO_PRESET):
+                found.append(item)
+        return found
+
+    @classmethod
+    def _lasso_preset(cls):
+        presets = cls._lasso_presets()
+        for item in presets:
+            try:
+                if (item.filename() or "").lower().startswith(LASSO_PRESET):
+                    return item
+            except Exception:
+                continue
+        return presets[0] if presets else None
+
+    @classmethod
+    def _lasso_state(cls):
+        """'fill' or 'erase' when the LassoFill brush is active, else None."""
+        view = bridge.view()
+        if view is None:
+            return None
+        try:
+            preset = view.currentBrushPreset()
+            if preset is None:
+                return None
+            name = (preset.name() or "").lower()
+            filename = (preset.filename() or "").lower()
+        except Exception:
+            return None
+        if not (name == LASSO_PRESET
+                or filename in (LASSO_PRESET + ".kpp", LASSO_PRESET)
+                or filename.startswith(LASSO_PRESET + ".")):
+            return None
+        return "erase" if bridge.eraser_mode() else "fill"
+
+    def _leave_lasso(self):
+        """Put the brush and eraser state back from before LassoFill."""
+        view = bridge.view()
+        prior = getattr(self, "_prior_lasso_preset", None)
+        if view is not None and prior is not None:
+            try:
+                view.setCurrentBrushPreset(prior)
+            except Exception:
+                pass
+        prior_eraser = getattr(self, "_prior_lasso_eraser", False)
+        bridge.set_eraser_mode(prior_eraser)
+        self._prior_lasso_preset = None
+        self._prior_lasso_eraser = False
+
     def _pick_lasso(self, mode):
-        """Pick Lasso Fill or Lasso Erase; picking the active one turns it off."""
-        lasso = getattr(self, "lasso", None)
-        if lasso is None:
-            log("lasso pick %s ignored: no lasso filter" % mode)
+        """Pick Lasso Fill or Lasso Erase; picking the active one turns it off.
+
+        Both choices activate the LassoFill brush preset. Lasso Fill leaves
+        eraser mode off; Lasso Erase turns eraser mode on.
+        """
+        current = self._lasso_state()
+        if current == mode:
+            self._leave_lasso()
+            self._sync_lasso_button()
             return
-        chosen = None if getattr(lasso, "mode", None) == mode else mode
-        lasso.set_mode(chosen)
+        preset = self._lasso_preset()
+        view = bridge.view()
+        if preset is None or view is None:
+            log("lasso pick %s ignored: no LassoFill preset" % mode)
+            return
+        if current is None:
+            try:
+                self._prior_lasso_preset = view.currentBrushPreset()
+            except Exception:
+                self._prior_lasso_preset = None
+            self._prior_lasso_eraser = bool(bridge.eraser_mode())
+        try:
+            bridge.trigger("KritaShape/KisToolBrush")
+        except Exception:
+            pass
+        try:
+            view.setCurrentBrushPreset(preset)
+        except Exception:
+            log("lasso pick %s failed to set the brush preset" % mode)
+            return
+        bridge.set_eraser_mode(mode == "erase")
         self._sync_lasso_button()
 
     def _sync_lasso_button(self):
@@ -424,8 +517,7 @@ class MainControls(FloatingSurface):
         button = self.buttons.get("lasso")
         if button is None:
             return
-        lasso = getattr(self, "lasso", None)
-        mode = getattr(lasso, "mode", None) if lasso is not None else None
+        mode = self._lasso_state()
         button.setChecked(mode in ("fill", "erase"))
         if mode == "fill":
             button.setToolTip("Lasso Fill is on \u2014 click for Lasso options")
@@ -657,8 +749,7 @@ class MainControls(FloatingSurface):
                     if not isinstance(surface, FloatingSurface):
                         surface = self
                     if role == "lasso":
-                        lasso = getattr(self, "lasso", None)
-                        if lasso is None or getattr(lasso, "mode", None) is None:
+                        if self._lasso_state() is None:
                             # No lasso mode is on: hovering lists the two
                             # modes. While one is on, hovering does nothing;
                             # a click on the Lasso icon turns it off.

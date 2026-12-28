@@ -7,7 +7,7 @@ Python plugins and how to get the patched Krita build for the brush preview.
 
 | Part | What it gives you |
 | --- | --- |
-| `canvasstudio/` | Canvas Studio plugin: compact bars and panels, lasso fill/erase, colour drop, smart shape, reference window, preset editing and the floating brush editor. |
+| `canvasstudio/` | Canvas Studio plugin: compact bars and panels, colour drop, smart shape, reference window, preset editing and the floating brush editor. |
 | `chromacraft-krita/` | ChromaCraft and OmniColor colour plugin. |
 | `krita-shell-ui/` | Shell UI plugin for the window layout and toolbars. |
 | `krita-ibis/` | Patched Krita source files, build scripts and the ibis UI plugin. The patched Krita source files add the full-width brush stroke preview layout. |
@@ -64,9 +64,9 @@ Then tick the three plugins in the Python Plugin Manager and restart Krita.
 ## 2. Turn on the features
 
 - **Canvas Studio:** the main controls bar, toolbox and brush panel appear on
-  the Krita window after a document is open. Use the **Lasso** button to turn
-  lasso fill/erase on and off. Colour drop and smart shape are in the floating
-  brush panel.
+  the Krita window after a document is open. Use the **Lasso** button and its
+  Lasso Fill / Lasso Erase rows to switch to the LassoFill brush, in brush mode
+  or eraser mode. Colour drop and smart shape are in the floating brush panel.
 - **ChromaCraft:** click **Colour** on the Canvas Studio bar. In the panel tab
   bar click the **+** button (tooltip `Open ChromaCraft`). ChromaCraft needs
   Canvas Studio.
