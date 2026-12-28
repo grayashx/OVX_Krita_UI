@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=canvasstudio
+Name=Canvas Studio
+Name[en]=Canvas Studio
+Comment=Icon-only toolbox, main controls and floating brush editor over Krita
+Comment[en]=Icon-only toolbox, main controls and floating brush editor over Krita

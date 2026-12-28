@@ -1,0 +1,4 @@
+- DOCK AnimationCurvesDocker title='Animation Curves' visible=False hidden=True floating=False geo=0,0,640,480 tabs=[] style=0 tbvis=False
+- DOCK TimelineDocker title='Animation Timeline' visible=False hidden=True floating=False geo=0,0,640,480 tabs=[] style=0 tbvis=False
++ DOCK AnimationCurvesDocker title='Animation Curves' visible=False hidden=True floating=False geo=0,0,1359,480 tabs=[] style=0 tbvis=False
++ DOCK TimelineDocker title='Animation Timeline' visible=False hidden=True floating=False geo=0,0,961,480 tabs=[] style=0 tbvis=False

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=shellui
+X-Python-2-Compatible=false
+Name=Shell UI
+Comment=Toggleable shell layout for existing Krita dockers, toolbars and status bar

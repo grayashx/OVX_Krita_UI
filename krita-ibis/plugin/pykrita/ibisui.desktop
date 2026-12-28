@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=ibisui
+Name=ibis UI panels
+Name[en]=ibis UI panels
+Comment=ibisPaint-style quick access and tool grid dockers for Krita

@@ -1,0 +1,2325 @@
+IMPORT OK
+=== KRITA DISCOVERY ===
+krita_version=6.0.4.1
+python=3.15.2 (3.15.2-1.fc45.x86_64, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]
+pyqt=6.11.0 qt=6.11.2
+app_version=6.0.4.1
+activeWindow=<PyKrita.krita.Window object at 0x7fd48d088e10>
+documents=1 windows=1
+activeView=<PyKrita.krita.View object at 0x7fd47fb0d9f0>
+windowVisible=True
+qwindow via Window.qwindow() = <PyQt6.QtWidgets.QMainWindow object at 0x7fd48d08bf70>
+--- MAIN WINDOW ---
+class=KisMainWindow objectName='MainWindow#1'
+title=' [Not Saved] [*]'
+geometry=0,48 1366x720 size=1366x720
+windowState=['WindowMaximized']
+dockNestingEnabled=True
+tabPosition={'LeftDockWidgetArea': 'North', 'RightDockWidgetArea': 'North', 'TopDockWidgetArea': 'North', 'BottomDockWidgetArea': 'North'} tabShape=Rounded
+centralWidget=QStackedWidget objectName=''
+centralWidget_size=1366x646
+centralWidget_children=["QScrollArea objectName=''", "QWidget objectName='qt_scrollarea_viewport'", "KisWelcomePageWidget objectName='KisWelcomePage'", "QFrame objectName='dropAreaIndicator'", "QWidget objectName='widgetCenter'", "QLabel objectName='startTitleLabel'", "QPushButton objectName='devBuildIcon'", "QLabel objectName='devBuildLabel'", "QToolButton objectName='newFileLink'", "QLabel objectName='newFileLinkShortcut'", "QToolButton objectName='openFileLink'", "QLabel objectName='openFileShortcut'", "QLabel objectName='helpTitleLabel'", "QPushButton objectName='userManualIcon'", "QLabel objectName='manualLink'", "QPushButton objectName='supportKritaIcon'", "QLabel objectName='supportKritaLink'", "QPushButton objectName='kdeIcon'", "QLabel objectName='poweredByKDELink'", "QPushButton objectName='sourceCodeIcon'", "QLabel objectName='sourceCodeLink'", "QPushButton objectName='gettingStartedIcon'", "QLabel objectName='gettingStartedLink'", "QPushButton objectName='userCommunityIcon'", "QLabel objectName='userCommunityLink'", "QPushButton objectName='kritaWebsiteIcon'", "QLabel objectName='kritaWebsiteLink'", "QWidget objectName='widgetRecentImagesColumn'", "QLabel objectName='recentDocumentsLabel'", "QPushButton objectName='clearRecentFilesLink'"]
+--- MENU BAR ---
+menuBar=QMenuBar objectName='' visible=True
+  MENU text='&File' objectName='file' menu=QMenu objectName='file'
+    ITEM text='&New...' objectName='file_new' sep=False enabled=True
+    ITEM text='&Open...' objectName='file_open' sep=False enabled=True
+    ITEM text='Open &Recent' objectName='file_open_recent' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Save' objectName='file_save' sep=False enabled=True
+    ITEM text='Save &As...' objectName='file_save_as' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Sessions...' objectName='file_sessions' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Open ex&isting Document as Untitled Document...' objectName='file_import_file' sep=False enabled=True
+    ITEM text='E&xport...' objectName='file_export_file' sep=False enabled=True
+    ITEM text='Export Advanced...' objectName='file_export_advanced' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Import animation frames...' objectName='file_import_animation' sep=False enabled=True
+    ITEM text='Import video animation...' objectName='file_import_video_animation' sep=False enabled=True
+    ITEM text='&Render Animation...' objectName='render_animation' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Save Incremental &Version' objectName='save_incremental_version' sep=False enabled=True
+    ITEM text='Save Incremental &Backup' objectName='save_incremental_backup' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Create Template From Image...' objectName='create_template' sep=False enabled=True
+    ITEM text='Create Copy &From Current Image' objectName='create_copy' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Document Information' objectName='file_documentinfo' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='C&lose' objectName='file_close' sep=False enabled=True
+    ITEM text='&Close All' objectName='file_close_all' sep=False enabled=True
+    ITEM text='&Quit' objectName='file_quit' sep=False enabled=True
+  MENU text='&Edit' objectName='edit' menu=QMenu objectName='edit'
+    ITEM text='Undo ' objectName='edit_undo' sep=False enabled=True
+    ITEM text='Redo ' objectName='edit_redo' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Cu&t' objectName='edit_cut' sep=False enabled=True
+    ITEM text='&Copy' objectName='edit_copy' sep=False enabled=True
+    ITEM text='Cut (&sharp)' objectName='cut_sharp' sep=False enabled=False
+    ITEM text='C&opy (sharp)' objectName='copy_sharp' sep=False enabled=False
+    ITEM text='Copy &merged' objectName='copy_merged' sep=False enabled=False
+    ITEM text='Copy Layer Style' objectName='copy_layer_style' sep=False enabled=True
+    ITEM text='&Paste' objectName='edit_paste' sep=False enabled=True
+    ITEM text='Paste at Cursor' objectName='paste_at' sep=False enabled=False
+    ITEM text='Paste into Active Layer' objectName='paste_into' sep=False enabled=False
+    ITEM text='Paste into &New Image' objectName='paste_new' sep=False enabled=True
+    ITEM text='Paste as R&eference Image' objectName='paste_as_reference' sep=False enabled=True
+    ITEM text='Paste Shape Style' objectName='paste_shape_style' sep=False enabled=False
+    ITEM text='Paste Layer Style' objectName='paste_layer_style' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='C&lear' objectName='clear' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Fill with Foreground Color' objectName='fill_selection_foreground_color' sep=False enabled=True
+    ITEM text='Fill &with Background Color' objectName='fill_selection_background_color' sep=False enabled=True
+    ITEM text='F&ill with Pattern' objectName='fill_selection_pattern' sep=False enabled=True
+    ITEM text='Fill Special' objectName='fill_special' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Stro&ke selected shapes' objectName='stroke_shapes' sep=False enabled=False
+    ITEM text='Stroke Selec&tion...' objectName='stroke_selection' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Sample Screen Color' objectName='sample_screen_color' sep=False enabled=True
+    ITEM text='&Sample Screen Color (Sample Real Canvas)' objectName='sample_screen_color_real_canvas' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+  MENU text='&View' objectName='view' menu=QMenu objectName='view'
+    ITEM text='&Show Canvas Only' objectName='view_show_canvas_only' sep=False enabled=True
+    ITEM text='F&ull Screen Mode' objectName='fullscreen' sep=False enabled=True
+    ITEM text='Detach Canvas' objectName='view_detached_canvas' sep=False enabled=True
+    ITEM text='&Wrap Around Mode' objectName='wrap_around_mode' sep=False enabled=True
+    ITEM text='Wrap Around Mode Direction' objectName='wrap_around_mode_direction' sep=False enabled=True
+    ITEM text='&Instant Preview Mode' objectName='level_of_detail_mode' sep=False enabled=True
+    ITEM text='Soft Proofing' objectName='softProof' sep=False enabled=True
+    ITEM text='Out of Gamut Warnings' objectName='gamutCheck' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Zoom, Rotate, and Mirror' objectName='ZoomRotateMirror' sep=False enabled=True
+    ITEM text='View Print Size' objectName='view_print_size' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Show &Rulers' objectName='view_ruler' sep=False enabled=True
+    ITEM text='Rulers Track Pointer' objectName='rulers_track_mouse' sep=False enabled=True
+    ITEM text='Show Guides' objectName='view_show_guides' sep=False enabled=True
+    ITEM text='Lock Guides' objectName='view_lock_guides' sep=False enabled=True
+    ITEM text='Show Status &Bar' objectName='showStatusBar' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Show &Grid' objectName='view_grid' sep=False enabled=True
+    ITEM text='Show Pixel Grid' objectName='view_pixel_grid' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Snap To' objectName='SnapTo' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='S&how Painting Assistants' objectName='view_toggle_painting_assistants' sep=False enabled=True
+    ITEM text='Show &Assistant Previews' objectName='view_toggle_assistant_previews' sep=False enabled=True
+    ITEM text='S&how Reference Images' objectName='view_toggle_reference_images' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+  MENU text='&Image' objectName='Image' menu=QMenu objectName='Image'
+    ITEM text='&Properties...' objectName='image_properties' sep=False enabled=True
+    ITEM text='&Image Background Color and Transparency...' objectName='image_color' sep=False enabled=True
+    ITEM text='&Convert Image Color Space...' objectName='imagecolorspaceconversion' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Trim to Image Size' objectName='trim_to_image' sep=False enabled=True
+    ITEM text='Trim to Current &Layer' objectName='resizeimagetolayer' sep=False enabled=True
+    ITEM text='Trim to S&election' objectName='resizeimagetoselection' sep=False enabled=False
+    ITEM text='Purge Unused Image Data' objectName='purge_unused_image_data' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Rotate' objectName='Rotate' sep=False enabled=True
+    ITEM text='&Shear Image...' objectName='shearimage' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Mirror Image Horizontally' objectName='mirrorImageHorizontal' sep=False enabled=True
+    ITEM text='Mirror Image &Vertically' objectName='mirrorImageVertical' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Scale Image To &New Size...' objectName='imagesize' sep=False enabled=True
+    ITEM text='&Offset Image...' objectName='offsetimage' sep=False enabled=True
+    ITEM text='R&esize Canvas...' objectName='canvassize' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Im&age Split ' objectName='imagesplit' sep=False enabled=True
+    ITEM text='Wavelet Decompose ...' objectName='waveletdecompose' sep=False enabled=True
+    ITEM text='Separate Ima&ge...' objectName='separate' sep=False enabled=True
+  MENU text='&Layer' objectName='Layer' menu=QMenu objectName='Layer'
+    ITEM text='Cut Layer' objectName='cut_layer_clipboard' sep=False enabled=True
+    ITEM text='Copy Layer' objectName='copy_layer_clipboard' sep=False enabled=True
+    ITEM text='Paste Layer' objectName='paste_layer_from_clipboard' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&New' objectName='LayerNew' sep=False enabled=True
+    ITEM text='&Import/Export' objectName='LayerImportExport' sep=False enabled=True
+    ITEM text='&Convert' objectName='LayerConvert' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Select' objectName='LayerSelect' sep=False enabled=True
+    ITEM text='&Group' objectName='LayerGroup' sep=False enabled=True
+    ITEM text='&Transform' objectName='LayerTransform' sep=False enabled=True
+    ITEM text='Transform &All Layers' objectName='LayerTransformAll' sep=False enabled=True
+    ITEM text='S&plit' objectName='LayerSplitAlpha' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Edit metadata...' objectName='EditLayerMetaData' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Merge with Layer Below' objectName='merge_layer' sep=False enabled=True
+    ITEM text='&Flatten Layer' objectName='flatten_layer' sep=False enabled=True
+    ITEM text='Flatten ima&ge' objectName='flatten_image' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='La&yer Style...' objectName='layer_style' sep=False enabled=True
+  MENU text='&Select' objectName='Select' menu=QMenu objectName='Select'
+    ITEM text='Select &All' objectName='select_all' sep=False enabled=True
+    ITEM text='&Deselect' objectName='deselect' sep=False enabled=False
+    ITEM text='&Reselect' objectName='reselect' sep=False enabled=False
+    ITEM text='&Invert Selection' objectName='invert_selection' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Edit Selection' objectName='edit_selection' sep=False enabled=False
+    ITEM text='&Convert to Vector Selection' objectName='convert_to_vector_selection' sep=False enabled=False
+    ITEM text='&Convert to Raster Selection' objectName='convert_to_raster_selection' sep=False enabled=False
+    ITEM text='Convert Shapes to &Vector Selection' objectName='convert_shapes_to_vector_selection' sep=False enabled=False
+    ITEM text='Convert &to Shape' objectName='convert_selection_to_shape' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Dis&play Selection' objectName='toggle_display_selection' sep=False enabled=True
+    ITEM text='&Show Global Selection Mask' objectName='show-global-selection-mask' sep=False enabled=True
+    ITEM text='Sca&le...' objectName='selectionscale' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='S&elect from Color Range...' objectName='colorrange' sep=False enabled=True
+    ITEM text='Select &Opaque' objectName='selectopaquemenu' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Feather Selection...' objectName='featherselection' sep=False enabled=False
+    ITEM text='&Grow Selection...' objectName='growselection' sep=False enabled=False
+    ITEM text='S&hrink Selection...' objectName='shrinkselection' sep=False enabled=False
+    ITEM text='&Border Selection...' objectName='borderselection' sep=False enabled=False
+    ITEM text='S&mooth' objectName='smoothselection' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Enable Selection Actions Bar' objectName='enable_sap' sep=False enabled=True
+    ITEM text='Configure selection actions bar' objectName='configure_sap' sep=False enabled=False
+  MENU text='Filte&r' objectName='Filter' menu=QMenu objectName='Filter'
+    ITEM text='&Apply Filter Again' objectName='filter_apply_again' sep=False enabled=True
+    ITEM text='Apply Filter Again (Reprompt)' objectName='filter_apply_reprompt' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Adjust' objectName='adjust_filters' sep=False enabled=True
+    ITEM text='Artistic' objectName='artistic_filters' sep=False enabled=True
+    ITEM text='Blur' objectName='blur_filters' sep=False enabled=True
+    ITEM text='Colors' objectName='color_filters' sep=False enabled=True
+    ITEM text='Edge Detection' objectName='edge_filters' sep=False enabled=True
+    ITEM text='Emboss' objectName='emboss_filters' sep=False enabled=True
+    ITEM text='Enhance' objectName='enhance_filters' sep=False enabled=True
+    ITEM text='Map' objectName='map_filters' sep=False enabled=True
+    ITEM text='Other' objectName='other_filters' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text="Start G'MIC-Qt" objectName='QMic' sep=False enabled=True
+    ITEM text="Re-apply the last G'MIC filter" objectName='QMicAgain' sep=False enabled=True
+  MENU text='&Window' objectName='window' menu=QMenu objectName=''
+    ITEM text='&New Window' objectName='view_newwindow' sep=False enabled=True
+    ITEM text='New &View' objectName='' sep=False enabled=True
+    ITEM text='Wor&kspace' objectName='' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='C&lose' objectName='file_close' sep=False enabled=True
+    ITEM text='&Close All' objectName='file_close_all' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Tile' objectName='windows_tile' sep=False enabled=False
+    ITEM text='C&ascade' objectName='windows_cascade' sep=False enabled=False
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='N&ext' objectName='windows_next' sep=False enabled=False
+    ITEM text='Previous' objectName='windows_previous' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&1 ' objectName='' sep=False enabled=True
+  MENU text='' objectName='' menu=None
+  MENU text='' objectName='' menu=None
+  MENU text='' objectName='' menu=None
+  MENU text='' objectName='' menu=None
+  MENU text='&Tools' objectName='tools' menu=QMenu objectName='tools'
+    ITEM text='Scripts' objectName='scripts' sep=False enabled=True
+  MENU text='Setti&ngs' objectName='settings' menu=QMenu objectName='settings'
+    ITEM text='&Configure Krita...' objectName='options_configure' sep=False enabled=True
+    ITEM text='Manage Resource Libraries...' objectName='manage_bundles' sep=False enabled=True
+    ITEM text='Manage Resources...' objectName='manage_resources' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Configure Tool&bars...' objectName='options_configure_toolbars' sep=False enabled=True
+    ITEM text='Toolbars Shown' objectName='toolbars_submenu_action' sep=False enabled=True
+    ITEM text='Lock Toolbars' objectName='lock_toolbars' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Show Dockers' objectName='view_toggledockers' sep=False enabled=True
+    ITEM text='&Dockers' objectName='settings_dockers_menu' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Themes' objectName='theme_menu' sep=False enabled=True
+    ITEM text='Styles' objectName='style_menu' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Switch Application &Language...' objectName='switch_application_language' sep=False enabled=True
+    ITEM text='Active Author Profile' objectName='settings_active_author' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='Reset All Settings' objectName='reset_configurations' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+  MENU text='' objectName='' menu=None
+  MENU text='&Help' objectName='help' menu=QMenu objectName='help'
+    ITEM text='Krita &Handbook' objectName='help_contents' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&Report Bug...' objectName='help_report_bug' sep=False enabled=True
+    ITEM text='Show Krita log for bug reports.' objectName='buginfo' sep=False enabled=True
+    ITEM text='Show system information for bug reports.' objectName='sysinfo' sep=False enabled=True
+    ITEM text='Show color management information' objectName='color_management_report' sep=False enabled=True
+    ITEM text='' objectName='' sep=True enabled=True
+    ITEM text='&About Krita' objectName='help_about_app' sep=False enabled=True
+    ITEM text='About &KDE' objectName='help_about_kde' sep=False enabled=True
+--- STATUS BAR ---
+statusBar=QStatusBar objectName='' visible=False size=1366x39
+currentMessage=''
+  STATUS_CHILD QSizeGrip objectName='' visible=False size=100x30
+  STATUS_CHILD QToolButton objectName='selection status' visible=False size=28x28
+  STATUS_CHILD KSqueezedTextLabel objectName='statsBarStatusLabel' visible=False size=306x34
+  STATUS_CHILD KSqueezedTextLabel objectName='statsBarProfileLabel' visible=False size=459x34
+  STATUS_CHILD KisProgressWidget objectName='ProgressBar' visible=False size=225x34
+  STATUS_CHILD QToolButton objectName='' visible=False size=32x25
+  STATUS_CHILD KoProgressBar objectName='' visible=False size=187x25
+  STATUS_CHILD QFrame objectName='Extra Widgets Parent' visible=False size=50x34
+  STATUS_CHILD KisMemoryReportButton objectName='memoryReportBox' visible=False size=120x34
+  STATUS_CHILD KisAngleSelector objectName='' visible=False size=139x34
+  STATUS_CHILD KisAngleGauge objectName='' visible=False size=32x32
+  STATUS_CHILD KisAngleSelectorSpinBox objectName='' visible=False size=20x32
+  STATUS_CHILD QLineEdit objectName='qt_spinbox_lineedit' visible=False size=0x28
+  STATUS_CHILD QMenu objectName='' visible=False size=100x30
+  STATUS_CHILD QToolButton objectName='' visible=False size=100x32
+  STATUS_CHILD QToolButton objectName='' visible=False size=100x32
+  STATUS_CHILD QToolButton objectName='' visible=False size=100x32
+  STATUS_CHILD QToolButton objectName='' visible=False size=100x32
+  STATUS_CHILD KoZoomWidget objectName='' visible=False size=223x34
+  STATUS_CHILD KoZoomInput objectName='' visible=False size=111x34
+  STATUS_CHILD QComboBox objectName='' visible=False size=87x32
+  STATUS_CHILD QLineEdit objectName='' visible=False size=61x20
+  STATUS_CHILD QComboBoxPrivateContainer objectName='' visible=False size=100x30
+  STATUS_CHILD QComboBoxListView objectName='' visible=False size=640x480
+  STATUS_CHILD QWidget objectName='qt_scrollarea_viewport' visible=False size=640x480
+  STATUS_CHILD QWidget objectName='qt_scrollarea_hcontainer' visible=False size=100x30
+  STATUS_CHILD QScrollBar objectName='' visible=False size=100x30
+  STATUS_CHILD QWidget objectName='qt_scrollarea_vcontainer' visible=False size=100x30
+  STATUS_CHILD QScrollBar objectName='' visible=False size=100x30
+  STATUS_CHILD QWidget objectName='' visible=False size=100x30
+  STATUS_CHILD QLabel objectName='' visible=False size=84x30
+  STATUS_CHILD QLabel objectName='' visible=False size=16x30
+  STATUS_CHILD Breeze::TransitionWidget objectName='' visible=False size=100x30
+  STATUS_CHILD QSlider objectName='' visible=False size=84x20
+  STATUS_CHILD QToolButton objectName='' visible=False size=28x28
+--- TOOLBARS ---
+TOOLBAR
+  objectName='mainToolBar'
+  windowTitle='File'
+  class=KisToolBar
+  area=TopToolBarArea
+  visible=False floating=False
+  allowedAreas=['LeftToolBarArea', 'RightToolBarArea', 'TopToolBarArea', 'BottomToolBarArea']
+  iconSize=22x22
+  size=100x30
+  actions=[]
+TOOLBAR
+  objectName='editToolBar'
+  windowTitle='Edit'
+  class=KisToolBar
+  area=TopToolBarArea
+  visible=True floating=False
+  allowedAreas=['LeftToolBarArea', 'RightToolBarArea', 'TopToolBarArea', 'BottomToolBarArea']
+  iconSize=22x22
+  size=76x44
+  actions=[{"text": "Undo ", "objectName": "edit_undo", "tooltip": "Undo last action (Ctrl+Z)", "separator": false, "visible": true, "enabled": true}, {"text": "Redo ", "objectName": "edit_redo", "tooltip": "Redo last undone action (Ctrl+Shift+Z)", "separator": false, "visible": true, "enabled": true}]
+TOOLBAR
+  objectName='BrushesAndStuff'
+  windowTitle='Brushes and Stuff'
+  class=KisToolBar
+  area=TopToolBarArea
+  visible=True floating=False
+  allowedAreas=['LeftToolBarArea', 'RightToolBarArea', 'TopToolBarArea', 'BottomToolBarArea']
+  iconSize=22x22
+  size=686x44
+  actions=[{"text": "&Gradients", "objectName": "gradients", "tooltip": "Gradients", "separator": false, "visible": true, "enabled": true}, {"text": "&Patterns", "objectName": "patterns", "tooltip": "Patterns", "separator": false, "visible": true, "enabled": true}, {"text": "", "objectName": "", "tooltip": "", "separator": true, "visible": true, "enabled": true}, {"text": "&Choose foreground and background colors", "objectName": "dual", "tooltip": "Color", "separator": false, "visible": true, "enabled": true}, {"text": "", "objectName": "", "tooltip": "", "separator": true, "visible": true, "enabled": true}, {"text": "&Painter's Tools", "objectName": "paintops", "tooltip": "Painter's Tools", "separator": false, "visible": true, "enabled": true}, {"text": "Mirror", "objectName": "mirror_actions", "tooltip": "Mirror", "separator": false, "visible": true, "enabled": true}, {"text": "Brush composite", "objectName": "composite_actions", "tooltip": "Brush composite", "separator": false, "visible": true, "enabled": true}]
+TOOLBAR
+  objectName='customToolBar1'
+  windowTitle='Custom toolbar 1'
+  class=KisToolBar
+  area=TopToolBarArea
+  visible=True floating=False
+  allowedAreas=['LeftToolBarArea', 'RightToolBarArea', 'TopToolBarArea', 'BottomToolBarArea']
+  iconSize=22x22
+  size=604x44
+  actions=[{"text": "&as Paint Layer...", "objectName": "import_layer_as_paint_layer", "tooltip": "as Paint Layer", "separator": false, "visible": true, "enabled": true}]
+TOOLBAR
+  objectName='customToolBar2'
+  windowTitle='Custom toolbar 2'
+  class=KisToolBar
+  area=TopToolBarArea
+  visible=False floating=False
+  allowedAreas=['LeftToolBarArea', 'RightToolBarArea', 'TopToolBarArea', 'BottomToolBarArea']
+  iconSize=22x22
+  size=100x30
+  actions=[]
+--- DOCKERS (Krita.instance().dockers()) ---
+DOCK
+  objectName='AnimationCurvesDocker'
+  windowTitle='Animation Curves'
+  class=KisAnimCurvesDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Animation Curves' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ArrangeDocker'
+  windowTitle='Arrange'
+  class=ArrangeDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=ArrangeDockerWidget objectName='ArrangeDockerWidget'
+  toggleAction='Arrange' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ArtisticColorSelector'
+  windowTitle='Artistic Color Selector'
+  class=ArtisticColorSelectorDock
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='wdgArtisticColorSelector'
+  toggleAction='Artistic Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='BrushHudDocker'
+  windowTitle='On-Canvas Brush Editor'
+  class=BrushHudDock
+  area=TopDockWidgetArea
+  floating=True
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=1365x155 min=0x0 max=16777215x16777215
+  geometry=1,557 1365x155
+  widget=KisBrushHud objectName=''
+  toggleAction='On-Canvas Brush Editor' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['Window', 'FramelessWindowHint']
+DOCK
+  objectName='ChannelDocker'
+  windowTitle='Channels'
+  class=ChannelDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=ChannelDockerWidget objectName=''
+  toggleAction='Channels' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ColorSelectorNg'
+  windowTitle='Advanced Color Selector'
+  class=KisColorSelectorNgDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisColorSelectorNgDockerWidget objectName=''
+  toggleAction='Advanced Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='CompositionDocker'
+  windowTitle='Compositions'
+  class=CompositionDockerDock
+  area=TopDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgCompositionDocker'
+  toggleAction='Compositions' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='DigitalMixer'
+  windowTitle='Digital Colors Mixer'
+  class=DigitalMixerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Digital Colors Mixer' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='GamutMask'
+  windowTitle='Gamut Masks'
+  class=GamutMaskDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='wdgGamutMaskChooser'
+  toggleAction='Gamut Masks' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='GridDocker'
+  windowTitle='Grid and Guides'
+  class=GridDockerDock
+  area=TopDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=GridConfigWidget objectName='GridConfigWidget'
+  toggleAction='Grid and Guides' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='HistogramDocker'
+  windowTitle='Histogram'
+  class=QDockWidget
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Histogram' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='History'
+  windowTitle='Undo History'
+  class=HistoryDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=88x105 max=524287x524287
+  geometry=0,0 640x480
+  widget=KisUndoView objectName=''
+  toggleAction='Undo History' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='KisLayerBox'
+  windowTitle='Layers'
+  class=LayerBox
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=258x202 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLayerBox'
+  toggleAction='Layers' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='LogDocker'
+  windowTitle='Log Viewer'
+  class=LogDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLogDocker'
+  toggleAction='Log Viewer' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='LutDocker'
+  windowTitle='LUT Management'
+  class=LutDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLut'
+  toggleAction='LUT Management' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='OnionSkinsDocker'
+  windowTitle='Onion Skins'
+  class=KisOnionSkinsDocker
+  area=BottomDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=569x399 min=0x0 max=16777215x16777215
+  geometry=0,0 569x399
+  widget=QWidget objectName='OnionSkinsDocker'
+  toggleAction='Onion Skins' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='OverviewDocker'
+  windowTitle='Overview'
+  class=OverviewDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=OverviewDockerPage objectName=''
+  toggleAction='Overview' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PaletteDocker'
+  windowTitle='Palette'
+  class=PaletteDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgPaletteDock'
+  toggleAction='Palette' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PatternDocker'
+  windowTitle='Patterns'
+  class=PatternDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisPatternChooser objectName=''
+  toggleAction='Patterns' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PresetDocker'
+  windowTitle='Brush Presets'
+  class=PresetDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisPaintOpPresetsChooserPopup objectName='WdgPaintOpPresets'
+  toggleAction='Brush Presets' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PresetHistory'
+  windowTitle='Brush Preset History'
+  class=PresetHistoryDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=PresetHistoryList objectName=''
+  toggleAction='Brush Preset History' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='RecorderDocker'
+  windowTitle='Recorder'
+  class=RecorderDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='RecorderDocker'
+  toggleAction='Recorder' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SmallColorSelector'
+  windowTitle='Small Color Selector'
+  class=SmallColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Small Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='Snapshot'
+  windowTitle='Snapshot Docker'
+  class=SnapshotDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Snapshot Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SpecificColorSelector'
+  windowTitle='Specific Color Selector'
+  class=SpecificColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisSpecificColorSelectorWidget objectName='wdgSpecificColorSelectorWidget'
+  toggleAction='Specific Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='StoryboardDocker'
+  windowTitle='Storyboard'
+  class=StoryboardDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgStoryboardDock'
+  toggleAction='Storyboard' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SvgSymbolCollectionDocker'
+  windowTitle='Symbol Libraries'
+  class=SvgSymbolCollectionDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=136x145 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgSvgCollection'
+  toggleAction='Symbol Libraries' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TasksetDocker'
+  windowTitle='Task Sets'
+  class=TasksetDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgTasksetDocker'
+  toggleAction='Task Sets' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TextProperties'
+  windowTitle='Text Properties'
+  class=TextPropertiesDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisQQuickWidget objectName=''
+  toggleAction='Text Properties' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TimelineDocker'
+  windowTitle='Animation Timeline'
+  class=KisAnimTimelineDocker
+  area=BottomDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisAnimTimelineFramesView objectName=''
+  toggleAction='Animation Timeline' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ToolBox'
+  windowTitle='Toolbox'
+  class=KoToolBoxDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KoToolBoxScrollArea objectName=''
+  toggleAction='Toolbox' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TouchDocker'
+  windowTitle='Touch Docker'
+  class=TouchDockerDock
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=TouchDockerWidget objectName='TouchDockerWidget'
+  toggleAction='Touch Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='WideGamutColorSelector'
+  windowTitle='Wide Gamut Color Selector'
+  class=WGColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Wide Gamut Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='comics_project_manager_docker'
+  windowTitle='Comics Manager'
+  class=comics_project_manager_docker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=244x227 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Comics Manager' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='lastdocumentsdocker'
+  windowTitle='Last Documents Docker'
+  class=LastDocumentsDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=89x151 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Last Documents Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='mutatorDocker'
+  windowTitle='Mutator'
+  class=MutatorDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=201x329 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Mutator' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='pykrita_workflow_buttons'
+  windowTitle='Workflow Buttons'
+  class=WorkflowButtons
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Workflow Buttons' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='quick_settings_docker'
+  windowTitle='Quick Settings Docker'
+  class=QuickSettingsDocker
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=143x143 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Quick Settings Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='sharedtooldocker'
+  windowTitle='Tool Options'
+  class=KoToolDocker
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QScrollArea objectName=''
+  toggleAction='Tool Options' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+--- ALL QDOCKWIDGET CHILDREN ---
+DOCK
+  objectName='ToolBox'
+  windowTitle='Toolbox'
+  class=KoToolBoxDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KoToolBoxScrollArea objectName=''
+  toggleAction='Toolbox' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='sharedtooldocker'
+  windowTitle='Tool Options'
+  class=KoToolDocker
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QScrollArea objectName=''
+  toggleAction='Tool Options' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='LogDocker'
+  windowTitle='Log Viewer'
+  class=LogDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLogDocker'
+  toggleAction='Log Viewer' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='AnimationCurvesDocker'
+  windowTitle='Animation Curves'
+  class=KisAnimCurvesDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Animation Curves' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ArrangeDocker'
+  windowTitle='Arrange'
+  class=ArrangeDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=ArrangeDockerWidget objectName='ArrangeDockerWidget'
+  toggleAction='Arrange' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ArtisticColorSelector'
+  windowTitle='Artistic Color Selector'
+  class=ArtisticColorSelectorDock
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='wdgArtisticColorSelector'
+  toggleAction='Artistic Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='BrushHudDocker'
+  windowTitle='On-Canvas Brush Editor'
+  class=BrushHudDock
+  area=TopDockWidgetArea
+  floating=True
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=1365x155 min=0x0 max=16777215x16777215
+  geometry=1,557 1365x155
+  widget=KisBrushHud objectName=''
+  toggleAction='On-Canvas Brush Editor' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['Window', 'FramelessWindowHint']
+DOCK
+  objectName='ChannelDocker'
+  windowTitle='Channels'
+  class=ChannelDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=ChannelDockerWidget objectName=''
+  toggleAction='Channels' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='ColorSelectorNg'
+  windowTitle='Advanced Color Selector'
+  class=KisColorSelectorNgDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisColorSelectorNgDockerWidget objectName=''
+  toggleAction='Advanced Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='comics_project_manager_docker'
+  windowTitle='Comics Manager'
+  class=comics_project_manager_docker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=244x227 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Comics Manager' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='CompositionDocker'
+  windowTitle='Compositions'
+  class=CompositionDockerDock
+  area=TopDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgCompositionDocker'
+  toggleAction='Compositions' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='DigitalMixer'
+  windowTitle='Digital Colors Mixer'
+  class=DigitalMixerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Digital Colors Mixer' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='GamutMask'
+  windowTitle='Gamut Masks'
+  class=GamutMaskDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='wdgGamutMaskChooser'
+  toggleAction='Gamut Masks' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='GridDocker'
+  windowTitle='Grid and Guides'
+  class=GridDockerDock
+  area=TopDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=GridConfigWidget objectName='GridConfigWidget'
+  toggleAction='Grid and Guides' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='HistogramDocker'
+  windowTitle='Histogram'
+  class=QDockWidget
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Histogram' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='History'
+  windowTitle='Undo History'
+  class=HistoryDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=88x105 max=524287x524287
+  geometry=0,0 640x480
+  widget=KisUndoView objectName=''
+  toggleAction='Undo History' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='KisLayerBox'
+  windowTitle='Layers'
+  class=LayerBox
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=258x202 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLayerBox'
+  toggleAction='Layers' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='lastdocumentsdocker'
+  windowTitle='Last Documents Docker'
+  class=LastDocumentsDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=89x151 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Last Documents Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='LutDocker'
+  windowTitle='LUT Management'
+  class=LutDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgLut'
+  toggleAction='LUT Management' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='mutatorDocker'
+  windowTitle='Mutator'
+  class=MutatorDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=201x329 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Mutator' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='OnionSkinsDocker'
+  windowTitle='Onion Skins'
+  class=KisOnionSkinsDocker
+  area=BottomDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=569x399 min=0x0 max=16777215x16777215
+  geometry=0,0 569x399
+  widget=QWidget objectName='OnionSkinsDocker'
+  toggleAction='Onion Skins' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='OverviewDocker'
+  windowTitle='Overview'
+  class=OverviewDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=OverviewDockerPage objectName=''
+  toggleAction='Overview' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PaletteDocker'
+  windowTitle='Palette'
+  class=PaletteDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgPaletteDock'
+  toggleAction='Palette' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PatternDocker'
+  windowTitle='Patterns'
+  class=PatternDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisPatternChooser objectName=''
+  toggleAction='Patterns' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PresetDocker'
+  windowTitle='Brush Presets'
+  class=PresetDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisPaintOpPresetsChooserPopup objectName='WdgPaintOpPresets'
+  toggleAction='Brush Presets' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='PresetHistory'
+  windowTitle='Brush Preset History'
+  class=PresetHistoryDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=PresetHistoryList objectName=''
+  toggleAction='Brush Preset History' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='pykrita_workflow_buttons'
+  windowTitle='Workflow Buttons'
+  class=WorkflowButtons
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Workflow Buttons' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='quick_settings_docker'
+  windowTitle='Quick Settings Docker'
+  class=QuickSettingsDocker
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=143x143 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Quick Settings Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='RecorderDocker'
+  windowTitle='Recorder'
+  class=RecorderDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='RecorderDocker'
+  toggleAction='Recorder' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SmallColorSelector'
+  windowTitle='Small Color Selector'
+  class=SmallColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Small Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='Snapshot'
+  windowTitle='Snapshot Docker'
+  class=SnapshotDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Snapshot Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SpecificColorSelector'
+  windowTitle='Specific Color Selector'
+  class=SpecificColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisSpecificColorSelectorWidget objectName='wdgSpecificColorSelectorWidget'
+  toggleAction='Specific Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='StoryboardDocker'
+  windowTitle='Storyboard'
+  class=StoryboardDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgStoryboardDock'
+  toggleAction='Storyboard' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='SvgSymbolCollectionDocker'
+  windowTitle='Symbol Libraries'
+  class=SvgSymbolCollectionDocker
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=136x145 max=524287x524287
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgSvgCollection'
+  toggleAction='Symbol Libraries' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TasksetDocker'
+  windowTitle='Task Sets'
+  class=TasksetDockerDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName='WdgTasksetDocker'
+  toggleAction='Task Sets' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TextProperties'
+  windowTitle='Text Properties'
+  class=TextPropertiesDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisQQuickWidget objectName=''
+  toggleAction='Text Properties' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TimelineDocker'
+  windowTitle='Animation Timeline'
+  class=KisAnimTimelineDocker
+  area=BottomDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=KisAnimTimelineFramesView objectName=''
+  toggleAction='Animation Timeline' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='TouchDocker'
+  windowTitle='Touch Docker'
+  class=TouchDockerDock
+  area=LeftDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=TouchDockerWidget objectName='TouchDockerWidget'
+  toggleAction='Touch Docker' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+DOCK
+  objectName='WideGamutColorSelector'
+  windowTitle='Wide Gamut Color Selector'
+  class=WGColorSelectorDock
+  area=RightDockWidgetArea
+  floating=False
+  visible=False hidden=True
+  features=['DockWidgetClosable', 'DockWidgetMovable', 'DockWidgetFloatable']
+  allowedAreas=['LeftDockWidgetArea', 'RightDockWidgetArea', 'TopDockWidgetArea', 'BottomDockWidgetArea']
+  size=640x480 min=0x0 max=16777215x16777215
+  geometry=0,0 640x480
+  widget=QWidget objectName=''
+  toggleAction='Wide Gamut Color Selector' checked=False
+  tabified=[]
+  shortcuts=[]
+  windowFlags=['FramelessWindowHint']
+--- STYLE ---
+style='breeze' stylesheet_len=0
+stylesheet=""
+font='Noto Sans' pointSize=10 pixelSize=-1
+palette.Window=#474747 alpha=255
+palette.WindowText=#c8c8c8 alpha=255
+palette.Base=#383838 alpha=255
+palette.AlternateBase=#323232 alpha=255
+palette.Text=#c8c8c8 alpha=255
+palette.Button=#363636 alpha=255
+palette.ButtonText=#c8c8c8 alpha=255
+palette.BrightText=#ffffff alpha=255
+palette.Highlight=#53728e alpha=255
+palette.HighlightedText=#ebebeb alpha=255
+palette.ToolTipBase=#363636 alpha=255
+palette.ToolTipText=#9ca2ae alpha=255
+palette.PlaceholderText=#9ca2ae alpha=255
+palette.Link=#d8d8d8 alpha=255
+palette.Mid=#3f3f3f alpha=255
+palette.Dark=#2e2e2e alpha=255
+palette.Light=#575757 alpha=255
+palette=<PyQt6.QtGui.QPalette object at 0x7fd48d1261d0>
+--- KRITA SETTINGS / NOTIFIER ---
+notifier=<PyKrita.krita.Notifier object at 0x7fd48d220ff0>
+notifier_dir=['active', 'applicationClosing', 'blockSignals', 'childEvent', 'children', 'configurationChanged', 'connectNotify', 'customEvent', 'deleteLater', 'destroyed', 'disconnect', 'disconnectNotify', 'dumpObjectInfo', 'dumpObjectTree', 'dynamicPropertyNames', 'event', 'eventFilter', 'findChild', 'findChildren', 'imageClosed', 'imageCreated', 'imageSaved', 'inherits', 'installEventFilter', 'isQmlExposed', 'isQuickItemType', 'isSignalConnected', 'isWidgetType', 'isWindowType', 'killTimer', 'metaObject', 'moveToThread', 'objectName', 'objectNameChanged', 'parent', 'property', 'pyqtConfigure', 'receivers', 'removeEventFilter', 'sender', 'senderSignalIndex', 'setActive', 'setObjectName', 'setParent', 'setProperty', 'signalsBlocked', 'startTimer', 'staticMetaObject', 'thread', 'timerEvent', 'tr', 'viewClosed', 'viewCreated', 'windowCreated', 'windowIsBeingCreated']
+notifier_has_windowCreated=True
+notifier_has_imageCreated=True
+notifier_has_viewCreated=True
+notifier_has_activeWindowChanged=False
+notifier_has_windowClosed=False
+krita_dir=['activeWindow', 'dockers', 'isWindowType', 'openWindow', 'readSetting', 'windows', 'writeSetting']
+readSetting(theme)=''
+readSetting(style)=''
+readSetting(windowLayout)=''
+readSetting(currentWorkspace)=''
+--- ACTIONS ---
+ACTION objectName='save_incremental_version' text='Save Incremental &Version' checkable=False shortcut='Ctrl+Alt+S'
+ACTION objectName='save_incremental_backup' text='Save Incremental &Backup' checkable=False shortcut='F4'
+ACTION objectName='tablet_debugger' text='Toggle Tablet Debugger' checkable=False shortcut='Ctrl+Shift+T'
+ACTION objectName='create_template' text='&Create Template From Image...' checkable=False shortcut=''
+ACTION objectName='create_copy' text='Create Copy &From Current Image' checkable=False shortcut=''
+ACTION objectName='open_resources_directory' text='Open Resources Folder' checkable=False shortcut=''
+ACTION objectName='rotate_canvas_right' text='Rotate &Canvas Right' checkable=False shortcut='Ctrl+]'
+ACTION objectName='rotate_canvas_left' text='Rotate Canvas &Left' checkable=False shortcut='Ctrl+['
+ACTION objectName='reset_canvas_rotation' text='Reset Canvas Rotation' checkable=False shortcut=''
+ACTION objectName='wrap_around_mode' text='&Wrap Around Mode' checkable=True shortcut='Shift+W'
+ACTION objectName='wrap_around_hv_axis' text='Wrap Around Both Directions' checkable=True shortcut=''
+ACTION objectName='wrap_around_h_axis' text='Wrap Around Horizontally' checkable=True shortcut=''
+ACTION objectName='wrap_around_v_axis' text='Wrap Around Vertically' checkable=True shortcut=''
+ACTION objectName='level_of_detail_mode' text='&Instant Preview Mode' checkable=True shortcut='Shift+L'
+ACTION objectName='softProof' text='Soft Proofing' checkable=True shortcut='Ctrl+Y'
+ACTION objectName='gamutCheck' text='Out of Gamut Warnings' checkable=True shortcut='Ctrl+Shift+Y'
+ACTION objectName='showStatusBar' text='Show Status &Bar' checkable=True shortcut=''
+ACTION objectName='view_show_canvas_only' text='&Show Canvas Only' checkable=True shortcut='Tab'
+ACTION objectName='ruler_pixel_multiple2' text='Use multiple of 2 for pixel scale' checkable=True shortcut=''
+ACTION objectName='view_ruler' text='Show &Rulers' checkable=True shortcut=''
+ACTION objectName='rulers_track_mouse' text='Rulers Track Pointer' checkable=True shortcut=''
+ACTION objectName='zoom_to_100pct' text='&Zoom to 100%' checkable=False shortcut='Ctrl+0'
+ACTION objectName='view_zoom_in' text='Zoom &In' checkable=False shortcut='Ctrl+='
+ACTION objectName='view_zoom_out' text='Zoom &Out' checkable=False shortcut='Ctrl+-'
+ACTION objectName='zoom_to_fit' text='Fit to View' checkable=False shortcut=''
+ACTION objectName='zoom_to_fit_width' text='Fit to View Width' checkable=False shortcut=''
+ACTION objectName='zoom_to_fit_height' text='Fit to View Height' checkable=False shortcut=''
+ACTION objectName='toggle_zoom_to_fit' text='Toggle Fit to View' checkable=False shortcut=''
+ACTION objectName='reset_display' text='Reset Display' checkable=False shortcut=''
+ACTION objectName='view_print_size' text='View Print Size' checkable=True shortcut=''
+ACTION objectName='settings_active_author' text='Active Author Profile' checkable=False shortcut=''
+ACTION objectName='view_pixel_grid' text='Show Pixel Grid' checkable=True shortcut=''
+ACTION objectName='toggle_fg_bg' text='Swap Foreground and Background Colors' checkable=False shortcut='X'
+ACTION objectName='reset_fg_bg' text='Set Foreground and Background Colors to Black and White' checkable=False shortcut='D'
+ACTION objectName='toggle_brush_outline' text='Toggle Brush Outline' checkable=False shortcut=''
+ACTION objectName='filter_apply_again' text='&Apply Filter Again' checkable=False shortcut='Ctrl+F'
+ACTION objectName='filter_apply_reprompt' text='Apply Filter Again (Reprompt)' checkable=False shortcut=''
+ACTION objectName='adjust_filters' text='Adjust' checkable=False shortcut=''
+ACTION objectName='krita_filter_asc-cdl' text='&Slope, Offset, Power...' checkable=False shortcut=''
+ACTION objectName='krita_filter_autocontrast' text='&Auto Contrast' checkable=False shortcut=''
+ACTION objectName='blur_filters' text='Blur' checkable=False shortcut=''
+ACTION objectName='krita_filter_blur' text='&Blur...' checkable=False shortcut=''
+ACTION objectName='krita_filter_burn' text='Burn...' checkable=False shortcut=''
+ACTION objectName='krita_filter_colorbalance' text='&Color Balance...' checkable=False shortcut='Ctrl+B'
+ACTION objectName='color_filters' text='Colors' checkable=False shortcut=''
+ACTION objectName='krita_filter_colortoalpha' text='&Color to Alpha...' checkable=False shortcut=''
+ACTION objectName='krita_filter_colortransfer' text='&Color Transfer...' checkable=False shortcut=''
+ACTION objectName='krita_filter_crosschannel' text='&Cross-channel adjustment curves...' checkable=False shortcut=''
+ACTION objectName='krita_filter_desaturate' text='&Desaturate...' checkable=False shortcut='Ctrl+Shift+U'
+ACTION objectName='krita_filter_dodge' text='Dodge...' checkable=False shortcut=''
+ACTION objectName='edge_filters' text='Edge Detection' checkable=False shortcut=''
+ACTION objectName='krita_filter_edge detection' text='&Edge Detection...' checkable=False shortcut=''
+ACTION objectName='emboss_filters' text='Emboss' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss' text='&Emboss with Variable Depth...' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss all directions' text='Emboss in All Directions' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss horizontal and vertical' text='Emboss Horizontal && Vertical' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss horizontal only' text='Emboss Horizontal Only' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss laplascian' text='Emboss (Laplacian)' checkable=False shortcut=''
+ACTION objectName='krita_filter_emboss vertical only' text='Emboss Vertical Only' checkable=False shortcut=''
+ACTION objectName='krita_filter_fastcoloroverlay' text='Fast Color &Overlay...' checkable=False shortcut=''
+ACTION objectName='krita_filter_gaussian blur' text='&Gaussian Blur...' checkable=False shortcut=''
+ACTION objectName='krita_filter_gaussianhighpass' text='&Gaussian High Pass...' checkable=False shortcut=''
+ACTION objectName='enhance_filters' text='Enhance' checkable=False shortcut=''
+ACTION objectName='krita_filter_gaussiannoisereducer' text='&Gaussian Noise Reduction...' checkable=False shortcut=''
+ACTION objectName='map_filters' text='Map' checkable=False shortcut=''
+ACTION objectName='krita_filter_gradientmap' text='&Gradient Map...' checkable=False shortcut=''
+ACTION objectName='artistic_filters' text='Artistic' checkable=False shortcut=''
+ACTION objectName='krita_filter_halftone' text='&Halftone...' checkable=False shortcut=''
+ACTION objectName='krita_filter_height to normal' text='&Height to Normal Map...' checkable=False shortcut=''
+ACTION objectName='krita_filter_hsvadjustment' text='&HSV Adjustment...' checkable=False shortcut='Ctrl+U'
+ACTION objectName='krita_filter_indexcolors' text='&Index Colors...' checkable=False shortcut=''
+ACTION objectName='krita_filter_invert' text='&Invert' checkable=False shortcut='Ctrl+I'
+ACTION objectName='krita_filter_lens blur' text='&Lens Blur...' checkable=False shortcut=''
+ACTION objectName='krita_filter_levels' text='&Levels...' checkable=False shortcut='Ctrl+L'
+ACTION objectName='krita_filter_maximize' text='M&aximize Channel' checkable=False shortcut=''
+ACTION objectName='krita_filter_mean removal' text='&Mean Removal' checkable=False shortcut=''
+ACTION objectName='krita_filter_minimize' text='M&inimize Channel' checkable=False shortcut=''
+ACTION objectName='krita_filter_motion blur' text='&Motion Blur...' checkable=False shortcut=''
+ACTION objectName='other_filters' text='Other' checkable=False shortcut=''
+ACTION objectName='krita_filter_noise' text='&Random Noise...' checkable=False shortcut=''
+ACTION objectName='krita_filter_normalize' text='&Normalize' checkable=False shortcut=''
+ACTION objectName='krita_filter_oilpaint' text='&Oilpaint...' checkable=False shortcut=''
+ACTION objectName='krita_filter_palettize' text='&Palettize...' checkable=False shortcut=''
+ACTION objectName='krita_filter_perchannel' text='&Color Adjustment curves...' checkable=False shortcut='Ctrl+M'
+ACTION objectName='krita_filter_phongbumpmap' text='&Phong Bumpmap...' checkable=False shortcut=''
+ACTION objectName='krita_filter_pixelize' text='&Pixelize...' checkable=False shortcut=''
+ACTION objectName='krita_filter_posterize' text='&Posterize...' checkable=False shortcut=''
+ACTION objectName='krita_filter_propagatecolors' text='&Propagate Colors...' checkable=False shortcut=''
+ACTION objectName='krita_filter_raindrops' text='&Raindrops...' checkable=False shortcut=''
+ACTION objectName='krita_filter_randompick' text='&Random Pick...' checkable=False shortcut=''
+ACTION objectName='krita_filter_resettransparent' text='Reset Transparent' checkable=False shortcut=''
+ACTION objectName='krita_filter_roundcorners' text='&Round Corners...' checkable=False shortcut=''
+ACTION objectName='krita_filter_sharpen' text='&Sharpen' checkable=False shortcut=''
+ACTION objectName='krita_filter_smalltiles' text='&Small Tiles...' checkable=False shortcut=''
+ACTION objectName='krita_filter_threshold' text='&Threshold...' checkable=False shortcut=''
+ACTION objectName='krita_filter_unsharp' text='&Unsharp Mask...' checkable=False shortcut=''
+ACTION objectName='krita_filter_wave' text='&Wave...' checkable=False shortcut=''
+ACTION objectName='krita_filter_waveletnoisereducer' text='&Wavelet Noise Reducer...' checkable=False shortcut=''
+ACTION objectName='edit_cut' text='Cu&t' checkable=False shortcut='Ctrl+X'
+ACTION objectName='edit_copy' text='&Copy' checkable=False shortcut='Ctrl+C'
+ACTION objectName='edit_paste' text='&Paste' checkable=False shortcut='Ctrl+V'
+ACTION objectName='copy_sharp' text='C&opy (sharp)' checkable=False shortcut=''
+ACTION objectName='cut_sharp' text='Cut (&sharp)' checkable=False shortcut=''
+ACTION objectName='paste_new' text='Paste into &New Image' checkable=False shortcut='Ctrl+Shift+N'
+ACTION objectName='paste_at' text='Paste at Cursor' checkable=False shortcut='Ctrl+Alt+V'
+ACTION objectName='paste_into' text='Paste into Active Layer' checkable=False shortcut='Ctrl+Shift+V'
+ACTION objectName='paste_as_reference' text='Paste as R&eference Image' checkable=False shortcut='Ctrl+Shift+R'
+ACTION objectName='paste_shape_style' text='Paste Shape Style' checkable=False shortcut=''
+ACTION objectName='copy_merged' text='Copy &merged' checkable=False shortcut='Ctrl+Shift+C'
+ACTION objectName='select_all' text='Select &All' checkable=False shortcut='Ctrl+A'
+ACTION objectName='deselect' text='&Deselect' checkable=False shortcut='Ctrl+Shift+A'
+ACTION objectName='clear' text='C&lear' checkable=False shortcut='Del'
+ACTION objectName='reselect' text='&Reselect' checkable=False shortcut='Ctrl+Shift+D'
+ACTION objectName='invert_selection' text='&Invert Selection' checkable=False shortcut='Ctrl+Shift+I'
+ACTION objectName='copy_selection_to_new_layer' text='Copy &Selection to New Layer' checkable=False shortcut='Ctrl+Alt+J'
+ACTION objectName='cut_selection_to_new_layer' text='&Cut Selection to New Layer' checkable=False shortcut='Ctrl+Shift+J'
+ACTION objectName='fill_selection_foreground_color' text='&Fill with Foreground Color' checkable=False shortcut='Shift+Backspace'
+ACTION objectName='fill_selection_background_color' text='Fill &with Background Color' checkable=False shortcut='Backspace'
+ACTION objectName='fill_selection_pattern' text='F&ill with Pattern' checkable=False shortcut=''
+ACTION objectName='fill_selection_foreground_color_opacity' text='Fill with Foreground Color (Opacity)' checkable=False shortcut='Ctrl+Shift+Backspace'
+ACTION objectName='fill_selection_background_color_opacity' text='Fill with Background Color (Opacity)' checkable=False shortcut='Ctrl+Backspace'
+ACTION objectName='fill_selection_pattern_opacity' text='Fill with Pattern (Opacity)' checkable=False shortcut=''
+ACTION objectName='stroke_shapes' text='Stro&ke selected shapes' checkable=False shortcut=''
+ACTION objectName='toggle_display_selection' text='Dis&play Selection' checkable=True shortcut='Ctrl+H'
+ACTION objectName='resizeimagetoselection' text='Trim to S&election' checkable=False shortcut=''
+ACTION objectName='edit_selection' text='Edit Selection' checkable=False shortcut=''
+ACTION objectName='convert_to_vector_selection' text='&Convert to Vector Selection' checkable=False shortcut=''
+ACTION objectName='convert_to_raster_selection' text='&Convert to Raster Selection' checkable=False shortcut=''
+ACTION objectName='convert_shapes_to_vector_selection' text='Convert Shapes to &Vector Selection' checkable=False shortcut=''
+ACTION objectName='convert_selection_to_shape' text='Convert &to Shape' checkable=False shortcut=''
+ACTION objectName='enable_sap' text='Enable Selection Actions Bar' checkable=True shortcut=''
+ACTION objectName='configure_sap' text='Configure selection actions bar' checkable=False shortcut=''
+ACTION objectName='toggle-selection-overlay-mode' text='&Toggle Selection Display Mode' checkable=False shortcut=''
+ACTION objectName='stroke_selection' text='Stroke Selec&tion...' checkable=False shortcut=''
+ACTION objectName='view_show_guides' text='Show Guides' checkable=True shortcut=''
+ACTION objectName='view_lock_guides' text='Lock Guides' checkable=True shortcut=''
+ACTION objectName='view_snap_to_guides' text='Snap to Guides' checkable=True shortcut=''
+ACTION objectName='show_snap_options_popup' text='Show Snap Options Popup' checkable=False shortcut='Shift+S'
+ACTION objectName='view_snap_orthogonal' text='Snap Orthogonal' checkable=True shortcut=''
+ACTION objectName='view_snap_node' text='Snap Node' checkable=True shortcut=''
+ACTION objectName='view_snap_extension' text='Snap Extension' checkable=True shortcut=''
+ACTION objectName='view_snap_intersection' text='Snap Intersection' checkable=True shortcut=''
+ACTION objectName='view_snap_bounding_box' text='Snap Bounding Box' checkable=True shortcut=''
+ACTION objectName='view_snap_image_bounds' text='Snap Image Bounds' checkable=True shortcut=''
+ACTION objectName='view_snap_image_center' text='Snap Image Center' checkable=True shortcut=''
+ACTION objectName='view_snap_to_pixel' text='Snap Pixel' checkable=True shortcut=''
+ACTION objectName='flatten_image' text='Flatten ima&ge' checkable=False shortcut='Ctrl+Shift+E'
+ACTION objectName='merge_layer' text='Merge with Layer Below' checkable=False shortcut='Ctrl+E'
+ACTION objectName='flatten_layer' text='&Flatten Layer' checkable=False shortcut=''
+ACTION objectName='save_groups_as_images' text='Save &Group Layers...' checkable=False shortcut=''
+ACTION objectName='convert_group_to_animated' text='Convert Group to &Animated Layer' checkable=False shortcut=''
+ACTION objectName='resizeimagetolayer' text='Trim to Current &Layer' checkable=False shortcut=''
+ACTION objectName='trim_to_image' text='&Trim to Image Size' checkable=False shortcut=''
+ACTION objectName='purge_unused_image_data' text='Purge Unused Image Data' checkable=False shortcut=''
+ACTION objectName='layer_style' text='La&yer Style...' checkable=False shortcut=''
+ACTION objectName='copy_layer_style' text='Copy Layer Style' checkable=False shortcut=''
+ACTION objectName='paste_layer_style' text='Paste Layer Style' checkable=False shortcut=''
+ACTION objectName='mirrorNodeX' text='Mirror Layers Hori&zontally' checkable=False shortcut=''
+ACTION objectName='mirrorNodeY' text='Mirror Layers &Vertically' checkable=False shortcut=''
+ACTION objectName='mirrorAllNodesX' text='Mirror All Layers Hori&zontally' checkable=False shortcut=''
+ACTION objectName='mirrorAllNodesY' text='Mirror All Layers &Vertically' checkable=False shortcut=''
+ACTION objectName='activateNextLayer' text='Activate next layer' checkable=False shortcut='PgUp'
+ACTION objectName='activateNextSiblingLayer' text='Activate next sibling layer, skipping over groups.' checkable=False shortcut=''
+ACTION objectName='activatePreviousLayer' text='Activate previous layer' checkable=False shortcut='PgDown'
+ACTION objectName='activatePreviousSiblingLayer' text='Activate previous sibling layer, skipping over groups.' checkable=False shortcut=''
+ACTION objectName='switchToPreviouslyActiveNode' text='Activate previously selected layer' checkable=False shortcut=';'
+ACTION objectName='save_node_as_image' text='&Save Layer/Mask...' checkable=False shortcut=''
+ACTION objectName='save_vector_node_to_svg' text='Save Vector Layer as SVG...' checkable=False shortcut=''
+ACTION objectName='duplicatelayer' text='&Duplicate Layer or Mask' checkable=False shortcut='Ctrl+J'
+ACTION objectName='copy_layer_clipboard' text='Copy Layer' checkable=False shortcut=''
+ACTION objectName='cut_layer_clipboard' text='Cut Layer' checkable=False shortcut=''
+ACTION objectName='paste_layer_from_clipboard' text='Paste Layer' checkable=False shortcut=''
+ACTION objectName='create_quick_group' text='Quick Group' checkable=False shortcut='Ctrl+G'
+ACTION objectName='create_quick_clipping_group' text='Quick Clipping Group' checkable=False shortcut='Ctrl+Shift+G'
+ACTION objectName='quick_ungroup' text='Quick Ungroup' checkable=False shortcut='Ctrl+Alt+G'
+ACTION objectName='select_all_layers' text='All Layers' checkable=False shortcut=''
+ACTION objectName='select_visible_layers' text='Visible Layers' checkable=False shortcut=''
+ACTION objectName='select_locked_layers' text='Locked Layers' checkable=False shortcut=''
+ACTION objectName='select_invisible_layers' text='Invisible Layers' checkable=False shortcut=''
+ACTION objectName='select_unlocked_layers' text='Unlocked Layers' checkable=False shortcut=''
+ACTION objectName='new_from_visible' text='&New Layer From Visible' checkable=False shortcut=''
+ACTION objectName='create_reference_image_from_active_layer' text='Reference Image from Layer' checkable=False shortcut=''
+ACTION objectName='create_reference_image_from_visible_canvas' text='Reference Image from Visible' checkable=False shortcut=''
+ACTION objectName='pin_to_timeline' text='Pin to Timeline' checkable=True shortcut=''
+ACTION objectName='add_new_paint_layer' text='Add &Paint Layer' checkable=False shortcut='Ins'
+ACTION objectName='add_new_group_layer' text='Add &Group Layer' checkable=False shortcut=''
+ACTION objectName='add_new_clone_layer' text='Add &Clone Layer' checkable=False shortcut=''
+ACTION objectName='add_new_shape_layer' text='Add &Vector Layer' checkable=False shortcut='Shift+Ins'
+ACTION objectName='add_new_adjustment_layer' text='Add &Filter Layer...' checkable=False shortcut=''
+ACTION objectName='add_new_fill_layer' text='Add &Fill Layer...' checkable=False shortcut=''
+ACTION objectName='add_new_file_layer' text='Add &File Layer...' checkable=False shortcut=''
+ACTION objectName='add_new_transparency_mask' text='Add &Transparency Mask' checkable=False shortcut=''
+ACTION objectName='add_new_filter_mask' text='Add &Filter Mask...' checkable=False shortcut=''
+ACTION objectName='add_new_fast_color_overlay_mask' text='Add Color &Overlay Mask' checkable=False shortcut=''
+ACTION objectName='add_new_colorize_mask' text='Add &Colorize Mask' checkable=False shortcut=''
+ACTION objectName='add_new_transform_mask' text='Add &Transform Mask' checkable=False shortcut=''
+ACTION objectName='add_new_selection_mask' text='Add &Local Selection' checkable=False shortcut=''
+ACTION objectName='convert_to_paint_layer' text='Convert to &Paint Layer' checkable=False shortcut=''
+ACTION objectName='convert_to_selection_mask' text='Convert to &Selection Mask' checkable=False shortcut=''
+ACTION objectName='convert_to_filter_mask' text='Convert to &Filter Mask...' checkable=False shortcut=''
+ACTION objectName='convert_to_transparency_mask' text='Convert to &Transparency Mask' checkable=False shortcut=''
+ACTION objectName='convert_to_animated' text='Convert to &Animated Layer' checkable=False shortcut=''
+ACTION objectName='convert_to_file_layer' text='Convert to &File Layer...' checkable=False shortcut=''
+ACTION objectName='isolate_active_layer' text='&Isolate Active Layer' checkable=True shortcut=''
+ACTION objectName='isolate_active_group' text='&Isolate Active Group' checkable=True shortcut=''
+ACTION objectName='toggle_layer_visibility' text='Toggle layer &visibility' checkable=False shortcut=''
+ACTION objectName='toggle_layer_lock' text='&Toggle layer lock' checkable=False shortcut=''
+ACTION objectName='toggle_layer_inherit_alpha' text='Toggle layer alpha &inheritance' checkable=False shortcut=''
+ACTION objectName='toggle_layer_alpha_lock' text='Toggle layer &alpha' checkable=False shortcut=''
+ACTION objectName='split_alpha_into_mask' text='&Alpha into Mask' checkable=False shortcut=''
+ACTION objectName='split_alpha_write' text='&Write as Alpha' checkable=False shortcut=''
+ACTION objectName='split_alpha_save_merged' text='&Save Merged...' checkable=False shortcut=''
+ACTION objectName='import_layer_from_file' text='I&mport Layer...' checkable=False shortcut=''
+ACTION objectName='image_properties' text='&Properties...' checkable=False shortcut=''
+ACTION objectName='import_layer_as_paint_layer' text='&as Paint Layer...' checkable=False shortcut=''
+ACTION objectName='import_layer_as_transparency_mask' text='as &Transparency Mask...' checkable=False shortcut=''
+ACTION objectName='import_layer_as_filter_mask' text='as &Filter Mask...' checkable=False shortcut=''
+ACTION objectName='import_layer_as_selection_mask' text='as &Selection Mask...' checkable=False shortcut=''
+ACTION objectName='image_color' text='&Image Background Color and Transparency...' checkable=False shortcut=''
+ACTION objectName='view_grid' text='Show &Grid' checkable=True shortcut="Ctrl+Shift+'"
+ACTION objectName='view_snap_to_grid' text='Snap To Grid' checkable=True shortcut='Ctrl+Shift+;'
+ACTION objectName='view_toggle_painting_assistants' text='S&how Painting Assistants' checkable=True shortcut=''
+ACTION objectName='view_toggle_assistant_previews' text='Show &Assistant Previews' checkable=True shortcut=''
+ACTION objectName='view_toggle_reference_images' text='S&how Reference Images' checkable=True shortcut=''
+ACTION objectName='force_palette_colors' text='Force Palette Colors' checkable=True shortcut=''
+ACTION objectName='make_brush_color_lighter' text='Make brush color lighter' checkable=False shortcut='L'
+ACTION objectName='make_brush_color_darker' text='Make brush color darker' checkable=False shortcut='K'
+ACTION objectName='make_brush_color_saturated' text='Make brush color more saturated' checkable=False shortcut=''
+ACTION objectName='make_brush_color_desaturated' text='Make brush color more desaturated' checkable=False shortcut=''
+ACTION objectName='shift_brush_color_clockwise' text='Shift brush color hue clockwise' checkable=False shortcut=''
+ACTION objectName='shift_brush_color_counter_clockwise' text='Shift brush color hue counter-clockwise' checkable=False shortcut=''
+ACTION objectName='make_brush_color_redder' text='Make brush color more red' checkable=False shortcut=''
+ACTION objectName='make_brush_color_greener' text='Make brush color more green' checkable=False shortcut=''
+ACTION objectName='make_brush_color_bluer' text='Make brush color more blue' checkable=False shortcut=''
+ACTION objectName='make_brush_color_yellower' text='Make brush color more yellow' checkable=False shortcut=''
+ACTION objectName='increase_opacity' text='Increase Opacity' checkable=False shortcut='O'
+ACTION objectName='decrease_opacity' text='Decrease Opacity' checkable=False shortcut='I'
+ACTION objectName='increase_flow' text='Increase Flow' checkable=False shortcut=''
+ACTION objectName='decrease_flow' text='Decrease Flow' checkable=False shortcut=''
+ACTION objectName='increase_fade' text='Increase Fade' checkable=False shortcut=''
+ACTION objectName='decrease_fade' text='Decrease Fade' checkable=False shortcut=''
+ACTION objectName='increase_scatter' text='Increase Scatter' checkable=False shortcut=''
+ACTION objectName='decrease_scatter' text='Decrease Scatter' checkable=False shortcut=''
+ACTION objectName='mirror_canvas' text='Mirror View' checkable=True shortcut='M'
+ACTION objectName='mirror_canvas_around_cursor' text='Mirror View Around Cursor' checkable=True shortcut='Alt+M'
+ACTION objectName='mirror_canvas_around_canvas' text='Mirror View Around Canvas' checkable=True shortcut=''
+ACTION objectName='patterns' text='&Patterns' checkable=False shortcut=''
+ACTION objectName='gradients' text='&Gradients' checkable=False shortcut=''
+ACTION objectName='dual' text='&Choose foreground and background colors' checkable=False shortcut=''
+ACTION objectName='erase_action' text='Set eraser mode' checkable=True shortcut='E'
+ACTION objectName='eraser_preset_action' text='Toggle eraser preset' checkable=True shortcut=''
+ACTION objectName='eraser_select_preset_action' text='Select eraser preset' checkable=True shortcut=''
+ACTION objectName='brush_select_preset_action' text='Select brush preset' checkable=True shortcut=''
+ACTION objectName='reload_preset_action' text='Reload Original Preset' checkable=False shortcut=''
+ACTION objectName='preserve_alpha' text='Preserve Alpha' checkable=True shortcut=''
+ACTION objectName='mirrorX-hideDecorations' text='Hide Mirror X Line' checkable=True shortcut=''
+ACTION objectName='mirrorX-lock' text='Lock X Line' checkable=True shortcut=''
+ACTION objectName='mirrorX-moveToCenter' text='Move to Canvas Center X' checkable=False shortcut=''
+ACTION objectName='mirrorY-hideDecorations' text='Hide Mirror Y Line' checkable=True shortcut=''
+ACTION objectName='mirrorY-lock' text='Lock Y Line' checkable=True shortcut=''
+ACTION objectName='mirrorY-moveToCenter' text='Move to Canvas Center Y' checkable=False shortcut=''
+ACTION objectName='hmirror_action' text='Horizontal Mirror Tool' checkable=True shortcut=''
+ACTION objectName='vmirror_action' text='Vertical Mirror Tool' checkable=True shortcut=''
+ACTION objectName='Next Blending Mode' text='Next Blending Mode' checkable=False shortcut='Alt+Shift++'
+ACTION objectName='Previous Blending Mode' text='Previous Blending Mode' checkable=False shortcut='Alt+Shift+-'
+ACTION objectName='Select Normal Blending Mode' text='Select Normal Blending Mode' checkable=False shortcut='Alt+Shift+N'
+ACTION objectName='Select Dissolve Blending Mode' text='Select Dissolve Blending Mode' checkable=False shortcut='Alt+Shift+I'
+ACTION objectName='Select Behind Blending Mode' text='Select Behind Blending Mode' checkable=False shortcut='Alt+Shift+Q'
+ACTION objectName='Select Clear Blending Mode' text='Select Clear Blending Mode' checkable=False shortcut='Alt+Shift+R'
+ACTION objectName='Select Darken Blending Mode' text='Select Darken Blending Mode' checkable=False shortcut='Alt+Shift+K'
+ACTION objectName='Select Multiply Blending Mode' text='Select Multiply Blending Mode' checkable=False shortcut='Alt+Shift+M'
+ACTION objectName='Select Color Burn Blending Mode' text='Select Color Burn Blending Mode' checkable=False shortcut='Alt+Shift+B'
+ACTION objectName='Select Linear Burn Blending Mode' text='Select Linear Burn Blending Mode' checkable=False shortcut='Alt+Shift+A'
+ACTION objectName='Select Lighten Blending Mode' text='Select Lighten Blending Mode' checkable=False shortcut='Alt+Shift+G'
+ACTION objectName='Select Screen Blending Mode' text='Select Screen Blending Mode' checkable=False shortcut='Alt+Shift+S'
+ACTION objectName='Select Color Dodge Blending Mode' text='Select Color Dodge Blending Mode' checkable=False shortcut='Alt+Shift+D'
+ACTION objectName='Select Linear Dodge Blending Mode' text='Select Linear Dodge Blending Mode' checkable=False shortcut='Alt+Shift+W'
+ACTION objectName='Select Overlay Blending Mode' text='Select Overlay Blending Mode' checkable=False shortcut='Alt+Shift+O'
+ACTION objectName='Select Hard Overlay Blending Mode' text='Select Hard Overlay Blending Mode' checkable=False shortcut='Alt+Shift+P'
+ACTION objectName='Select Soft Light Blending Mode' text='Select Soft Light Blending Mode' checkable=False shortcut='Alt+Shift+F'
+ACTION objectName='Select Hard Light Blending Mode' text='Select Hard Light Blending Mode' checkable=False shortcut='Alt+Shift+H'
+ACTION objectName='Select Vivid Light Blending Mode' text='Select Vivid Light Blending Mode' checkable=False shortcut='Alt+Shift+V'
+ACTION objectName='Select Linear Light Blending Mode' text='Select Linear Light Blending Mode' checkable=False shortcut='Alt+Shift+J'
+ACTION objectName='Select Pin Light Blending Mode' text='Select Pin Light Blending Mode' checkable=False shortcut='Alt+Shift+Z'
+ACTION objectName='Select Hard Mix Blending Mode' text='Select Hard Mix Blending Mode' checkable=False shortcut='Alt+Shift+L'
+ACTION objectName='Select Difference Blending Mode' text='Select Difference Blending Mode' checkable=False shortcut='Alt+Shift+E'
+ACTION objectName='Select Exclusion Blending Mode' text='Select Exclusion Blending Mode' checkable=False shortcut='Alt+Shift+X'
+ACTION objectName='Select Hue Blending Mode' text='Select Hue Blending Mode' checkable=False shortcut='Alt+Shift+U'
+ACTION objectName='Select Saturation Blending Mode' text='Select Saturation Blending Mode' checkable=False shortcut='Alt+Shift+T'
+ACTION objectName='Select Color Blending Mode' text='Select Color Blending Mode' checkable=False shortcut='Alt+Shift+C'
+ACTION objectName='Select Luminosity Blending Mode' text='Select Luminosity Blending Mode' checkable=False shortcut='Alt+Shift+Y'
+ACTION objectName='composite_actions' text='Brush composite' checkable=False shortcut=''
+ACTION objectName='brushslider1' text='Brush option slider 1' checkable=False shortcut=''
+ACTION objectName='brushslider2' text='Brush option slider 2' checkable=False shortcut=''
+ACTION objectName='brushslider3' text='Brush option slider 3' checkable=False shortcut=''
+ACTION objectName='brushslider4' text='Brush option slider 4' checkable=False shortcut=''
+ACTION objectName='brushslider5' text='Brush option slider 5' checkable=False shortcut=''
+ACTION objectName='next_favorite_preset' text='Next Favourite Preset' checkable=False shortcut=','
+ACTION objectName='previous_favorite_preset' text='Previous Favourite Preset' checkable=False shortcut='.'
+ACTION objectName='previous_preset' text='Switch to Previous Preset' checkable=False shortcut='/'
+ACTION objectName='show_brush_presets' text='Show Brush Presets' checkable=False shortcut='F6'
+ACTION objectName='mirror_actions' text='Mirror' checkable=False shortcut=''
+ACTION objectName='workspaces' text='Workspaces' checkable=False shortcut=''
+ACTION objectName='show_brush_editor' text='Show Brush Editor' checkable=True shortcut='F5'
+ACTION objectName='disable_pressure' text='Use Pen Pressure' checkable=True shortcut=''
+ACTION objectName='paintops' text="&Painter's Tools" checkable=False shortcut=''
+ACTION objectName='chooseForegroundColor' text='&Open Foreground color selector' checkable=False shortcut=''
+ACTION objectName='chooseBackgroundColor' text='&Open Background color selector' checkable=False shortcut=''
+ACTION objectName='docker_box' text='Show Docker Box' checkable=False shortcut=''
+ACTION objectName='dockerBox' text='&Docker Box' checkable=False shortcut=''
+ACTION objectName='imagesize' text='Scale Image To &New Size...' checkable=False shortcut='Ctrl+Alt+I'
+ACTION objectName='canvassize' text='R&esize Canvas...' checkable=False shortcut='Ctrl+Alt+C'
+ACTION objectName='layersize' text='Scale &Layers to new Size...' checkable=False shortcut=''
+ACTION objectName='scaleAllLayers' text='Scale All &Layers to new Size...' checkable=False shortcut=''
+ACTION objectName='selectionscale' text='Sca&le...' checkable=False shortcut=''
+ACTION objectName='buginfo' text='Show Krita log for bug reports.' checkable=False shortcut=''
+ACTION objectName='sysinfo' text='Show system information for bug reports.' checkable=False shortcut=''
+ACTION objectName='color_management_report' text='Show color management information' checkable=False shortcut=''
+ACTION objectName='dbexplorer' text='&Explore Resources Cache Database...' checkable=False shortcut=''
+ACTION objectName='clones_array' text='Clones &Array...' checkable=False shortcut=''
+ACTION objectName='colorrange' text='S&elect from Color Range...' checkable=False shortcut=''
+ACTION objectName='selectopaque' text='Select &Opaque (Replace)' checkable=False shortcut=''
+ACTION objectName='selectopaque_add' text='Select Opaque (&Add)' checkable=False shortcut=''
+ACTION objectName='selectopaque_subtract' text='Select Opaque (&Subtract)' checkable=False shortcut=''
+ACTION objectName='selectopaque_intersect' text='Select Opaque (&Intersect)' checkable=False shortcut=''
+ACTION objectName='imagecolorspaceconversion' text='&Convert Image Color Space...' checkable=False shortcut=''
+ACTION objectName='layercolorspaceconversion' text='&Convert Layer Color Space...' checkable=False shortcut=''
+ACTION objectName='unifylayerscolorspace' text='Unify Layers Color Space' checkable=False shortcut=''
+ACTION objectName='QMic' text="Start G'MIC-Qt" checkable=False shortcut=''
+ACTION objectName='QMicAgain' text="Re-apply the last G'MIC filter" checkable=False shortcut=''
+ACTION objectName='imagesplit' text='Im&age Split ' checkable=False shortcut=''
+ACTION objectName='layersplit' text='Split Layer...' checkable=False shortcut=''
+ACTION objectName='growselection' text='&Grow Selection...' checkable=False shortcut=''
+ACTION objectName='shrinkselection' text='S&hrink Selection...' checkable=False shortcut=''
+ACTION objectName='borderselection' text='&Border Selection...' checkable=False shortcut=''
+ACTION objectName='featherselection' text='&Feather Selection...' checkable=False shortcut='Shift+F6'
+ACTION objectName='smoothselection' text='S&mooth' checkable=False shortcut=''
+ACTION objectName='offsetimage' text='&Offset Image...' checkable=False shortcut=''
+ACTION objectName='offsetlayer' text='&Offset Layers...' checkable=False shortcut=''
+ACTION objectName='LayerGroupSwitcher/previous' text='Move into previous group' checkable=False shortcut=''
+ACTION objectName='LayerGroupSwitcher/next' text='Move into next group' checkable=False shortcut=''
+ACTION objectName='manage_bundles' text='Manage Resource Libraries...' checkable=False shortcut=''
+ACTION objectName='manage_resources' text='Manage Resources...' checkable=False shortcut=''
+ACTION objectName='rotateimage' text='&Rotate Image...' checkable=False shortcut=''
+ACTION objectName='rotateImageCW90' text='Rotate &Image 90° to the Right' checkable=False shortcut=''
+ACTION objectName='rotateImage180' text='Rotate Image &180°' checkable=False shortcut=''
+ACTION objectName='rotateImageCCW90' text='Rotate Image &90° to the Left' checkable=False shortcut=''
+ACTION objectName='mirrorImageHorizontal' text='&Mirror Image Horizontally' checkable=False shortcut=''
+ACTION objectName='mirrorImageVertical' text='Mirror Image &Vertically' checkable=False shortcut=''
+ACTION objectName='rotatelayer' text='&Rotate Layers...' checkable=False shortcut=''
+ACTION objectName='rotateLayer180' text='Rotate Layers &180°' checkable=False shortcut=''
+ACTION objectName='rotateLayerCW90' text='Rotate &Layers 90° to the Right' checkable=False shortcut=''
+ACTION objectName='rotateLayerCCW90' text='Rotate Layers &90° to the Left' checkable=False shortcut=''
+ACTION objectName='rotateAllLayers' text='&Rotate All Layers...' checkable=False shortcut=''
+ACTION objectName='rotateAllLayersCW90' text='Rotate All &Layers 90° to the Right' checkable=False shortcut=''
+ACTION objectName='rotateAllLayersCCW90' text='Rotate All Layers &90° to the Left' checkable=False shortcut=''
+ACTION objectName='rotateAllLayers180' text='Rotate All Layers &180°' checkable=False shortcut=''
+ACTION objectName='sample_screen_color' text='&Sample Screen Color' checkable=False shortcut=''
+ACTION objectName='sample_screen_color_real_canvas' text='&Sample Screen Color (Sample Real Canvas)' checkable=False shortcut=''
+ACTION objectName='separate' text='Separate Ima&ge...' checkable=False shortcut=''
+ACTION objectName='shearimage' text='&Shear Image...' checkable=False shortcut=''
+ACTION objectName='shearlayer' text='&Shear Layers...' checkable=False shortcut=''
+ACTION objectName='shearAllLayers' text='&Shear All Layers...' checkable=False shortcut=''
+ACTION objectName='waveletdecompose' text='Wavelet Decompose ...' checkable=False shortcut=''
+ACTION objectName='EditLayerMetaData' text='&Edit metadata...' checkable=False shortcut=''
+ACTION objectName='KisToolCrop' text='Crop Tool' checkable=False shortcut='C'
+ACTION objectName='KritaFill/KisToolGradient' text='Gradient Tool' checkable=False shortcut='G'
+ACTION objectName='increase_brush_size' text='Increase Brush Size' checkable=False shortcut=']'
+ACTION objectName='decrease_brush_size' text='Decrease Brush Size' checkable=False shortcut='['
+ACTION objectName='rotate_brush_tip_clockwise' text='Rotate brush tip clockwise' checkable=False shortcut=''
+ACTION objectName='rotate_brush_tip_clockwise_precise' text='Rotate brush tip clockwise (precise)' checkable=False shortcut=''
+ACTION objectName='rotate_brush_tip_counter_clockwise' text='Rotate brush tip counter-clockwise' checkable=False shortcut=''
+ACTION objectName='rotate_brush_tip_counter_clockwise_precise' text='Rotate brush tip counter-clockwise (precise)' checkable=False shortcut=''
+ACTION objectName='ZoomTool' text='Zoom Tool' checkable=False shortcut=''
+ACTION objectName='KisToolEncloseAndFill' text='Enclose and Fill Tool' checkable=False shortcut=''
+ACTION objectName='SvgTextTool' text='Text Tool' checkable=False shortcut=''
+ACTION objectName='svg_align_center' text='Align Center' checkable=False shortcut='Ctrl+Alt+C'
+ACTION objectName='svg_align_justified' text='Align Block' checkable=False shortcut='Ctrl+Alt+R'
+ACTION objectName='svg_align_left' text='Align Left' checkable=False shortcut=''
+ACTION objectName='svg_align_right' text='Align Right' checkable=False shortcut='Ctrl+Alt+R'
+ACTION objectName='svg_decrease_font_size' text='Decrease Font Size' checkable=False shortcut='Ctrl+<'
+ACTION objectName='svg_font_kerning' text='Kerning' checkable=True shortcut=''
+ACTION objectName='svg_format_italic' text='Italic' checkable=True shortcut='Ctrl+I'
+ACTION objectName='svg_format_strike_through' text='Strikethrough' checkable=True shortcut=''
+ACTION objectName='svg_format_subscript' text='Subscript' checkable=True shortcut='Ctrl+Shift+B'
+ACTION objectName='svg_format_superscript' text='Superscript' checkable=True shortcut='Ctrl+Shift+P'
+ACTION objectName='svg_format_underline' text='Underline' checkable=True shortcut='Ctrl+U'
+ACTION objectName='svg_increase_font_size' text='Increase Font Size' checkable=False shortcut='Ctrl+>'
+ACTION objectName='svg_weight_black' text='Black' checkable=True shortcut=''
+ACTION objectName='svg_weight_bold' text='Bold' checkable=True shortcut='Ctrl+B'
+ACTION objectName='svg_weight_demi' text='Demi' checkable=True shortcut=''
+ACTION objectName='svg_weight_light' text='Light' checkable=True shortcut='Ctrl+L'
+ACTION objectName='svg_weight_normal' text='Normal' checkable=True shortcut=''
+ACTION objectName='svg_insert_special_character' text='Glyph Palette...' checkable=False shortcut='Alt+Shift+G'
+ACTION objectName='svg_paste_rich_text' text='Paste Rich Text' checkable=False shortcut=''
+ACTION objectName='svg_paste_plain_text' text='Paste Plain Text' checkable=False shortcut=''
+ACTION objectName='text_type_preformatted' text='Convert Text To Preformatted' checkable=True shortcut=''
+ACTION objectName='text_type_pre_positioned' text='Convert Text To Pre-positioned' checkable=True shortcut=''
+ACTION objectName='text_type_inline_wrap' text='Convert Text To Inline Wrapped' checkable=True shortcut=''
+ACTION objectName='svg_type_setting_move_selection_start_down_1_px' text='Move Text Selection Down By 1 Pixel' checkable=False shortcut=''
+ACTION objectName='svg_type_setting_move_selection_start_up_1_px' text='Move Text Selection Up By 1 Pixel' checkable=False shortcut=''
+ACTION objectName='svg_type_setting_move_selection_start_left_1_px' text='Move Text Selection Left By 1 Pixel' checkable=False shortcut=''
+ACTION objectName='svg_type_setting_move_selection_start_right_1_px' text='Move Text Selection Right By 1 Pixel' checkable=False shortcut=''
+ACTION objectName='svg_remove_transforms_from_range' text='Remove Character Transforms' checkable=False shortcut=''
+ACTION objectName='svg_clear_formatting' text='Clear Formatting' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolBrush' text='Freehand Brush Tool' checkable=False shortcut='B'
+ACTION objectName='set_no_brush_smoothing' text='Brush Smoothing: Disabled' checkable=False shortcut=''
+ACTION objectName='set_simple_brush_smoothing' text='Brush Smoothing: Basic' checkable=False shortcut=''
+ACTION objectName='set_weighted_brush_smoothing' text='Brush Smoothing: Weighted' checkable=False shortcut=''
+ACTION objectName='set_stabilizer_brush_smoothing' text='Brush Smoothing: Stabilizer' checkable=False shortcut=''
+ACTION objectName='set_pixel_perfect_smoothing' text='Brush Smoothing: Pixel' checkable=False shortcut=''
+ACTION objectName='toggle_assistant' text='Toggle Snap To Assistants' checkable=True shortcut='Ctrl+Shift+L'
+ACTION objectName='KritaShape/KisToolSmartPatch' text='Smart Patch Tool' checkable=False shortcut=''
+ACTION objectName='InteractionTool' text='Select Shapes Tool' checkable=False shortcut=''
+ACTION objectName='object_order_front' text='Bring to &Front' checkable=False shortcut='Ctrl+Shift+]'
+ACTION objectName='object_order_raise' text='&Raise' checkable=False shortcut='Ctrl+Alt+]'
+ACTION objectName='object_order_lower' text='&Lower' checkable=False shortcut='Ctrl+Alt+['
+ACTION objectName='object_order_back' text='Send to &Back' checkable=False shortcut='Ctrl+Shift+['
+ACTION objectName='object_align_horizontal_left' text='Align Left' checkable=False shortcut=''
+ACTION objectName='object_align_horizontal_center' text='Horizontally Center' checkable=False shortcut=''
+ACTION objectName='object_align_horizontal_right' text='Align Right' checkable=False shortcut=''
+ACTION objectName='object_align_vertical_top' text='Align Top' checkable=False shortcut=''
+ACTION objectName='object_align_vertical_center' text='Vertically Center' checkable=False shortcut=''
+ACTION objectName='object_align_vertical_bottom' text='Align Bottom' checkable=False shortcut=''
+ACTION objectName='object_distribute_horizontal_left' text='Distribute Left' checkable=False shortcut=''
+ACTION objectName='object_distribute_horizontal_center' text='Distribute Centers Horizontally' checkable=False shortcut=''
+ACTION objectName='object_distribute_horizontal_right' text='Distribute Right' checkable=False shortcut=''
+ACTION objectName='object_distribute_horizontal_gaps' text='Distribute Horizontal Gap' checkable=False shortcut=''
+ACTION objectName='object_distribute_vertical_top' text='Distribute Top' checkable=False shortcut=''
+ACTION objectName='object_distribute_vertical_center' text='Distribute Centers Vertically' checkable=False shortcut=''
+ACTION objectName='object_distribute_vertical_bottom' text='Distribute Bottom' checkable=False shortcut=''
+ACTION objectName='object_distribute_vertical_gaps' text='Distribute Vertical Gap' checkable=False shortcut=''
+ACTION objectName='object_group' text='Group' checkable=False shortcut=''
+ACTION objectName='object_ungroup' text='Ungroup' checkable=False shortcut=''
+ACTION objectName='object_transform_rotate_90_cw' text='Rotate 90° CW' checkable=False shortcut=''
+ACTION objectName='object_transform_rotate_90_ccw' text='Rotate 90° CCW' checkable=False shortcut=''
+ACTION objectName='object_transform_rotate_180' text='Rotate 180°' checkable=False shortcut=''
+ACTION objectName='object_transform_mirror_horizontally' text='Mirror Horizontally' checkable=False shortcut=''
+ACTION objectName='object_transform_mirror_vertically' text='Mirror Vertically' checkable=False shortcut=''
+ACTION objectName='object_transform_reset' text='Reset Transformations' checkable=False shortcut=''
+ACTION objectName='object_unite' text='Unite' checkable=False shortcut=''
+ACTION objectName='object_intersect' text='Intersect' checkable=False shortcut=''
+ACTION objectName='object_subtract' text='Subtract' checkable=False shortcut=''
+ACTION objectName='object_split' text='Split' checkable=False shortcut=''
+ACTION objectName='add_shape_to_flow_area' text='Flow Text in Shape' checkable=False shortcut=''
+ACTION objectName='subtract_shape_from_flow_area' text='Subtract Shape from Text Chain' checkable=False shortcut=''
+ACTION objectName='put_text_on_path' text='Put Text On Path' checkable=False shortcut=''
+ACTION objectName='remove_shapes_from_text_flow' text='Remove Shapes from Text Chain' checkable=False shortcut=''
+ACTION objectName='flow_shape_type_toggle' text='Toggle Flow Shape Type' checkable=False shortcut=''
+ACTION objectName='flow_shape_order_back' text='Set Flow Shape as Last' checkable=False shortcut=''
+ACTION objectName='flow_shape_order_earlier' text='Move Shape Earlier In Chain.' checkable=False shortcut=''
+ACTION objectName='flow_shape_order_later' text='Move Shape Later In Chain.' checkable=False shortcut=''
+ACTION objectName='flow_shape_order_front' text='Set Shape As First In Chain' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolEllipse' text='Ellipse Tool' checkable=False shortcut='Shift+J'
+ACTION objectName='KisToolSelectRectangular' text='Rectangular Selection Tool' checkable=False shortcut='Ctrl+R'
+ACTION objectName='selection_tool_mode_add' text='Selection Mode: Add' checkable=False shortcut=''
+ACTION objectName='selection_tool_mode_replace' text='Selection Mode: Replace' checkable=False shortcut=''
+ACTION objectName='selection_tool_mode_subtract' text='Selection Mode: Subtract' checkable=False shortcut=''
+ACTION objectName='selection_tool_mode_intersect' text='Selection Mode: Intersect' checkable=False shortcut=''
+ACTION objectName='KisToolSelectPolygonal' text='Polygonal Selection Tool' checkable=False shortcut=''
+ACTION objectName='undo_polygon_selection' text='Undo Polygon Selection Points' checkable=False shortcut='Shift+Z'
+ACTION objectName='ToolReferenceImages' text='Reference Images Tool' checkable=False shortcut=''
+ACTION objectName='KisToolPencil' text='Freehand Path Tool' checkable=False shortcut=''
+ACTION objectName='KisToolPolyline' text='Polyline Tool' checkable=False shortcut=''
+ACTION objectName='KisToolSelectSimilar' text='Similar Color Selection Tool' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolKnife' text='Comic Panel Editing Tool' checkable=False shortcut=''
+ACTION objectName='PanTool' text='Pan Tool' checkable=False shortcut=''
+ACTION objectName='KisToolSelectElliptical' text='Elliptical Selection Tool' checkable=False shortcut='J'
+ACTION objectName='KisToolPath' text='Bezier Curve Tool' checkable=False shortcut=''
+ACTION objectName='KisToolSelectOutline' text='Freehand Selection Tool' checkable=False shortcut=''
+ACTION objectName='KisToolSelectContiguous' text='Contiguous Selection Tool' checkable=False shortcut=''
+ACTION objectName='KritaTransform/KisToolMove' text='Move Tool' checkable=False shortcut='T'
+ACTION objectName='movetool-move-up' text='Move up' checkable=False shortcut='Up'
+ACTION objectName='movetool-move-down' text='Move down' checkable=False shortcut='Down'
+ACTION objectName='movetool-move-left' text='Move left' checkable=False shortcut='Left'
+ACTION objectName='movetool-move-right' text='Move right' checkable=False shortcut='Right'
+ACTION objectName='movetool-move-up-more' text='Move up more' checkable=False shortcut='Shift+Up'
+ACTION objectName='movetool-move-down-more' text='Move down more' checkable=False shortcut='Shift+Down'
+ACTION objectName='movetool-move-left-more' text='Move left more' checkable=False shortcut='Shift+Left'
+ACTION objectName='movetool-move-right-more' text='Move right more' checkable=False shortcut='Shift+Right'
+ACTION objectName='movetool-show-coordinates' text='Show Coordinates' checkable=True shortcut='Ctrl+Alt+Shift+C'
+ACTION objectName='KarbonCalligraphyTool' text='Calligraphy' checkable=False shortcut=''
+ACTION objectName='calligraphy_increase_width' text='Calligraphy: increase width' checkable=False shortcut=''
+ACTION objectName='calligraphy_decrease_width' text='Calligraphy: decrease width' checkable=False shortcut=''
+ACTION objectName='calligraphy_increase_angle' text='Calligraphy: increase angle' checkable=False shortcut=''
+ACTION objectName='calligraphy_decrease_angle' text='Calligraphy: decrease angle' checkable=False shortcut=''
+ACTION objectName='KisToolSelectMagnetic' text='Magnetic Selection Tool' checkable=False shortcut=''
+ACTION objectName='KritaSelected/KisToolColorSampler' text='Color Sampler' checkable=False shortcut='P'
+ACTION objectName='KisToolSelectPath' text='Bezier Curve Selection Tool' checkable=False shortcut=''
+ACTION objectName='KisToolPolygon' text='Polygon Tool' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolDyna' text='Dynamic Brush Tool' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolMultiBrush' text='Multibrush Tool' checkable=False shortcut='Q'
+ACTION objectName='KisAssistantTool' text='Assistant Tool' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolRectangle' text='Rectangle Tool' checkable=False shortcut='Shift+R'
+ACTION objectName='KritaFill/KisToolFill' text='Fill Tool' checkable=False shortcut='F'
+ACTION objectName='KritaShape/KisToolLazyBrush' text='Colorize Mask Tool' checkable=False shortcut=''
+ACTION objectName='PathTool' text='Edit Shapes Tool' checkable=False shortcut=''
+ACTION objectName='pathpoint-corner' text='Corner point' checkable=False shortcut=''
+ACTION objectName='pathpoint-smooth' text='Smooth point' checkable=False shortcut=''
+ACTION objectName='pathpoint-symmetric' text='Symmetric Point' checkable=False shortcut=''
+ACTION objectName='pathpoint-curve' text='Make curve point' checkable=False shortcut=''
+ACTION objectName='pathpoint-line' text='Make line point' checkable=False shortcut=''
+ACTION objectName='pathsegment-line' text='Segment to Line' checkable=False shortcut='F'
+ACTION objectName='pathsegment-curve' text='Segment to Curve' checkable=False shortcut='Shift+C'
+ACTION objectName='pathpoint-insert' text='Insert point' checkable=False shortcut='Ins'
+ACTION objectName='pathpoint-remove' text='Remove point' checkable=False shortcut='Backspace'
+ACTION objectName='path-break-point' text='Break at point' checkable=False shortcut=''
+ACTION objectName='path-break-segment' text='Break at segment' checkable=False shortcut=''
+ACTION objectName='path-break-selection' text='Break at selection' checkable=False shortcut='Ctrl+B'
+ACTION objectName='pathpoint-join' text='Join with segment' checkable=False shortcut='J'
+ACTION objectName='pathpoint-merge' text='Merge points' checkable=False shortcut=''
+ACTION objectName='convert-to-path' text='To Path' checkable=False shortcut='P'
+ACTION objectName='KritaShape/KisToolMeasure' text='Measurement Tool' checkable=False shortcut=''
+ACTION objectName='KisToolTransform' text='Transform Tool' checkable=False shortcut='Ctrl+T'
+ACTION objectName='KisToolTransformFree' text='Transform Tool (Free Transform)' checkable=False shortcut=''
+ACTION objectName='KisToolTransformPerspective' text='Transform Tool (Perspective Transform)' checkable=False shortcut=''
+ACTION objectName='KisToolTransformWarp' text='Transform Tool (Warp Transform)' checkable=False shortcut=''
+ACTION objectName='KisToolTransformCage' text='Transform Tool (Cage Transform)' checkable=False shortcut=''
+ACTION objectName='KisToolTransformLiquify' text='Transform Tool (Liquify Transform)' checkable=False shortcut=''
+ACTION objectName='KisToolTransformMesh' text='Transform Tool (Mesh Transform)' checkable=False shortcut=''
+ACTION objectName='KritaShape/KisToolLine' text='Line Tool' checkable=False shortcut=''
+ACTION objectName='add_scalar_keyframes' text='Add scalar keyframes' checkable=False shortcut=''
+ACTION objectName='remove_scalar_keyframe' text='Remove scalar keyframe' checkable=False shortcut=''
+ACTION objectName='interpolation_constant' text='Hold constant value. No interpolation.' checkable=False shortcut=''
+ACTION objectName='interpolation_linear' text='Linear interpolation.' checkable=False shortcut=''
+ACTION objectName='interpolation_bezier' text='Bezier curve interpolation.' checkable=False shortcut=''
+ACTION objectName='tangents_sharp' text='Sharp interpolation tangents.' checkable=False shortcut=''
+ACTION objectName='tangents_smooth' text='Smooth interpolation tangents.' checkable=False shortcut=''
+ACTION objectName='zoom_to_fit_range' text='Zoom view to fit channel range.' checkable=False shortcut=''
+ACTION objectName='zoom_to_fit_curve' text='Zoom view to fit curve.' checkable=False shortcut=''
+ACTION objectName='drop_frames' text='Drop Frames' checkable=True shortcut=''
+ACTION objectName='show-global-selection-mask' text='&Show Global Selection Mask' checkable=True shortcut=''
+ACTION objectName='RenameCurrentLayer' text='Rename current layer' checkable=False shortcut='F2'
+ACTION objectName='layer_properties' text='&Properties...' checkable=False shortcut='F3'
+ACTION objectName='remove_layer' text='&Remove Layer' checkable=False shortcut='Shift+Del'
+ACTION objectName='move_layer_up' text='Move Layer or Mask Up' checkable=False shortcut='Ctrl+PgUp'
+ACTION objectName='move_layer_down' text='Move Layer or Mask Down' checkable=False shortcut='Ctrl+PgDown'
+ACTION objectName='set-copy-from' text='Set Copy F&rom...' checkable=False shortcut=''
+ACTION objectName='toggle_layer_soloing' text='Toggle Layer Soloing' checkable=False shortcut=''
+ACTION objectName='toggle_onion_skin' text='Toggle onion skin' checkable=False shortcut=''
+ACTION objectName='create_snapshot' text='Create Snapshot' checkable=False shortcut=''
+ACTION objectName='switchto_snapshot' text='Switch to Selected Snapshot' checkable=False shortcut=''
+ACTION objectName='remove_snapshot' text='Remove Selected Snapshot' checkable=False shortcut=''
+ACTION objectName='insert_column_left' text='Insert Column Left' checkable=False shortcut=''
+ACTION objectName='insert_column_right' text='Insert Column Right' checkable=False shortcut=''
+ACTION objectName='insert_multiple_columns' text='Insert Multiple Columns' checkable=False shortcut=''
+ACTION objectName='remove_columns_and_pull' text='Remove Column and Pull' checkable=False shortcut=''
+ACTION objectName='remove_columns' text='Remove Column' checkable=False shortcut=''
+ACTION objectName='insert_hold_column' text='Insert Hold Column' checkable=False shortcut=''
+ACTION objectName='insert_multiple_hold_columns' text='Insert Multiple Hold Columns' checkable=False shortcut=''
+ACTION objectName='remove_hold_column' text='Remove Hold Column' checkable=False shortcut=''
+ACTION objectName='remove_multiple_hold_columns' text='Remove Multiple Hold Columns' checkable=False shortcut=''
+ACTION objectName='mirror_columns' text='Mirror Columns' checkable=False shortcut=''
+ACTION objectName='clear_animation_cache' text='Clear Cache' checkable=False shortcut=''
+ACTION objectName='copy_columns_to_clipboard' text='Copy Columns' checkable=False shortcut=''
+ACTION objectName='cut_columns_to_clipboard' text='Cut Columns' checkable=False shortcut=''
+ACTION objectName='paste_columns_from_clipboard' text='Paste Columns' checkable=False shortcut=''
+ACTION objectName='add_blank_frame' text='Create Blank Frame' checkable=False shortcut=''
+ACTION objectName='add_duplicate_frame' text='Create Duplicate Frame' checkable=False shortcut=''
+ACTION objectName='insert_keyframe_left' text='Insert Keyframe Left' checkable=False shortcut=''
+ACTION objectName='insert_keyframe_right' text='Insert Keyframe Right' checkable=False shortcut=''
+ACTION objectName='insert_multiple_keyframes' text='Insert Multiple Keyframes' checkable=False shortcut=''
+ACTION objectName='remove_frames_and_pull' text='Remove Frame and Pull' checkable=False shortcut=''
+ACTION objectName='remove_frames' text='Remove Keyframe' checkable=False shortcut=''
+ACTION objectName='insert_hold_frame' text='Insert Hold Frame' checkable=False shortcut=''
+ACTION objectName='insert_multiple_hold_frames' text='Insert Multiple Hold Frames' checkable=False shortcut=''
+ACTION objectName='remove_hold_frame' text='Remove Hold Frame' checkable=False shortcut=''
+ACTION objectName='remove_multiple_hold_frames' text='Remove Multiple Hold Frames' checkable=False shortcut=''
+ACTION objectName='mirror_frames' text='Mirror Frames' checkable=False shortcut=''
+ACTION objectName='copy_frames' text='Copy Keyframes' checkable=False shortcut=''
+ACTION objectName='copy_frames_as_clones' text='Clone Keyframes' checkable=False shortcut=''
+ACTION objectName='make_clones_unique' text='Make Unique' checkable=False shortcut=''
+ACTION objectName='cut_frames' text='Cut Keyframes' checkable=False shortcut=''
+ACTION objectName='paste_frames' text='Paste Keyframes' checkable=False shortcut=''
+ACTION objectName='set_start_time' text='Set Start Time' checkable=False shortcut=''
+ACTION objectName='set_end_time' text='Set End Time' checkable=False shortcut=''
+ACTION objectName='update_playback_range' text='Update Playback Range' checkable=False shortcut=''
+ACTION objectName='toggle_playback' text='Play / pause animation' checkable=False shortcut=''
+ACTION objectName='stop_playback' text='Stop animation' checkable=False shortcut=''
+ACTION objectName='previous_frame' text='Previous Frame' checkable=False shortcut=''
+ACTION objectName='next_frame' text='Next Frame' checkable=False shortcut=''
+ACTION objectName='previous_keyframe' text='Previous Keyframe' checkable=False shortcut=''
+ACTION objectName='next_keyframe' text='Next Keyframe' checkable=False shortcut=''
+ACTION objectName='previous_matching_keyframe' text='Previous Matching Keyframe' checkable=False shortcut=''
+ACTION objectName='next_matching_keyframe' text='Next Matching Keyframe' checkable=False shortcut=''
+ACTION objectName='previous_unfiltered_keyframe' text='Previous Unfiltered Keyframe' checkable=False shortcut=''
+ACTION objectName='next_unfiltered_keyframe' text='Next Unfiltered Keyframe' checkable=False shortcut=''
+ACTION objectName='first_frame' text='First Frame' checkable=False shortcut=''
+ACTION objectName='last_frame' text='Last Frame' checkable=False shortcut=''
+ACTION objectName='auto_key' text='Auto Frame Mode' checkable=True shortcut=''
+ACTION objectName='show_wg_color_selector' text='Show wide-gamut color selector' checkable=False shortcut='Shift+O'
+ACTION objectName='show_wg_shade_selector' text='Show wide-gamut shade selector' checkable=False shortcut=''
+ACTION objectName='show_wg_mypaint_selector' text='Show MyPaint shade selector' checkable=False shortcut=''
+ACTION objectName='show_wg_color_history' text='Show color history' checkable=False shortcut=''
+ACTION objectName='wgcs_lighten_color' text='Make color lighter' checkable=False shortcut=''
+ACTION objectName='wgcs_darken_color' text='Make color darker' checkable=False shortcut=''
+ACTION objectName='wgcs_increase_saturation' text='Increase color saturation' checkable=False shortcut=''
+ACTION objectName='wgcs_decrease_saturation' text='Decrease color saturation' checkable=False shortcut=''
+ACTION objectName='wgcs_shift_hue_clockwise' text='Shift hue clockwise' checkable=False shortcut=''
+ACTION objectName='wgcs_shift_hue_counterclockwise' text='Shift hue counter-clockwise' checkable=False shortcut=''
+ACTION objectName='file_new' text='&New...' checkable=False shortcut='Ctrl+N'
+ACTION objectName='file_open' text='&Open...' checkable=False shortcut='Ctrl+O'
+ACTION objectName='file_quit' text='&Quit' checkable=False shortcut='Ctrl+Q'
+ACTION objectName='options_configure_toolbars' text='Configure Tool&bars...' checkable=False shortcut=''
+ACTION objectName='fullscreen' text='F&ull Screen Mode' checkable=True shortcut='Ctrl+Shift+F'
+ACTION objectName='file_open_recent' text='Open &Recent' checkable=False shortcut=''
+ACTION objectName='file_save' text='&Save' checkable=False shortcut='Ctrl+S'
+ACTION objectName='file_save_as' text='Save &As...' checkable=False shortcut='Ctrl+Shift+S'
+ACTION objectName='edit_undo' text='Undo ' checkable=False shortcut='Ctrl+Z'
+ACTION objectName='edit_redo' text='Redo ' checkable=False shortcut='Ctrl+Shift+Z'
+ACTION objectName='file_import_animation' text='Import animation frames...' checkable=False shortcut=''
+ACTION objectName='file_import_video_animation' text='Import video animation...' checkable=False shortcut=''
+ACTION objectName='render_animation' text='&Render Animation...' checkable=False shortcut=''
+ACTION objectName='render_animation_again' text='&Render Animation Again' checkable=False shortcut=''
+ACTION objectName='file_close_all' text='&Close All' checkable=False shortcut='Ctrl+Shift+W'
+ACTION objectName='file_import_file' text='Open ex&isting Document as Untitled Document...' checkable=False shortcut=''
+ACTION objectName='file_export_file' text='E&xport...' checkable=False shortcut=''
+ACTION objectName='file_export_advanced' text='Export Advanced...' checkable=False shortcut=''
+ACTION objectName='file_documentinfo' text='&Document Information' checkable=False shortcut=''
+ACTION objectName='theme_menu' text='&Themes' checkable=False shortcut=''
+ACTION objectName='view_toggledockers' text='&Show Dockers' checkable=True shortcut=''
+ACTION objectName='reset_configurations' text='Reset All Settings' checkable=False shortcut=''
+ACTION objectName='view_detached_canvas' text='Detach Canvas' checkable=True shortcut=''
+ACTION objectName='view_toggledockertitlebars' text='Sho&w Docker Titlebars' checkable=True shortcut=''
+ACTION objectName='settings_dockers_menu' text='&Dockers' checkable=False shortcut=''
+ACTION objectName='window' text='&Window' checkable=False shortcut=''
+ACTION objectName='style_menu' text='Styles' checkable=False shortcut=''
+ACTION objectName='windows_cascade' text='C&ascade' checkable=False shortcut=''
+ACTION objectName='windows_tile' text='&Tile' checkable=False shortcut=''
+ACTION objectName='windows_next' text='N&ext' checkable=False shortcut=''
+ACTION objectName='windows_previous' text='Previous' checkable=False shortcut=''
+ACTION objectName='view_newwindow' text='&New Window' checkable=False shortcut=''
+ACTION objectName='file_close' text='C&lose' checkable=False shortcut='Ctrl+W'
+ACTION objectName='file_sessions' text='Sessions...' checkable=False shortcut=''
+ACTION objectName='command_bar_open' text='Search Actions' checkable=False shortcut='Ctrl+Return'
+ACTION objectName='options_configure' text='&Configure Krita...' checkable=False shortcut=''
+ACTION objectName='expanding_spacer_0' text='Expanding Spacer' checkable=False shortcut=''
+ACTION objectName='expanding_spacer_1' text='Expanding Spacer' checkable=False shortcut=''
+ACTION objectName='lock_toolbars' text='Lock Toolbars' checkable=True shortcut=''
+ACTION objectName='help_contents' text='Krita &Handbook' checkable=False shortcut='F1'
+ACTION objectName='help_report_bug' text='&Report Bug...' checkable=False shortcut=''
+ACTION objectName='switch_application_language' text='Switch Application &Language...' checkable=False shortcut=''
+ACTION objectName='help_about_app' text='&About Krita' checkable=False shortcut=''
+ACTION objectName='help_about_kde' text='About &KDE' checkable=False shortcut=''
+ACTION objectName='pykrita_theme_creator' text='Theme Creator' checkable=False shortcut=''
+ACTION objectName='color_space' text='Color Space' checkable=False shortcut=''
+ACTION objectName='document_tools' text='Document Tools' checkable=False shortcut=''
+ACTION objectName='export_layers' text='Export Layers' checkable=False shortcut=''
+ACTION objectName='filter_manager' text='Filter Manager' checkable=False shortcut=''
+ACTION objectName='mutate' text='Mutate' checkable=False shortcut='Ctrl+Alt+Shift+M'
+ACTION objectName='plugin_importer_file' text='Import Python Plugin from File...' checkable=False shortcut=''
+ACTION objectName='plugin_importer_web' text='Import Python Plugin from Web...' checkable=False shortcut=''
+ACTION objectName='python_scripter' text='Scripter' checkable=False shortcut=''
+ACTION objectName='ten_brushes' text='Ten Brushes' checkable=False shortcut=''
+ACTION objectName='activate_preset_1' text='Activate Brush Preset 1' checkable=False shortcut='Ctrl+Alt+1'
+ACTION objectName='activate_preset_2' text='Activate Brush Preset 2' checkable=False shortcut='Ctrl+Alt+2'
+ACTION objectName='activate_preset_3' text='Activate Brush Preset 3' checkable=False shortcut='Ctrl+Alt+3'
+ACTION objectName='activate_preset_4' text='Activate Brush Preset 4' checkable=False shortcut='Ctrl+Alt+4'
+ACTION objectName='activate_preset_5' text='Activate Brush Preset 5' checkable=False shortcut='Ctrl+Alt+5'
+ACTION objectName='activate_preset_6' text='Activate Brush Preset 6' checkable=False shortcut='Ctrl+Alt+6'
+ACTION objectName='activate_preset_7' text='Activate Brush Preset 7' checkable=False shortcut='Ctrl+Alt+7'
+ACTION objectName='activate_preset_8' text='Activate Brush Preset 8' checkable=False shortcut='Ctrl+Alt+8'
+ACTION objectName='activate_preset_9' text='Activate Brush Preset 9' checkable=False shortcut='Ctrl+Alt+9'
+ACTION objectName='activate_preset_0' text='Activate Brush Preset 0' checkable=False shortcut='Ctrl+Alt+0'
+ACTION objectName='ten_scripts' text='Ten Scripts' checkable=False shortcut=''
+ACTION objectName='execute_script_1' text='Execute Script 1' checkable=False shortcut='Ctrl+Shift+1'
+ACTION objectName='execute_script_2' text='Execute Script 2' checkable=False shortcut='Ctrl+Shift+2'
+ACTION objectName='execute_script_3' text='Execute Script 3' checkable=False shortcut='Ctrl+Shift+3'
+ACTION objectName='execute_script_4' text='Execute Script 4' checkable=False shortcut='Ctrl+Shift+4'
+ACTION objectName='execute_script_5' text='Execute Script 5' checkable=False shortcut='Ctrl+Shift+5'
+ACTION objectName='execute_script_6' text='Execute Script 6' checkable=False shortcut='Ctrl+Shift+6'
+ACTION objectName='execute_script_7' text='Execute Script 7' checkable=False shortcut='Ctrl+Shift+7'
+ACTION objectName='execute_script_8' text='Execute Script 8' checkable=False shortcut='Ctrl+Shift+8'
+ACTION objectName='execute_script_9' text='Execute Script 9' checkable=False shortcut='Ctrl+Shift+9'
+ACTION objectName='execute_script_10' text='Execute Script 10' checkable=False shortcut='Ctrl+Shift+0'
+ACTION objectName='recorder_record_toggle' text='Record Timelapse' checkable=True shortcut=''
+ACTION objectName='recorder_export' text='Export Timelapse...' checkable=False shortcut=''
+ACTION objectName='mainToolBar' text='Hide File Toolbar' checkable=True shortcut=''
+ACTION objectName='editToolBar' text='Hide Edit Toolbar' checkable=True shortcut=''
+ACTION objectName='BrushesAndStuff' text='Hide Brushes and Stuff Toolbar' checkable=True shortcut=''
+ACTION objectName='customToolBar1' text='Hide Custom toolbar 1 Toolbar' checkable=True shortcut=''
+ACTION objectName='customToolBar2' text='Hide Custom toolbar 2 Toolbar' checkable=True shortcut=''
+ACTION objectName='show_color_selector' text='Show color selector' checkable=False shortcut='Shift+I'
+ACTION objectName='show_mypaint_shade_selector' text='Show MyPaint shade selector' checkable=False shortcut='Shift+M'
+ACTION objectName='show_minimal_shade_selector' text='Show minimal shade selector' checkable=False shortcut='Shift+N'
+ACTION objectName='show_color_history' text='Show color history' checkable=False shortcut='H'
+ACTION objectName='show_common_colors' text='Show common colors' checkable=False shortcut='U'
+ACTION objectName='update_composition' text='Update Composition' checkable=False shortcut=''
+ACTION objectName='rename_composition' text='Rename Composition...' checkable=False shortcut=''
+createAction_doc=createAction(self, id: str|None, text: str|None = '', menuLocation: str|None = '') -> QAction|None
+readSetting_doc=readSetting(self, group: str|None, name: str|None, defaultValue: str|None) -> str
+writeSetting_doc=writeSetting(self, group: str|None, name: str|None, value: str|None)
+=== END ===

@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaCraft - Interactive Color Harmony Engine</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-2: #121419;
+      --surface-3: #222630;
+      --border: #2a2f3a;
+      --border-hover: #3f4656;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #4f8ff7;
+      --accent-hover: #3b7be0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: conic-gradient(from 0deg, #ff3b30, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff3b30);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.btn {
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover {
+      border-color: var(--border-hover);
+      background: #2a2f3c;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.btn-sm {
+      background: var(--surface-3);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.btn-sm:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .wheel-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    canvas {
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hex-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      gap: 8px;
+    }
+
+    .hex-preview-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    input[type="text"],
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+
+    select.compact-select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .hex-input-wrap input[type="text"] {
+      border: none;
+      padding: 4px 0;
+      font-family: monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .slider-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-header strong {
+      color: var(--text);
+      font-family: monospace;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      grid-template-areas:
+        "palette preview"
+        "proportions preview";
+      column-gap: 16px;
+      row-gap: 10px;
+      align-items: stretch;
+      align-content: start;
+    }
+
+    @media (max-width: 720px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "palette"
+          "proportions"
+          "preview";
+      }
+    }
+
+    .selected-palette-card {
+      grid-area: palette;
+      min-width: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .selected-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tone-slider-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      min-width: 195px;
+    }
+
+    .tone-slider-box label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tone-slider-box input[type="range"] {
+      width: 96px;
+    }
+
+    .tone-slider-val {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .color-boxes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .color-box-tile {
+      flex: 1;
+      min-width: 104px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px;
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.15s ease;
+    }
+
+    .color-box-tile:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tile-hex {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .tile-meta {
+      font-family: monospace;
+      font-size: 10px;
+      opacity: 0.9;
+      line-height: 1.2;
+    }
+
+    .lock-mini-btn {
+      background: rgba(15, 17, 21, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lock-mini-btn.locked {
+      background: rgba(245, 158, 11, 0.9);
+      border-color: #fde68a;
+      color: #111827;
+    }
+
+    .vertical-proportion-card {
+      grid-area: preview;
+      align-self: stretch;
+      min-width: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vertical-ratio-summary {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .vertical-rect {
+      height: 180px;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vertical-segment {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: height 0.2s ease, background-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .vertical-segment-pct {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .vertical-segment-meta {
+      font-size: 9px;
+      font-weight: 600;
+      opacity: 0.92;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .lock-btn {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .saved-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saved-swatches {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .saved-dot {
+      height: 20px;
+      flex: 1;
+      border-radius: 4px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f2430;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .proportion-engine {
+      grid-area: proportions;
+      min-width: 0;
+      align-self: start;
+      margin-top: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: grid;
+      gap: 6px;
+    }
+    .proportion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .proportion-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .proportion-style {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .proportion-style .compact-select {
+      padding: 4px 7px;
+      min-height: 27px;
+    }
+    .proportion-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 5px 10px;
+      align-items: end;
+    }
+    .proportion-field {
+      display: grid;
+      gap: 1px;
+      min-width: 0;
+    }
+    .proportion-range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .proportion-range-head output {
+      color: var(--text);
+      font-family: monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .proportion-field input[type="range"] { margin: 0; height: 15px; }
+    .proportion-field { min-width: 0; }
+    .proportion-range-head > span:first-child { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-weight: 650; min-width: 0; }
+    .proportion-range-head output { max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+    .proportion-color-chip { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 3px; border: 1px solid rgba(127,127,127,.3); display: inline-block; }
+    .proportion-engine .proportion-footnote { font-size: 9px; line-height: 1.25; }
+    .proportion-engine > .proportion-footnote:not(#styleProfileDescription):not(#styleProfileSource) { display: none; }
+    #styleProfileDescription { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+    #styleProfileSource { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 8px; }
+    .proportion-engine .compact-select { min-width: 0; }
+    .vertical-segment { flex: 0 0 auto; min-height: 0; }
+    .vertical-segment-pct { text-shadow: 0 1px 3px rgba(0,0,0,.28); }
+    .vertical-segment-meta { text-shadow: 0 1px 3px rgba(0,0,0,.28); }
+
+    .proportion-results {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      min-height: 150px;
+    }
+    .proportion-ratio-bar {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 7px;
+      min-height: 150px;
+    }
+    .proportion-ratio-segment {
+      width: 100%;
+      min-height: 0;
+      transition: flex-basis 160ms ease, background-color 160ms ease;
+    }
+    .proportion-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+    }
+    .proportion-swatch {
+      min-height: 66px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 7px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,.35);
+      cursor: pointer;
+    }
+    .proportion-swatch strong { font-size: 10px; text-transform: uppercase; letter-spacing: .35px; }
+    .proportion-swatch span, .proportion-swatch code { font-family: monospace; font-size: 11px; }
+    .proportion-footnote { color: var(--muted); font-size: 10px; line-height: 1.4; }
+    @media (max-width: 520px) {
+      .proportion-style { grid-template-columns: 1fr; gap: 5px; }
+      .proportion-header { align-items: flex-start; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <h1>ChromaCraft Engine</h1>
+      <span>HSV | OKLCH | RYB</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="resetAllBtn" title="Reset wheel, spread, tone step, and locks to default">Reset Defaults</button>
+      <button class="btn" id="randomizeBtn" title="Shortcut: Spacebar">Randomize (Space)</button>
+      <button class="btn" id="savePaletteBtn">Save Palette</button>
+      <button class="btn btn-primary" id="exportKritaBtn">Export Krita (.gpl)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="section-title">
+        <span>Color Wheel Controller</span>
+        <span id="readoutText" style="font-family: monospace; color: var(--text);">H:210 S:85% V:92%</span>
+      </div>
+
+      <div class="toggles-grid">
+        <div class="segmented" id="wheelTypeToggle">
+          <button data-val="rgb" class="active">RGB Wheel</button>
+          <button data-val="ryb">RYB Painter</button>
+        </div>
+        <div class="segmented" id="spaceToggle">
+          <button data-val="hsv" class="active">HSV Box</button>
+          <button data-val="oklch">OKLCH Space</button>
+        </div>
+      </div>
+
+      <div class="wheel-stage">
+        <canvas id="wheelCanvas" width="310" height="310"></canvas>
+      </div>
+
+      <div class="input-row">
+        <div class="hex-input-wrap">
+          <div class="hex-preview-dot" id="basePreviewDot"></div>
+          <input type="text" id="hexInput" value="#2488EB" maxlength="7" aria-label="Base Hex Color" />
+        </div>
+        <button class="btn" id="applyHexBtn">Set Base</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div class="section-title"><span>Harmony Rule</span></div>
+        <select id="harmonySelect">
+          <option value="complementary">Complementary (2 Hues - 180 deg)</option>
+          <option value="split_complementary" selected>Split-Complementary (3 Hues)</option>
+          <option value="triadic">Triadic (3 Hues - 120 deg)</option>
+          <option value="analogous_3">Analogous (3 Hues)</option>
+          <option value="analogous_5">Analogous (5 Hues)</option>
+          <option value="tetradic">Tetradic / Rectangular (4 Hues)</option>
+          <option value="square">Square (4 Hues - 90 deg)</option>
+          <option value="accented_analogous">Accented Analogous (4 Hues)</option>
+          <option value="monochromatic">Monochromatic (1 Hue)</option>
+        </select>
+      </div>
+
+      <div class="slider-group" id="spreadControlGroup">
+        <div class="slider-header">
+          <span id="spreadLabel">Harmony Spread Angle</span>
+          <div class="slider-header-right">
+            <strong id="spreadValue">30 deg</strong>
+            <button type="button" class="btn-sm" id="resetSpreadBtn">Reset</button>
+          </div>
+        </div>
+        <input type="range" id="spreadSlider" min="10" max="60" value="30" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>Harmony Workspace</span>
+        <span id="engineBadge">Digital RGB | Standard HSV</span>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="selected-palette-card">
+          <div class="selected-toolbar">
+            <div class="section-title"><span>Selected Palette</span></div>
+            <div class="tone-slider-box">
+              <label for="toneStepSlider">Tone Step</label>
+              <input type="range" id="toneStepSlider" min="-65" max="80" step="1" value="0" />
+              <span class="tone-slider-val" id="toneStepValue">Base</span>
+              <button type="button" class="btn-sm" id="resetToneBtn" title="Reset to Base">Reset</button>
+            </div>
+          </div>
+
+          <div class="color-boxes-row" id="colorBoxesRow"></div>
+        </div>
+
+        <div class="vertical-proportion-card">
+          <div class="section-title">
+            <span>Palette Ratio Preview</span>
+            <span class="proportion-footnote" id="proportionTotal">100% total</span>
+          </div>
+          <div class="vertical-ratio-summary" id="ratioSummary">60% / 30% / 10%</div>
+          <div class="vertical-rect" id="verticalRatioRect" role="img" aria-label="Live vertical preview of palette color proportions"></div>
+          <p class="proportion-footnote">This preview shows the actual relative area assigned to each harmony color. Adjust the matching sliders below.</p>
+        </div>
+        <section class="proportion-engine" aria-labelledby="proportionEngineTitle">
+        <div class="proportion-header">
+          <span id="proportionEngineTitle">Palette Color Proportions</span>
+          <div class="proportion-header-actions">
+            <button type="button" class="btn-sm" id="resetProportionsBtn">Reset ratios</button>
+          </div>
+        </div>
+        <label class="proportion-style" for="proportionStyle">
+          <span>Rendering style</span>
+          <select id="proportionStyle" class="compact-select">
+            <optgroup label="Illustration styles">
+              <option value="whimsical">Whimsical</option>
+              <option value="storybook">Storybook</option>
+              <option value="cozy">Cozy Fantasy</option>
+              <option value="dreamy">Dreamy / Ethereal</option>
+              <option value="gouache">Gouache</option>
+              <option value="painterly">Painterly Fantasy</option>
+              <option value="fairytale">Fairytale</option>
+              <option value="folk">Folk Art</option>
+              <option value="retro">Retro Storybook</option>
+              <option value="cartoon">Soft Cartoon Painterly</option>
+              <option value="botanical">Botanical</option>
+              <option value="fairycore">Fairycore</option>
+              <option value="semireal">Stylized Semi-Realism</option>
+              <option value="portrait">Portrait</option>
+              <option value="cottage">Cottagecore</option>
+              <option value="pastel">Pastel</option>
+              <option value="anime" selected>Anime</option>
+            </optgroup>
+            <optgroup label="Mood and design styles">
+              <option value="cinematic">Cinematic</option>
+              <option value="vintage">Vintage</option>
+              <option value="editorial">Editorial</option>
+              <option value="minimalist">Minimalist</option>
+              <option value="earthy">Earthy</option>
+              <option value="nocturne">Nocturne</option>
+            </optgroup>
+            <optgroup label="Color and material styles">
+              <option value="monochrome">Monochromatic</option>
+              <option value="graphite">Graphite</option>
+              <option value="jewel">Jewel tones</option>
+              <option value="neon">Night neon</option>
+              <option value="marine">Marine</option>
+              <option value="desert">Desert</option>
+              <option value="industrial">Industrial</option>
+              <option value="candy">Candy</option>
+              <option value="stainedglass">Stained glass</option>
+              <option value="holographic">Holographic</option>
+              <option value="aurora">Aurora</option>
+              <option value="volcanic">Volcanic</option>
+              <option value="glacial">Glacial</option>
+              <option value="velvet">Velvet</option>
+              <option value="comic">Comic</option>
+              <option value="sunset">Sunset</option>
+              <option value="metal">Metal</option>
+            </optgroup>
+          </select>
+        </label>
+        <p class="proportion-footnote" id="styleProfileDescription">Crisp color separation, clear light/shadow structure and a controlled complementary accent.</p>
+        <div id="proportionControls" class="proportion-sliders" aria-live="polite"></div>
+        <p class="proportion-footnote">One control is created for each color in the selected harmony. Changing one percentage redistributes the remaining colors proportionally, keeping the palette total at exactly 100%. The vertical preview above updates live.</p>
+        <p class="proportion-footnote" id="styleProfileSource">Style profiles adapted from the uploaded Swatch Tool engine files: <code>app.js</code> and the style selector in the supplied HTML.</p>
+      </section>
+      </div>
+
+
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="section-title"><span>Export Palette</span></div>
+        <div class="export-row">
+          <button class="btn" id="copyCssBtn">Copy CSS Variables</button>
+          <button class="btn" id="copyJsonBtn">Copy JSON</button>
+          <button class="btn" id="downloadGplBtn">Download GIMP/Krita (.gpl)</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="section-title">
+          <span>Saved Palettes</span>
+          <span id="savedCount" style="font-family: monospace;">0 saved</span>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-banner" id="toastBanner">Copied to clipboard</div>
+
+  <script>
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const harmonySelect = document.getElementById("harmonySelect");
+    const toneStepSlider = document.getElementById("toneStepSlider");
+    const toneStepValue = document.getElementById("toneStepValue");
+    const spreadSlider = document.getElementById("spreadSlider");
+    const spreadValue = document.getElementById("spreadValue");
+    const spreadLabel = document.getElementById("spreadLabel");
+    const spreadControlGroup = document.getElementById("spreadControlGroup");
+    const colorBoxesRow = document.getElementById("colorBoxesRow");
+    const verticalRatioRect = document.getElementById("verticalRatioRect");
+    const ratioSummary = document.getElementById("ratioSummary");
+    const readoutText = document.getElementById("readoutText");
+    const engineBadge = document.getElementById("engineBadge");
+    const hexInput = document.getElementById("hexInput");
+    const basePreviewDot = document.getElementById("basePreviewDot");
+    const toastBanner = document.getElementById("toastBanner");
+    const savedList = document.getElementById("savedList");
+    const savedCount = document.getElementById("savedCount");
+
+    const DEFAULTS = {
+      wheelHue: 210,
+      s: 0.85,
+      v: 0.92,
+      mode: "split_complementary",
+      spread: 30,
+      toneShift: 0
+    };
+
+    const state = {
+      wheelHue: DEFAULTS.wheelHue,
+      s: DEFAULTS.s,
+      v: DEFAULTS.v,
+      mode: DEFAULTS.mode,
+      spread: DEFAULTS.spread,
+      toneShift: DEFAULTS.toneShift,
+      wheelType: "rgb",
+      colorSpace: "hsv",
+      lockedColors: {},
+      dragTarget: null
+    };
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const outerR = 145;
+    const innerR = 115;
+    const sqHalf = Math.floor((innerR - 10) / Math.SQRT2);
+    const sqLeft = cx - sqHalf;
+    const sqTop = cy - sqHalf;
+    const sqSize = sqHalf * 2;
+
+    const RYB_TO_RGB_STOPS = [
+      [0, 0],
+      [60, 30],
+      [120, 60],
+      [180, 120],
+      [240, 240],
+      [300, 285],
+      [360, 360]
+    ];
+
+    function rybHueToRgbHue(rybDeg) {
+      const h = ((rybDeg % 360) + 360) % 360;
+      for (let i = 0; i < RYB_TO_RGB_STOPS.length - 1; i++) {
+        const [x0, y0] = RYB_TO_RGB_STOPS[i];
+        const [x1, y1] = RYB_TO_RGB_STOPS[i + 1];
+        if (h >= x0 && h <= x1) {
+          return y0 + ((h - x0) / (x1 - x0)) * (y1 - y0);
+        }
+      }
+      return h;
+    }
+
+    function rgbHueToRybHue(rgbDeg) {
+      const h = ((rgbDeg % 360) + 360) % 360;
+      for (let i = 0; i < RYB_TO_RGB_STOPS.length - 1; i++) {
+        const [x0, y0] = RYB_TO_RGB_STOPS[i];
+        const [x1, y1] = RYB_TO_RGB_STOPS[i + 1];
+        if (h >= y0 && h <= y1) {
+          return x0 + ((h - y0) / (y1 - y0)) * (x1 - x0);
+        }
+      }
+      return h;
+    }
+
+    function wheelAngleToRgbHue(wheelDeg) {
+      return state.wheelType === "ryb"
+        ? rybHueToRgbHue(wheelDeg)
+        : ((wheelDeg % 360) + 360) % 360;
+    }
+
+    function hsvToRgb(h, s, v) {
+      h = ((h % 360) + 360) % 360;
+      const c = v * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = v - c;
+      let r1 = 0, g1 = 0, b1 = 0;
+
+      if (h < 60) [r1, g1, b1] = [c, x, 0];
+      else if (h < 120) [r1, g1, b1] = [x, c, 0];
+      else if (h < 180) [r1, g1, b1] = [0, c, x];
+      else if (h < 240) [r1, g1, b1] = [0, x, c];
+      else if (h < 300) [r1, g1, b1] = [x, 0, c];
+      else [r1, g1, b1] = [c, 0, x];
+
+      return [
+        Math.round((r1 + m) * 255),
+        Math.round((g1 + m) * 255),
+        Math.round((b1 + m) * 255)
+      ];
+    }
+
+    function rgbToHsv(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const d = max - min;
+      let h = 0;
+      const s = max === 0 ? 0 : d / max;
+      const v = max;
+
+      if (d !== 0) {
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        else if (max === g) h = ((b - r) / d + 2) * 60;
+        else h = ((r - g) / d + 4) * 60;
+      }
+      return [h, s, v];
+    }
+
+    function oklchToLinearSrgb(L, C, hDeg) {
+      const hRad = (hDeg * Math.PI) / 180;
+      const a = C * Math.cos(hRad);
+      const b = C * Math.sin(hRad);
+
+      const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+      const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+      const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+
+      const l = l_ * l_ * l_;
+      const m = m_ * m_ * m_;
+      const s = s_ * s_ * s_;
+
+      return [
+        +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+      ];
+    }
+
+    function inSrgbGamut(rgb) {
+      const eps = 0.0005;
+      return (
+        rgb[0] >= -eps && rgb[0] <= 1 + eps &&
+        rgb[1] >= -eps && rgb[1] <= 1 + eps &&
+        rgb[2] >= -eps && rgb[2] <= 1 + eps
+      );
+    }
+
+    function linearToSrgbChannel(c) {
+      const clamped = Math.max(0, Math.min(1, c));
+      return clamped <= 0.0031308
+        ? 12.92 * clamped
+        : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+    }
+
+    function perceptualHsvToRgb(rgbHue, s, v) {
+      const oklchHue = (rgbHue + 28) % 360;
+      const L = 0.12 + v * 0.80;
+      const targetC = s * 0.32;
+
+      let lin = oklchToLinearSrgb(L, targetC, oklchHue);
+      if (!inSrgbGamut(lin)) {
+        let lo = 0, hi = targetC;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) * 0.5;
+          if (inSrgbGamut(oklchToLinearSrgb(L, mid, oklchHue))) lo = mid;
+          else hi = mid;
+        }
+        lin = oklchToLinearSrgb(L, lo, oklchHue);
+      }
+
+      return [
+        Math.round(linearToSrgbChannel(lin[0]) * 255),
+        Math.round(linearToSrgbChannel(lin[1]) * 255),
+        Math.round(linearToSrgbChannel(lin[2]) * 255)
+      ];
+    }
+
+    function computeRgb(wheelDeg, s, v) {
+      const rgbHue = wheelAngleToRgbHue(wheelDeg);
+      return state.colorSpace === "oklch"
+        ? perceptualHsvToRgb(rgbHue, s, v)
+        : hsvToRgb(rgbHue, s, v);
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map((n) => n.toString(16).padStart(2, "0").toUpperCase()).join("");
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.trim().replace(/^#/, "");
+      if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return null;
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16)
+      ];
+    }
+
+    function getLuminance(r, g, b) {
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    function getOffsetsForMode(mode, spread) {
+      switch (mode) {
+        case "complementary":
+          return [0, 180];
+        case "split_complementary":
+          return [0, 180 - spread, 180 + spread];
+        case "triadic":
+          return [0, 120, 240];
+        case "analogous_3":
+          return [0, -spread, spread];
+        case "analogous_5":
+          return [0, -spread, spread, -spread * 2, spread * 2];
+        case "tetradic":
+          return [0, spread * 2, 180, 180 + spread * 2];
+        case "square":
+          return [0, 90, 180, 270];
+        case "accented_analogous":
+          return [0, -spread, spread, 180];
+        case "monochromatic":
+          return [0];
+        default:
+          return [0];
+      }
+    }
+
+    function getHarmonyRoleLabel(offset, index, count) {
+      if (index === 0) return count === 1 ? "Base" : "Primary";
+      if (state.mode === "complementary") return "Complementary";
+      if (state.mode === "split_complementary") return index === 1 ? "Split complement A" : "Split complement B";
+      if (state.mode === "triadic") return index === 1 ? "Triadic color A" : "Triadic color B";
+      if (state.mode === "analogous_3" || state.mode === "analogous_5") return "Analogous color " + index;
+      if (state.mode === "tetradic") return index === 2 ? "Complementary" : "Tetradic color " + index;
+      if (state.mode === "square") return "Square color " + index;
+      if (state.mode === "accented_analogous") return index === count - 1 ? "Complementary accent" : "Analogous color " + index;
+      return "Harmony color " + (index + 1);
+    }
+
+    function updateSpreadVisibility() {
+      const adjustableModes = ["split_complementary", "analogous_3", "analogous_5", "tetradic", "accented_analogous"];
+      const isAdj = adjustableModes.includes(state.mode);
+      spreadControlGroup.style.display = isAdj ? "flex" : "none";
+      if (state.mode === "tetradic") {
+        spreadLabel.textContent = "Rectangle Angle";
+        spreadValue.textContent = (state.spread * 2) + " deg";
+      } else {
+        spreadLabel.textContent = "Harmony Spread Angle";
+        spreadValue.textContent = state.spread + " deg";
+      }
+    }
+
+    function formatToneLabel(shift) {
+      if (shift === 0) return "Base";
+      return (shift > 0 ? "+" : "") + shift + "%";
+    }
+
+    function getShiftedParams(shift, baseS, baseV) {
+      if (shift === 0) {
+        return { s: baseS, v: baseV };
+      }
+      if (shift > 0) {
+        const t = shift / 80;
+        return {
+          s: Math.max(0.08, baseS * (1 - 0.65 * t)),
+          v: Math.min(1.0, baseV + (1 - baseV) * (0.85 * t))
+        };
+      }
+      const d = Math.abs(shift) / 65;
+      return {
+        s: Math.min(1.0, baseS * (1 + 0.12 * d)),
+        v: Math.max(0.08, baseV * (1 - 0.65 * d))
+      };
+    }
+
+    function buildColorForShift(wheelDeg, baseS, baseV, shift) {
+      const params = getShiftedParams(shift, baseS, baseV);
+      const rgb = computeRgb(wheelDeg, params.s, params.v);
+      return {
+        stepLabel: formatToneLabel(shift),
+        rgb,
+        hex: rgbToHex(...rgb)
+      };
+    }
+
+    function generatePalette() {
+      const offsets = getOffsetsForMode(state.mode, state.spread);
+      ensurePaletteProportions(offsets.length);
+      toneStepSlider.value = state.toneShift;
+      toneStepValue.textContent = formatToneLabel(state.toneShift);
+
+      const primaryLock = state.lockedColors[0];
+      const primaryHue = primaryLock ? primaryLock.wheelHue : state.wheelHue;
+      const primaryS = primaryLock ? primaryLock.s : state.s;
+      const primaryV = primaryLock ? primaryLock.v : state.v;
+      const primaryVariant = buildColorForShift(primaryHue, primaryS, primaryV, state.toneShift);
+      const styleBaseHex = primaryVariant.hex;
+
+      return offsets.map((offset, idx) => {
+        let wheelHue, s, v, baseRgb, baseHex, isLocked = false;
+        if (state.lockedColors[idx]) {
+          const locked = state.lockedColors[idx];
+          wheelHue = locked.wheelHue;
+          s = locked.s;
+          v = locked.v;
+          baseRgb = locked.rgb;
+          baseHex = locked.hex;
+          isLocked = true;
+        } else {
+          wheelHue = (((state.wheelHue + offset) % 360) + 360) % 360;
+          s = state.s;
+          v = state.v;
+          baseRgb = computeRgb(wheelHue, s, v);
+          baseHex = rgbToHex(...baseRgb);
+        }
+
+        const activeVariant = buildColorForShift(wheelHue, s, v, state.toneShift);
+        const styledRgb = applyHarmonyStyle(activeVariant.rgb, idx, offset, styleBaseHex, proportionStyle);
+        const pct = proportionValues[idx] ?? 0;
+        return {
+          wheelHue,
+          s,
+          v,
+          baseRgb,
+          baseHex,
+          rgb: styledRgb,
+          hex: rgbToHex(...styledRgb),
+          stepLabel: activeVariant.stepLabel,
+          isPrimary: idx === 0,
+          isLocked,
+          role: { label: getHarmonyRoleLabel(offset, idx, offsets.length), pct }
+        };
+      });
+    }
+
+    const ringBuffer = document.createElement("canvas");
+    ringBuffer.width = canvas.width;
+    ringBuffer.height = canvas.height;
+    const rCtx = ringBuffer.getContext("2d");
+
+    function buildRingBuffer() {
+      const img = rCtx.createImageData(ringBuffer.width, ringBuffer.height);
+      const data = img.data;
+      for (let y = 0; y < ringBuffer.height; y++) {
+        for (let x = 0; x < ringBuffer.width; x++) {
+          const dx = x - cx;
+          const dy = y - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist >= innerR - 1 && dist <= outerR + 1) {
+            let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+            if (deg < 0) deg += 360;
+            const rgbHue = wheelAngleToRgbHue(deg);
+            const [r, g, b] =
+              state.colorSpace === "oklch"
+                ? perceptualHsvToRgb(rgbHue, 0.95, 0.85)
+                : hsvToRgb(rgbHue, 1, 1);
+
+            let alpha = 255;
+            if (dist < innerR) alpha = Math.max(0, (dist - (innerR - 1)) * 255);
+            if (dist > outerR) alpha = Math.max(0, (outerR + 1 - dist) * 255);
+            const idx = (y * ringBuffer.width + x) * 4;
+            data[idx] = r;
+            data[idx + 1] = g;
+            data[idx + 2] = b;
+            data[idx + 3] = alpha;
+          }
+        }
+      }
+      rCtx.putImageData(img, 0, 0);
+    }
+
+    function drawSquare() {
+      if (state.colorSpace === "hsv") {
+        const [pureR, pureG, pureB] = hsvToRgb(wheelAngleToRgbHue(state.wheelHue), 1, 1);
+        const satGrad = ctx.createLinearGradient(sqLeft, sqTop, sqLeft + sqSize, sqTop);
+        satGrad.addColorStop(0, "#FFFFFF");
+        satGrad.addColorStop(1, rgbToHex(pureR, pureG, pureB));
+        ctx.fillStyle = satGrad;
+        ctx.fillRect(sqLeft, sqTop, sqSize, sqSize);
+
+        const valGrad = ctx.createLinearGradient(sqLeft, sqTop, sqLeft, sqTop + sqSize);
+        valGrad.addColorStop(0, "rgba(0,0,0,0)");
+        valGrad.addColorStop(1, "#000000");
+        ctx.fillStyle = valGrad;
+        ctx.fillRect(sqLeft, sqTop, sqSize, sqSize);
+      } else {
+        const img = ctx.createImageData(sqSize, sqSize);
+        const data = img.data;
+        const rgbHue = wheelAngleToRgbHue(state.wheelHue);
+        for (let y = 0; y < sqSize; y++) {
+          const vNorm = 1 - y / (sqSize - 1);
+          for (let x = 0; x < sqSize; x++) {
+            const sNorm = x / (sqSize - 1);
+            const [r, g, b] = perceptualHsvToRgb(rgbHue, sNorm, vNorm);
+            const idx = (y * sqSize + x) * 4;
+            data[idx] = r;
+            data[idx + 1] = g;
+            data[idx + 2] = b;
+            data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, sqLeft, sqTop);
+      }
+
+      ctx.strokeStyle = "rgba(255,255,255,0.25)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sqLeft, sqTop, sqSize, sqSize);
+    }
+
+    function drawHandle(x, y, radius, isPrimary) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.lineWidth = isPrimary ? 2.5 : 2;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x, y, radius + 1.5, 0, Math.PI * 2);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.85)";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+
+    // Palette style + proportion engine. Adapted from the uploaded Swatch Tool app.js style model.
+    const RATIO_MOODS = {
+      expressive: [58, 19, 12, 7, 4],
+      soft: [48, 24, 15, 9, 4],
+      natural: [54, 22, 13, 7, 4],
+      muted: [63, 19, 10, 5, 3],
+      balanced: [52, 22, 13, 8, 5],
+      cinematic: [68, 18, 8, 4, 2],
+      minimal: [76, 15, 5, 3, 1],
+      dramatic: [64, 19, 9, 5, 3],
+      futuristic: [55, 18, 12, 9, 6],
+      graphic: [57, 19, 12, 7, 5]
+    };
+
+    // light, shadow and chroma values below are taken from the uploaded Swatch Tool styles map.
+    // Added hue/value behavior translates each style's recipe into ChromaCraft's harmony palette.
+    const STYLE_PROFILE_ROWS = [
+      ["whimsical", "Whimsical", .16, .11, 1.03, 7, .018, "expressive", "Bright, imaginative color with lively supporting hues and a soft complementary reflection."],
+      ["storybook", "Storybook", .16, .13, .78, 7, .026, "soft", "Warm storybook color, gentle highlights, softened shadows and readable accent colors."],
+      ["cozy", "Cozy Fantasy", .15, .11, .80, 12, .035, "soft", "Warm golden light, earthy supporting tones and restrained cool contrast."],
+      ["dreamy", "Dreamy / Ethereal", .19, .11, .66, -5, .065, "soft", "Low-chroma atmospheric color, lifted values, misty transitions and luminous accents."],
+      ["gouache", "Gouache", .15, .17, .73, 3, .005, "balanced", "Opaque-paint balance: controlled saturation, solid color masses and muted complements."],
+      ["painterly", "Painterly Fantasy", .17, .19, .94, -2, -.005, "balanced", "Rich painterly color with warm/cool midtone shifts, reflected light and deeper form shadows."],
+      ["fairytale", "Fairytale", .18, .16, 1.04, 8, .025, "expressive", "Saturated fantasy accents, golden light, cool shadows and magical reflected color."],
+      ["folk", "Folk Art", .13, .17, 1.02, 0, .005, "graphic", "Clear decorative color blocks, strong hue separation and saturated triadic accents."],
+      ["retro", "Retro Storybook", .13, .18, .69, 6, .012, "muted", "Aged, muted colors with printed highlights, warm paper influence and soft complements."],
+      ["cartoon", "Soft Cartoon Painterly", .18, .13, .81, 2, .025, "expressive", "Clean cartoon separation with softer highlights, ambient color and defined contour contrast."],
+      ["botanical", "Botanical", .14, .15, .78, -7, .012, "natural", "Organic greens, natural earth notes, soft floral color and restrained chroma."],
+      ["fairycore", "Fairycore", .19, .19, .92, 10, .035, "expressive", "Enchanted greens, bioluminescent lights, forest shadows and magical floral accents."],
+      ["semireal", "Stylized Semi-Realism", .16, .18, .74, 1, 0, "balanced", "Naturalistic midtones, local light, reflected color and form-based shadows."],
+      ["portrait", "Portrait", .15, .17, .72, 6, .018, "soft", "Controlled skin-friendly warmth, subtle blush influence and restrained cool shadows."],
+      ["cottage", "Cottagecore", .15, .14, .65, 8, .025, "natural", "Soft sage, warm cream, gentle earth colors and muted floral accents."],
+      ["pastel", "Pastel", .19, .075, .57, 3, .075, "soft", "High-key values, low chroma, pastel shadows and gentle warm/cool color separation."],
+      ["anime", "Anime", .18, .18, .95, 3, .008, "expressive", "Crisp color separation, clear light/shadow structure, strong accents and controlled complementary contrast."],
+      ["cinematic", "Cinematic", .19, .24, .88, -9, -.035, "cinematic", "Deeper shadow range, controlled dominant colors, cooler ambient contrast and warm key-light influence."],
+      ["vintage", "Vintage", .13, .16, .55, 5, .018, "muted", "Muted chroma, aged warmth, softer contrast and gently weathered supporting colors."],
+      ["editorial", "Editorial", .15, .17, .90, 0, .006, "graphic", "Structured neutral balance, deliberate accents and high-clarity graphic contrast."],
+      ["minimalist", "Minimalist", .12, .14, .53, 0, .018, "minimal", "Reduced chroma, restrained supporting colors, calm value spacing and one deliberate accent."],
+      ["earthy", "Earthy", .13, .17, .59, 4, -.008, "natural", "Low-to-mid chroma, clay and ochre warmth, mineral contrast and natural darks."],
+      ["nocturne", "Nocturne", .20, .21, .78, -13, -.075, "cinematic", "Cool blue-violet ambient color, compressed dark values, moonlit highlights and warm artificial accents."],
+      ["monochrome", "Monochromatic", .18, .20, 1.00, 0, 0, "minimal", "Keeps the harmony colors on one hue family while varying value and chroma for tonal unity.", { monochrome: true }],
+      ["graphite", "Graphite", .18, .20, 0.00, 0, .005, "minimal", "Converts the harmony into a graphite-like neutral value range with no chromatic hue.", { graphite: true }],
+      ["jewel", "Jewel tones", .18, .20, 1.00, 8, -.012, "dramatic", "Deep jewel-like color with saturated mineral accents and controlled rich values.", { primaryHue: 145, accentHue: 285, targetChroma: .22, level: .32 }],
+      ["neon", "Night neon", .18, .20, 1.00, 10, .018, "futuristic", "Electric cyan/blue and magenta accents with dark foundations and luminous chroma.", { primaryHue: 190, accentHue: 320, targetChroma: .27, level: .18 }],
+      ["marine", "Marine", .18, .20, 1.00, -8, -.012, "natural", "Oceanic blue-green color, cool depth and balanced aquatic supporting hues.", { primaryHue: 230, accentHue: 175, targetChroma: .13, level: .55 }],
+      ["desert", "Desert", .18, .20, 1.00, 9, .012, "natural", "Sun-baked ochres, sand warmth, muted terracotta and restrained cool countertones.", { primaryHue: 65, accentHue: 315, targetChroma: .12, level: .68 }],
+      ["industrial", "Industrial", .18, .20, 1.00, -5, -.025, "muted", "Low-chroma steel, concrete and oxidized-metal character with sparse warm accents.", { primaryHue: 245, accentHue: 55, targetChroma: .035, level: .46 }],
+      ["candy", "Candy", .18, .20, 1.00, 5, .085, "soft", "Bright candy pastels, sweet pink/coral warmth and clean playful secondary hues.", { primaryHue: 350, accentHue: 95, targetChroma: .16, level: .78 }],
+      ["stainedglass", "Stained glass", .18, .20, 1.00, 7, -.005, "dramatic", "Bold jewel segmentation, luminous color panes and strongly separated accents.", { primaryHue: 260, accentHue: 25, targetChroma: .23, level: .48 }],
+      ["holographic", "Holographic", .18, .20, 1.00, 5, .045, "futuristic", "Iridescent hue travel, pearlescent highlights and shifting cool/warm reflections.", { primaryHue: 200, accentHue: 310, targetChroma: .12, level: .84 }],
+      ["aurora", "Aurora", .18, .20, 1.00, -7, .035, "futuristic", "Cool atmospheric greens and violets with luminous, soft-edged accent colors.", { primaryHue: 160, accentHue: 285, targetChroma: .20, level: .50 }],
+      ["volcanic", "Volcanic", .18, .20, 1.00, 13, -.035, "dramatic", "Molten warm accents, dark mineral shadows and high-temperature color contrast.", { primaryHue: 35, accentHue: 15, targetChroma: .19, level: .40 }],
+      ["glacial", "Glacial", .18, .20, 1.00, -12, .055, "soft", "Cool blue/ice value range, pale highlights and restrained frozen blue-green accents.", { primaryHue: 235, accentHue: 190, targetChroma: .075, level: .82 }],
+      ["velvet", "Velvet", .18, .20, 1.00, 10, -.025, "muted", "Deep, soft chroma with elegant purple/magenta undertones and subdued highlights.", { primaryHue: 320, accentHue: 285, targetChroma: .15, level: .35 }],
+      ["comic", "Comic", .18, .20, 1.00, 4, .015, "graphic", "Bold ink-like separation, energetic complementary color and punchy midtone contrast.", { primaryHue: 25, accentHue: 245, targetChroma: .22, level: .65 }],
+      ["sunset", "Sunset", .18, .20, 1.00, 15, .025, "dramatic", "Warm sunset progression with gold, coral and violet-leaning contrast.", { sunset: true }],
+      ["metal", "Metal", .22, .25, .45, -4, -.02, "cinematic", "Low-chroma metallic values, strong dark/light separation and cool reflective accents.", { metal: true }]
+    ];
+
+    const STYLE_PROFILES = Object.fromEntries(STYLE_PROFILE_ROWS.map(([id, label, light, shadow, chroma, hueBias, valueBias, ratioMood, description, flags = {}]) => [
+      id, { id, label, light, shadow, chroma, hueBias, valueBias, ratioWeights: RATIO_MOODS[ratioMood], description, ...flags }
+    ]));
+
+    const PROPORTION_STORAGE_KEY = "chromacraft_palette_style_proportions_v2";
+    let proportionStyle = "anime";
+    let proportionValues = [];
+    let currentProportionCount = 0;
+
+    const propClamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    function propHexToRgb(hex) {
+      const clean = String(hex || "").replace("#", "").trim();
+      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean;
+      const num = parseInt(full, 16);
+      if (!Number.isFinite(num)) return { r: 0, g: 0, b: 0 };
+      return { r: ((num >> 16) & 255) / 255, g: ((num >> 8) & 255) / 255, b: (num & 255) / 255 };
+    }
+    function propRgbToHex({ r, g, b }) {
+      const toByte = x => Math.round(propClamp(x, 0, 1) * 255).toString(16).padStart(2, "0");
+      return ("#" + toByte(r) + toByte(g) + toByte(b)).toUpperCase();
+    }
+    function propSrgbToLinear(c) {
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    function propLinearToSrgb(c) {
+      const safe = propClamp(c, 0, 1);
+      return safe <= 0.0031308 ? 12.92 * safe : 1.055 * Math.pow(safe, 1 / 2.4) - 0.055;
+    }
+    function propHexToOklch(hex) {
+      const { r, g, b } = propHexToRgb(hex);
+      const lr = propSrgbToLinear(r), lg = propSrgbToLinear(g), lb = propSrgbToLinear(b);
+      const l = 0.4122214708 * lr + 0.5363325366 * lg + 0.0514459929 * lb;
+      const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+      const ss = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+      const l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(ss);
+      const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+      const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+      const bOklab = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+      const C = Math.hypot(a, bOklab);
+      let H = Math.atan2(bOklab, a) * 180 / Math.PI;
+      if (H < 0) H += 360;
+      return { L, C, H };
+    }
+    function propOklchToHex({ L, C, H }) {
+      const toLinear = chroma => {
+        const rad = H * Math.PI / 180, a = chroma * Math.cos(rad), b = chroma * Math.sin(rad);
+        const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+        const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+        const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+        const l = l_ * l_ * l_, m = m_ * m_ * m_, ss = s_ * s_ * s_;
+        return [
+          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * ss,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * ss,
+          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * ss
+        ];
+      };
+      L = propClamp(L, 0.02, 0.98);
+      let safeC = propClamp(C, 0, 0.4), linear = toLinear(safeC);
+      if (linear.some(channel => channel < 0 || channel > 1)) {
+        let low = 0, high = safeC;
+        for (let i = 0; i < 20; i++) {
+          const mid = (low + high) / 2;
+          if (toLinear(mid).every(channel => channel >= 0 && channel <= 1)) low = mid;
+          else high = mid;
+        }
+        safeC = low;
+        linear = toLinear(safeC);
+      }
+      return propRgbToHex({ r: propLinearToSrgb(linear[0]), g: propLinearToSrgb(linear[1]), b: propLinearToSrgb(linear[2]) });
+    }
+    function circularHueBlend(from, to, amount) {
+      const delta = ((to - from + 540) % 360) - 180;
+      return (from + delta * amount + 360) % 360;
+    }
+    function percentArray(values) {
+      if (!values.length) return [];
+      const safe = values.map(v => Math.max(0, Number(v) || 0));
+      const sum = safe.reduce((a, b) => a + b, 0);
+      if (sum <= 0) return safe.map(() => 0).map((_, i) => i === 0 ? 100 : 0);
+      const raw = safe.map(v => v / sum * 100);
+      const whole = raw.map(Math.floor);
+      let remainder = 100 - whole.reduce((a, b) => a + b, 0);
+      const order = raw.map((v, i) => ({ i, fraction: v - whole[i] })).sort((a, b) => b.fraction - a.fraction);
+      for (let i = 0; i < remainder; i++) whole[order[i % order.length].i]++;
+      return whole;
+    }
+    function getStyleDefaultProportions(count, styleKey = proportionStyle) {
+      if (count <= 1) return [100];
+      const profile = STYLE_PROFILES[styleKey] || STYLE_PROFILES.anime;
+      return percentArray(profile.ratioWeights.slice(0, count));
+    }
+    function ensurePaletteProportions(count, forceStyleDefaults = false) {
+      if (forceStyleDefaults || currentProportionCount !== count || proportionValues.length !== count) {
+        proportionValues = getStyleDefaultProportions(count);
+        currentProportionCount = count;
+        persistProportionSettings();
+      }
+    }
+    function redistributePaletteProportions(index, nextValue) {
+      const count = proportionValues.length;
+      if (count <= 1) { proportionValues = [100]; return; }
+      const next = propClamp(Math.round(Number(nextValue) || 0), 0, 100);
+      const remainingIndexes = proportionValues.map((_, i) => i).filter(i => i !== index);
+      const oldOtherTotal = remainingIndexes.reduce((sum, i) => sum + Math.max(0, proportionValues[i]), 0);
+      const raw = remainingIndexes.map(i => oldOtherTotal > 0
+        ? (Math.max(0, proportionValues[i]) / oldOtherTotal) * (100 - next)
+        : (100 - next) / remainingIndexes.length);
+      const rounded = raw.map(Math.floor);
+      let remainder = (100 - next) - rounded.reduce((sum, n) => sum + n, 0);
+      const order = raw.map((value, i) => ({ i, fraction: value - rounded[i] })).sort((a, b) => b.fraction - a.fraction);
+      for (let i = 0; i < remainder; i++) rounded[order[i % order.length].i]++;
+      proportionValues = proportionValues.map((_, i) => i === index ? next : rounded[remainingIndexes.indexOf(i)]);
+    }
+    function applyHarmonyStyle(rgb, index, wheelOffset, baseHex, styleKey) {
+      const profile = STYLE_PROFILES[styleKey] || STYLE_PROFILES.anime;
+      if (styleKey === "graphite") {
+        const y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        return [Math.round(y), Math.round(y), Math.round(y)];
+      }
+      if (index === 0) return rgb.slice(); // The selected base remains the user's chosen color, as in the source engine.
+
+      const hex = rgbToHex(...rgb);
+      const color = propHexToOklch(hex);
+      const base = propHexToOklch(baseHex);
+      const angle = Math.abs(((wheelOffset % 360) + 540) % 360 - 180);
+      const isComplement = angle >= 145;
+      const isTriadic = angle >= 75 && angle < 145;
+      let H = color.H;
+      let C = color.C * profile.chroma;
+
+      if (profile.monochrome) {
+        H = base.H;
+        C = Math.min(C, Math.max(0.012, base.C * 0.78));
+      } else {
+        const hueShift = profile.hueBias * (isComplement ? -0.42 : isTriadic ? 0.62 : 1);
+        H = (H + hueShift + 360) % 360;
+        if (Number.isFinite(profile.primaryHue) && Number.isFinite(profile.accentHue)) {
+          const accentTarget = (base.H + 180 + (profile.accentHue - profile.primaryHue) * 0.15 + 360) % 360;
+          const primaryTarget = (base.H + profile.primaryHue - 200 + 360) % 360;
+          H = circularHueBlend(H, isComplement ? accentTarget : primaryTarget, isComplement ? 0.22 : 0.14);
+          C = C * 0.72 + profile.targetChroma * 0.28;
+        }
+        if (profile.sunset) {
+          const warmTarget = (35 + Math.sin(base.H * Math.PI / 180) * 24 + 360) % 360;
+          H = circularHueBlend(H, warmTarget, 0.18);
+        }
+        if (profile.metal) C *= 0.82;
+      }
+
+      const contrastGain = propClamp(1 + ((profile.light + profile.shadow) - 0.30) * 0.82, 0.84, 1.18);
+      let valueDelta = profile.valueBias;
+      if (isComplement) valueDelta -= profile.shadow * 0.12;
+      else if (isTriadic) valueDelta += (index % 2 ? 1 : -1) * profile.light * 0.085;
+      else valueDelta += profile.light * 0.045;
+      let L = propClamp(0.5 + (color.L - 0.5) * contrastGain + valueDelta, 0.075, 0.965);
+
+      if (Number.isFinite(profile.level)) {
+        const targetLevel = propClamp(profile.level + (base.L - 0.6) * 0.22, 0.22, 0.88);
+        L = L * 0.80 + targetLevel * 0.20;
+      }
+      if (styleKey === "pastel" || styleKey === "dreamy" || styleKey === "candy" || styleKey === "glacial") {
+        L = Math.max(L, Math.min(0.92, base.L + 0.035));
+      }
+      if (styleKey === "nocturne" || styleKey === "cinematic" || styleKey === "volcanic") {
+        C = Math.min(0.32, C * (isComplement ? 1.04 : 0.98));
+      }
+      return hexToRgb(propOklchToHex({ L, C, H }));
+    }
+    function persistProportionSettings() {
+      try { localStorage.setItem(PROPORTION_STORAGE_KEY, JSON.stringify({ style: proportionStyle, proportions: proportionValues })); } catch (e) {}
+    }
+    function renderProportionEngine(palette, preserveActiveIndex = -1) {
+      const controls = document.getElementById("proportionControls");
+      const totalLabel = document.getElementById("proportionTotal");
+      const styleSelect = document.getElementById("proportionStyle");
+      const description = document.getElementById("styleProfileDescription");
+      if (!controls || !palette) return;
+      const profile = STYLE_PROFILES[proportionStyle] || STYLE_PROFILES.anime;
+      if (styleSelect && styleSelect.value !== proportionStyle) styleSelect.value = proportionStyle;
+      if (description) description.textContent = profile.description;
+      if (totalLabel) totalLabel.textContent = proportionValues.reduce((sum, value) => sum + value, 0) + "% total";
+
+      // Keep the active range input mounted while the user drags it; only rebuild when harmony color count changes.
+      if (controls.children.length !== palette.length) {
+        controls.innerHTML = "";
+        palette.forEach((item, index) => {
+          const field = document.createElement("label");
+          field.className = "proportion-field";
+          field.dataset.index = String(index);
+          const head = document.createElement("span");
+          head.className = "proportion-range-head";
+          const title = document.createElement("span");
+          const chip = document.createElement("i");
+          chip.className = "proportion-color-chip";
+          const label = document.createElement("span");
+          title.append(chip, label);
+          const output = document.createElement("output");
+          head.append(title, output);
+          const input = document.createElement("input");
+          input.type = "range";
+          input.min = "0";
+          input.max = "100";
+          input.step = "1";
+          input.setAttribute("aria-label", item.role.label + " palette proportion");
+          input.addEventListener("input", () => {
+            redistributePaletteProportions(index, input.value);
+            persistProportionSettings();
+            renderAll(index);
+          });
+          field.append(head, input);
+          controls.appendChild(field);
+        });
+      }
+
+      palette.forEach((item, index) => {
+        const field = controls.children[index];
+        const chip = field.querySelector(".proportion-color-chip");
+        const label = field.querySelector(".proportion-range-head > span:first-child > span");
+        const output = field.querySelector("output");
+        const input = field.querySelector('input[type="range"]');
+        chip.style.backgroundColor = item.hex;
+        label.textContent = item.role.label;
+        output.textContent = item.role.pct + "% · " + item.hex;
+        input.setAttribute("aria-label", item.role.label + " palette proportion");
+        if (index !== preserveActiveIndex) input.value = String(item.role.pct);
+      });
+    }
+    function initProportionEngine() {
+      const styleSelect = document.getElementById("proportionStyle");
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROPORTION_STORAGE_KEY) || "null");
+        if (saved && STYLE_PROFILES[saved.style]) proportionStyle = saved.style;
+        const count = getOffsetsForMode(state.mode, state.spread).length;
+        if (saved && Array.isArray(saved.proportions) && saved.proportions.length === count) {
+          proportionValues = percentArray(saved.proportions);
+          currentProportionCount = count;
+        }
+      } catch (e) {}
+      styleSelect.value = proportionStyle;
+      ensurePaletteProportions(getOffsetsForMode(state.mode, state.spread).length);
+      styleSelect.addEventListener("change", () => {
+        proportionStyle = STYLE_PROFILES[styleSelect.value] ? styleSelect.value : "anime";
+        ensurePaletteProportions(getOffsetsForMode(state.mode, state.spread).length, true);
+        persistProportionSettings();
+        renderAll();
+      });
+      document.getElementById("resetProportionsBtn").addEventListener("click", () => {
+        ensurePaletteProportions(getOffsetsForMode(state.mode, state.spread).length, true);
+        persistProportionSettings();
+        renderAll();
+        showToast("Palette proportions reset for " + STYLE_PROFILES[proportionStyle].label);
+      });
+      persistProportionSettings();
+    }
+
+    function renderAll(preserveProportionInputIndex = -1) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(ringBuffer, 0, 0);
+      drawSquare();
+
+      const palette = generatePalette();
+      const ringMidR = (innerR + outerR) / 2;
+      const ringOrder = [...palette].sort((a, b) => a.wheelHue - b.wheelHue);
+
+      if (ringOrder.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ringOrder.forEach((item, idx) => {
+          const rad = (item.wheelHue * Math.PI) / 180;
+          const rx = cx + ringMidR * Math.cos(rad);
+          const ry = cy + ringMidR * Math.sin(rad);
+          if (idx === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        });
+        if (ringOrder.length > 2) ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      palette.forEach((item) => {
+        const rad = (item.wheelHue * Math.PI) / 180;
+        const rx = cx + ringMidR * Math.cos(rad);
+        const ry = cy + ringMidR * Math.sin(rad);
+        drawHandle(rx, ry, item.isPrimary ? 8.5 : 5.5, item.isPrimary);
+      });
+
+      const svX = sqLeft + state.s * sqSize;
+      const svY = sqTop + (1 - state.v) * sqSize;
+      drawHandle(svX, svY, 7, true);
+
+      const baseItem = palette[0];
+      if (document.activeElement !== hexInput) {
+        hexInput.value = baseItem.baseHex;
+      }
+      basePreviewDot.style.backgroundColor = baseItem.baseHex;
+
+      readoutText.textContent =
+        state.colorSpace === "oklch"
+          ? "H:" + Math.round(state.wheelHue) + " C:" + Math.round(state.s * 100) + "% L:" + Math.round(state.v * 100) + "%"
+          : "H:" + Math.round(state.wheelHue) + " S:" + Math.round(state.s * 100) + "% V:" + Math.round(state.v * 100) + "%";
+
+      engineBadge.textContent =
+        (state.wheelType === "ryb" ? "Painter RYB" : "Digital RGB") +
+        " | " +
+        (state.colorSpace === "oklch" ? "Perceptual OKLCH" : "Standard HSV");
+
+      renderColorBoxes(palette);
+      renderVerticalProportion(palette);
+      renderProportionEngine(palette, preserveProportionInputIndex);
+    }
+
+    function renderColorBoxes(palette) {
+      colorBoxesRow.innerHTML = "";
+      palette.forEach((item, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "color-box-tile";
+        tile.style.backgroundColor = item.hex;
+        const fg = getLuminance(...item.rgb) > 0.55 ? "#111827" : "#F9FAFB";
+        tile.style.color = fg;
+        tile.title = "Click to copy " + item.hex;
+
+        const top = document.createElement("div");
+        top.className = "tile-top";
+
+        const roleSpan = document.createElement("span");
+        roleSpan.textContent = item.role.label + " " + item.role.pct + "%";
+
+        const lockBtn = document.createElement("button");
+        lockBtn.type = "button";
+        lockBtn.className = "lock-mini-btn" + (item.isLocked ? " locked" : "");
+        lockBtn.textContent = item.isLocked ? "Locked" : "Lock";
+        lockBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (state.lockedColors[idx]) {
+            delete state.lockedColors[idx];
+          } else {
+            state.lockedColors[idx] = {
+              wheelHue: item.wheelHue,
+              s: item.s,
+              v: item.v,
+              rgb: item.baseRgb,
+              hex: item.baseHex
+            };
+          }
+          renderAll();
+        });
+
+        top.appendChild(roleSpan);
+        top.appendChild(lockBtn);
+
+        const hexEl = document.createElement("div");
+        hexEl.className = "tile-hex";
+        hexEl.textContent = item.hex;
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "tile-meta";
+        metaEl.textContent = item.stepLabel + " · " + Math.round(item.wheelHue) + "°";
+
+        tile.appendChild(top);
+        tile.appendChild(hexEl);
+        tile.appendChild(metaEl);
+
+        tile.addEventListener("click", () => copyToClipboard(item.hex, "Copied " + item.hex + " (" + item.stepLabel + ")"));
+        colorBoxesRow.appendChild(tile);
+      });
+    }
+
+    function renderVerticalProportion(palette) {
+      ratioSummary.textContent = palette.map((p) => p.role.pct + "%").join(" / ") + " · 100%";
+      verticalRatioRect.innerHTML = "";
+      verticalRatioRect.setAttribute("aria-label", "Palette distribution: " + palette.map(p => p.role.label + " " + p.role.pct + "%").join(", "));
+
+      palette.forEach((item) => {
+        const seg = document.createElement("div");
+        seg.className = "vertical-segment";
+        seg.style.flex = "0 0 " + item.role.pct + "%";
+        seg.style.height = item.role.pct + "%";
+        seg.style.backgroundColor = item.hex;
+        seg.style.color = getLuminance(...item.rgb) > 0.55 ? "#111827" : "#F9FAFB";
+        seg.title = item.role.label + " (" + item.role.pct + "%) - " + item.hex + " [" + item.stepLabel + "] (Click to copy)";
+
+        const pctEl = document.createElement("span");
+        pctEl.className = "vertical-segment-pct";
+        pctEl.textContent = item.role.pct + "%";
+        seg.appendChild(pctEl);
+
+        if (item.role.pct >= 12) {
+          const metaEl = document.createElement("span");
+          metaEl.className = "vertical-segment-meta";
+          metaEl.textContent = item.role.label + " · " + item.hex;
+          seg.appendChild(metaEl);
+        }
+        seg.addEventListener("click", () => copyToClipboard(item.hex, "Copied " + item.role.label + " " + item.hex));
+        verticalRatioRect.appendChild(seg);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 2200);
+    }
+
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast(message || "Copied!");
+    }
+
+    function downloadFile(filename, content, mime = "text/plain") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("copyCssBtn").addEventListener("click", () => {
+      const palette = generatePalette();
+      const lines = [
+        ":root {",
+        "  /* Style: " + STYLE_PROFILES[proportionStyle].label + " | Color proportions: " + palette.map(p => p.role.pct + "%").join(" / ") + " | Tone step: " + formatToneLabel(state.toneShift) + " */"
+      ];
+      palette.forEach((p, i) => {
+        const roleSlug = p.role.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        lines.push("  --color-" + roleSlug + "-" + (i + 1) + ": " + p.hex + "; /* " + p.role.pct + "% | " + p.stepLabel + " */");
+      });
+      lines.push("}");
+      copyToClipboard(lines.join("\n"), "Copied CSS Variables to clipboard!");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      const rawPalette = generatePalette();
+      const payload = {
+        mode: state.mode,
+        style: STYLE_PROFILES[proportionStyle].label,
+        toneShift: state.toneShift,
+        toneLabel: formatToneLabel(state.toneShift),
+        distribution: {
+          id: "custom-palette-proportions",
+          name: "Harmony color proportions",
+          ratios: rawPalette.map((p) => p.role.pct)
+        },
+        colors: rawPalette.map((p) => ({
+          role: p.role.label,
+          proportion: p.role.pct + "%",
+          tone: p.stepLabel,
+          hex: p.hex,
+          rgb: p.rgb
+        }))
+      };
+      copyToClipboard(JSON.stringify(payload, null, 2), "Copied JSON palette to clipboard!");
+    });
+
+    function buildGplContent() {
+      const palette = generatePalette();
+      const lines = [
+        "GIMP Palette",
+        "Name: ChromaCraft " + state.mode + " (" + STYLE_PROFILES[proportionStyle].label + " - " + palette.map(p => p.role.pct + "%").join("/") + " - " + formatToneLabel(state.toneShift) + ")",
+        "Columns: " + Math.max(1, palette.length),
+        "#"
+      ];
+      palette.forEach((p, idx) => {
+        const [red, grn, blu] = p.rgb;
+        lines.push(
+          String(red).padStart(3, " ") + " " +
+          String(grn).padStart(3, " ") + " " +
+          String(blu).padStart(3, " ") + "\t" +
+          p.role.label + "_" + p.role.pct + "pct_" + (idx + 1) + "_" + p.stepLabel
+        );
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("downloadGplBtn").addEventListener("click", () => {
+      downloadFile("chromacraft-" + state.mode + ".gpl", buildGplContent());
+      showToast("Downloaded .gpl palette file!");
+    });
+
+    document.getElementById("exportKritaBtn").addEventListener("click", () => {
+      downloadFile("krita-" + state.mode + "-harmony.gpl", buildGplContent());
+      showToast("Exported Krita-compatible palette (.gpl)!");
+    });
+
+    const STORAGE_KEY = "chromacraft_saved_palettes_v1";
+
+    function loadSavedPalettes() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderSavedPalettes() {
+      const items = loadSavedPalettes();
+      savedCount.textContent = items.length + " saved";
+      savedList.innerHTML = "";
+
+      if (items.length === 0) {
+        savedList.innerHTML = '<div style="font-size: 12px; color: var(--muted); padding: 6px 0;">No saved palettes yet. Click "Save Palette" above to bookmark one.</div>';
+        return;
+      }
+
+      items.forEach((entry, idx) => {
+        const row = document.createElement("div");
+        row.className = "saved-item";
+
+        const strip = document.createElement("div");
+        strip.className = "saved-swatches";
+        strip.title = "Click to load this palette";
+        entry.colors.forEach((hex) => {
+          const d = document.createElement("div");
+          d.className = "saved-dot";
+          d.style.backgroundColor = hex;
+          strip.appendChild(d);
+        });
+
+        strip.addEventListener("click", () => {
+          state.lockedColors = {};
+          state.wheelHue = entry.wheelHue;
+          state.s = entry.s;
+          state.v = entry.v;
+          state.mode = entry.mode;
+          state.spread = entry.spread || DEFAULTS.spread;
+          state.toneShift = typeof entry.toneShift === "number" ? entry.toneShift : DEFAULTS.toneShift;
+          if (entry.proportionStyle && STYLE_PROFILES[entry.proportionStyle]) {
+            proportionStyle = entry.proportionStyle;
+            document.getElementById("proportionStyle").value = proportionStyle;
+          }
+          const savedRatios = Array.isArray(entry.paletteProportions) ? entry.paletteProportions : null;
+          if (savedRatios && savedRatios.length === entry.colors.length) {
+            proportionValues = percentArray(savedRatios);
+            currentProportionCount = proportionValues.length;
+          } else {
+            currentProportionCount = 0;
+          }
+          persistProportionSettings();
+          harmonySelect.value = entry.mode;
+          spreadSlider.value = state.spread;
+          updateSpreadVisibility();
+          renderAll();
+          showToast("Loaded saved palette!");
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "lock-btn";
+        delBtn.textContent = "X";
+        delBtn.title = "Delete saved palette";
+        delBtn.addEventListener("click", () => {
+          const updated = loadSavedPalettes().filter((_, i) => i !== idx);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          renderSavedPalettes();
+        });
+
+        row.appendChild(strip);
+        row.appendChild(delBtn);
+        savedList.appendChild(row);
+      });
+    }
+
+    document.getElementById("savePaletteBtn").addEventListener("click", () => {
+      const palette = generatePalette();
+      const items = loadSavedPalettes();
+      items.unshift({
+        wheelHue: state.wheelHue,
+        s: state.s,
+        v: state.v,
+        mode: state.mode,
+        spread: state.spread,
+        toneShift: state.toneShift,
+        paletteProportions: [...proportionValues],
+        proportionStyle,
+        colors: palette.map((p) => p.hex)
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 20)));
+      renderSavedPalettes();
+      showToast("Saved palette to browser storage!");
+    });
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function updateFromPointer(pos) {
+      if (state.dragTarget === "ring") {
+        let deg = (Math.atan2(pos.y - cy, pos.x - cx) * 180) / Math.PI;
+        if (deg < 0) deg += 360;
+        state.wheelHue = deg;
+        renderAll();
+      } else if (state.dragTarget === "square") {
+        const clampedX = Math.max(sqLeft, Math.min(sqLeft + sqSize, pos.x));
+        const clampedY = Math.max(sqTop, Math.min(sqTop + sqSize, pos.y));
+        state.s = (clampedX - sqLeft) / sqSize;
+        state.v = 1 - (clampedY - sqTop) / sqSize;
+        renderAll();
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pos = getPointerPos(e);
+      const dist = Math.hypot(pos.x - cx, pos.y - cy);
+
+      if (dist >= innerR - 4 && dist <= outerR + 6) {
+        state.dragTarget = "ring";
+        canvas.setPointerCapture(e.pointerId);
+        updateFromPointer(pos);
+      } else if (
+        pos.x >= sqLeft &&
+        pos.x <= sqLeft + sqSize &&
+        pos.y >= sqTop &&
+        pos.y <= sqTop + sqSize
+      ) {
+        state.dragTarget = "square";
+        canvas.setPointerCapture(e.pointerId);
+        updateFromPointer(pos);
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.dragTarget) return;
+      updateFromPointer(getPointerPos(e));
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      state.dragTarget = null;
+    });
+
+    harmonySelect.addEventListener("change", (e) => {
+      state.mode = e.target.value;
+      state.lockedColors = {};
+      updateSpreadVisibility();
+      renderAll();
+    });
+
+    toneStepSlider.addEventListener("input", (e) => {
+      state.toneShift = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("resetToneBtn").addEventListener("click", () => {
+      state.toneShift = DEFAULTS.toneShift;
+      renderAll();
+      showToast("Tone step reset to Base");
+    });
+
+    spreadSlider.addEventListener("input", (e) => {
+      state.spread = parseInt(e.target.value, 10);
+      updateSpreadVisibility();
+      renderAll();
+    });
+
+    document.getElementById("resetSpreadBtn").addEventListener("click", () => {
+      state.spread = DEFAULTS.spread;
+      spreadSlider.value = DEFAULTS.spread;
+      updateSpreadVisibility();
+      renderAll();
+      showToast("Harmony spread reset to 30 deg");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.wheelHue = DEFAULTS.wheelHue;
+      state.s = DEFAULTS.s;
+      state.v = DEFAULTS.v;
+      state.mode = DEFAULTS.mode;
+      state.spread = DEFAULTS.spread;
+      state.toneShift = DEFAULTS.toneShift;
+      state.lockedColors = {};
+      harmonySelect.value = DEFAULTS.mode;
+      spreadSlider.value = DEFAULTS.spread;
+      toneStepSlider.value = DEFAULTS.toneShift;
+      proportionStyle = "anime";
+      document.getElementById("proportionStyle").value = proportionStyle;
+      currentProportionCount = 0;
+      ensurePaletteProportions(getOffsetsForMode(state.mode, state.spread).length, true);
+      persistProportionSettings();
+      updateSpreadVisibility();
+      renderAll();
+      showToast("All settings reset to default");
+    });
+
+    function applyHexFromInput() {
+      const rgb = hexToRgb(hexInput.value);
+      if (!rgb) {
+        showToast("Enter a valid 6-digit Hex code (e.g. #3B82F6)");
+        return;
+      }
+      const [h, s, v] = rgbToHsv(...rgb);
+      state.wheelHue = state.wheelType === "ryb" ? rgbHueToRybHue(h) : h;
+      state.s = s;
+      state.v = v;
+      renderAll();
+      showToast("Base color updated to " + rgbToHex(...rgb));
+    }
+
+    document.getElementById("applyHexBtn").addEventListener("click", applyHexFromInput);
+    hexInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applyHexFromInput();
+    });
+
+    function randomizeHarmony() {
+      state.wheelHue = Math.floor(Math.random() * 360);
+      state.s = 0.55 + Math.random() * 0.4;
+      state.v = 0.65 + Math.random() * 0.32;
+      renderAll();
+    }
+
+    document.getElementById("randomizeBtn").addEventListener("click", randomizeHarmony);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+        e.preventDefault();
+        randomizeHarmony();
+      }
+    });
+
+    function setupToggle(containerId, stateKey) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[stateKey] = btn.dataset.val;
+          buildRingBuffer();
+          renderAll();
+        });
+      });
+    }
+
+    setupToggle("wheelTypeToggle", "wheelType");
+    setupToggle("spaceToggle", "colorSpace");
+
+    initProportionEngine();
+    buildRingBuffer();
+    updateSpreadVisibility();
+    renderSavedPalettes();
+    renderAll();
+  </script>
+</body>
+</html>

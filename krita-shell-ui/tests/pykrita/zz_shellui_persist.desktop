@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=zz_shellui_persist
+X-Python-2-Compatible=false
+Name=Shell UI Persist Probe
+Comment=Throwaway probe for Shell UI startup persistence

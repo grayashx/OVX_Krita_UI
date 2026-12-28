@@ -1,0 +1,2295 @@
+{
+ "schema_version": 1,
+ "profiles": {
+  "neutral-diffuse": {
+   "label": "Neutral diffuse",
+   "profile": {
+    "id": "neutral-diffuse",
+    "family": "synthetic",
+    "subtype": "generic",
+    "variant": "matte",
+    "diffuse_weight": 1.0,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.8,
+    "specular_weight": 0.25,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "analytical-baseline",
+    "sources": [],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [],
+    "scopeNotes": [
+     "Analytical Lambertian reference used only to compute the material differential. It is a comparison baseline, not a real material."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "gold": {
+   "label": "Gold — polished",
+   "profile": {
+    "id": "gold",
+    "family": "metal",
+    "subtype": "gold",
+    "variant": "polished",
+    "diffuse_weight": 0,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.22,
+    "specular_weight": 1,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 1,
+    "conductor_n": [
+     0.225,
+     0.424,
+     1.349
+    ],
+    "conductor_k": [
+     3.193,
+     2.472,
+     1.885
+    ],
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Johnson & Christy (1972) — Optical Constants of the Noble Metals",
+      "url": "https://doi.org/10.1103/PhysRevB.6.4370",
+      "citation": "P. B. Johnson and R. W. Christy, Physical Review B 6, 4370–4379 (1972).",
+      "fields": [
+       "conductor_n",
+       "conductor_k"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "source_tabulated_complex_ior_n_k_data"
+    ],
+    "derivedFields": [
+     "linear_interpolation_of_n_and_k_at_610_550_460_nm",
+     "unpolarized_exact_conductor_fresnel_from_interpolated_complex_ior"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "micro_relief",
+     "surface_texture",
+     "canonical_sample_scale_mm"
+    ],
+    "scopeNotes": [
+     "n,k values are linearly interpolated from the cited measured tables at 610/550/460 nm. This three-band representation is not a full spectral integration; measurements are for the cited thin-film preparation at room temperature."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "silver": {
+   "label": "Silver — polished",
+   "profile": {
+    "id": "silver",
+    "family": "metal",
+    "subtype": "silver",
+    "variant": "polished",
+    "diffuse_weight": 0,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.18,
+    "specular_weight": 1,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 1,
+    "conductor_n": [
+     0.058,
+     0.06,
+     0.044
+    ],
+    "conductor_k": [
+     4.094,
+     3.603,
+     2.751
+    ],
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Johnson & Christy (1972) — Optical Constants of the Noble Metals",
+      "url": "https://doi.org/10.1103/PhysRevB.6.4370",
+      "citation": "P. B. Johnson and R. W. Christy, Physical Review B 6, 4370–4379 (1972).",
+      "fields": [
+       "conductor_n",
+       "conductor_k"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "source_tabulated_complex_ior_n_k_data"
+    ],
+    "derivedFields": [
+     "linear_interpolation_of_n_and_k_at_610_550_460_nm",
+     "unpolarized_exact_conductor_fresnel_from_interpolated_complex_ior"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "micro_relief",
+     "surface_texture",
+     "canonical_sample_scale_mm"
+    ],
+    "scopeNotes": [
+     "n,k values are linearly interpolated from the cited measured tables at 610/550/460 nm. This three-band representation is not a full spectral integration; measurements are for the cited thin-film preparation at room temperature."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "steel": {
+   "label": "Steel — satin (elemental iron optical proxy)",
+   "profile": {
+    "id": "steel",
+    "family": "metal",
+    "subtype": "steel",
+    "variant": "satin",
+    "diffuse_weight": 0,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.38,
+    "specular_weight": 0.9,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 1,
+    "conductor_n": [
+     2.896,
+     2.95,
+     2.626
+    ],
+    "conductor_k": [
+     3.039,
+     2.932,
+     2.792
+    ],
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Johnson & Christy (1974) — Optical Constants of Transition Metals",
+      "url": "https://doi.org/10.1103/PhysRevB.9.5056",
+      "citation": "P. B. Johnson and R. W. Christy, Physical Review B 9, 5056–5070 (1974).",
+      "fields": [
+       "conductor_n",
+       "conductor_k"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "source_tabulated_complex_ior_n_k_data"
+    ],
+    "derivedFields": [
+     "linear_interpolation_of_n_and_k_at_610_550_460_nm",
+     "unpolarized_exact_conductor_fresnel_from_interpolated_complex_ior"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "micro_relief",
+     "surface_texture",
+     "alloy_finish"
+    ],
+    "scopeNotes": [
+     "Elemental iron constants are used as a proxy only. Stainless, carbon and alloy steels have composition-dependent optical constants; do not interpret this as measured steel-alloy data. The three RGB-band values are interpolation results, not direct measurements at each exact wavelength."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "copper": {
+   "label": "Copper — polished",
+   "profile": {
+    "id": "copper",
+    "family": "metal",
+    "subtype": "copper",
+    "variant": "polished",
+    "diffuse_weight": 0,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.24,
+    "specular_weight": 1,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 1,
+    "conductor_n": [
+     0.378,
+     1.007,
+     1.244
+    ],
+    "conductor_k": [
+     3.108,
+     2.582,
+     2.435
+    ],
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Johnson & Christy (1972) — Optical Constants of the Noble Metals",
+      "url": "https://doi.org/10.1103/PhysRevB.6.4370",
+      "citation": "P. B. Johnson and R. W. Christy, Physical Review B 6, 4370–4379 (1972).",
+      "fields": [
+       "conductor_n",
+       "conductor_k"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "source_tabulated_complex_ior_n_k_data"
+    ],
+    "derivedFields": [
+     "linear_interpolation_of_n_and_k_at_610_550_460_nm",
+     "unpolarized_exact_conductor_fresnel_from_interpolated_complex_ior"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "micro_relief",
+     "surface_texture",
+     "canonical_sample_scale_mm"
+    ],
+    "scopeNotes": [
+     "n,k values are linearly interpolated from the cited measured tables at 610/550/460 nm. This three-band representation is not a full spectral integration; measurements are for the cited thin-film preparation at room temperature."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "human-skin": {
+   "label": "Human skin — general",
+   "profile": {
+    "id": "human-skin",
+    "family": "organic",
+    "subtype": "human_skin",
+    "variant": "general",
+    "diffuse_weight": 0.9,
+    "diffuse_roughness": 0.28,
+    "roughness": 0.48,
+    "specular_weight": 0.32,
+    "ior": 1.44,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": [
+     0.8574506236204793,
+     1.1697971450037563,
+     1.9995171365168072
+    ],
+    "scattering_mm_inv": [
+     3.353385330411666,
+     3.9940985197569576,
+     5.74820034545954
+    ],
+    "subsurface_weight": 0.28,
+    "subsurface_color_linear": [
+     1,
+     1,
+     1
+    ],
+    "mean_free_path_mm": 0.7,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": 1.2,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ],
+    "ior_rgb": [
+     1.44,
+     1.44,
+     1.44
+    ],
+    "melanosome_volume_fraction": 0.03,
+    "subsurface_model": "dipole-diffusion",
+    "canonical_sample_distances_mm": true
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Lister, Wright & Chappell (2012) — Optical properties of human skin",
+      "url": "https://doi.org/10.1117/1.JBO.17.9.090901",
+      "citation": "Journal of Biomedical Optics 17(9), 090901 (2012); review and Tables 1–2.",
+      "fields": [
+       "ior",
+       "skin optical coefficient scope"
+      ]
+     },
+     {
+      "label": "Jacques (2013) — Optical properties of biological tissues: a review",
+      "url": "https://doi.org/10.1088/0031-9155/58/11/R37",
+      "citation": "Physics in Medicine & Biology 58(11), R37–R61 (2013); melanosome absorption Eqs. (8)–(9) and skin scattering fit.",
+      "fields": [
+       "absorption_mm_inv",
+       "scattering_mm_inv"
+      ]
+     },
+     {
+      "label": "Jensen et al. (2001) — A Practical Model for Subsurface Light Transport",
+      "url": "https://graphics.stanford.edu/papers/bssrdf/",
+      "citation": "Proceedings of SIGGRAPH 2001; dipole diffusion approximation validated against measured milk, marble and skin.",
+      "fields": [
+       "subsurface model scope"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [
+     "melanin_absorption_from_Jacques_chromophore_model",
+     "reduced_scattering_from_Jacques_generic_skin_fit",
+     "normalized_dipole_diffusion_profile_from_derived_optical_coefficients"
+    ],
+    "artistDefaultFields": [
+     "melanosome_volume_fraction (default 0.03; choose by subject/pigmentation)",
+     "roughness",
+     "subsurface_weight",
+     "canonical sampling distance",
+     "thickness_mm"
+    ],
+    "scopeNotes": [
+     "Melanin absorption excludes hemoglobin, carotenoids, water and other chromophores. The 3% melanosome volume fraction is an illustrative mid-range artist setting, not a measurement of a particular person. Jacques reports substantial inter-study variability.",
+     "Skin IOR 1.44 is a representative value within reported layer-dependent ranges, not a universal skin constant."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "hair": {
+   "label": "Hair — natural",
+   "profile": {
+    "id": "hair",
+    "family": "organic",
+    "subtype": "hair",
+    "variant": "natural",
+    "diffuse_weight": 0.62,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.38,
+    "specular_weight": 0.42,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.22,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.42,
+    "anisotropy": 0.42,
+    "anisotropy_angle_degrees": 90,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Marschner et al. (2003) — Light Scattering from Human Hair Fibers",
+      "url": "https://www.cs.cornell.edu/~srm/publications/SG03-hair-abstract.html",
+      "citation": "Proceedings of SIGGRAPH 2003; measured multiple highlights and fiber-orientation effects.",
+      "fields": [
+       "hair model scope"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "anisotropy",
+     "sheen_weight",
+     "sheen_roughness",
+     "fiber alignment",
+     "diffuse_weight"
+    ],
+    "scopeNotes": [
+     "Marschner et al. measured fiber-specific R/TT/TRT-like scattering and orientation effects. This palette approximation uses anisotropic GGX plus a Charlie sheen lobe; it is not a full cylindrical hair-fiber BSDF."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "wood": {
+   "label": "Wood — dry",
+   "profile": {
+    "id": "wood",
+    "family": "organic",
+    "subtype": "wood",
+    "variant": "dry",
+    "diffuse_weight": 0.98,
+    "diffuse_roughness": 0.35,
+    "roughness": 0.78,
+    "specular_weight": 0.18,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.18,
+    "surface_texture": "grain",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "cotton": {
+   "label": "Cotton — woven",
+   "profile": {
+    "id": "cotton",
+    "family": "fabric",
+    "subtype": "cotton",
+    "variant": "woven",
+    "diffuse_weight": 0.98,
+    "diffuse_roughness": 0.55,
+    "roughness": 0.88,
+    "specular_weight": 0.12,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.22,
+    "surface_texture": "woven",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Irawan & Marschner (2012) — Specular Reflection from Woven Cloth",
+      "url": "https://doi.org/10.1145/2077341.2077352",
+      "citation": "ACM Transactions on Graphics 31(1) (2012); measured woven-fabric reflectance and directional structure.",
+      "fields": [
+       "cloth model scope"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "anisotropy",
+     "sheen_weight",
+     "sheen_roughness",
+     "weave/pile geometry",
+     "micro_relief"
+    ],
+    "scopeNotes": [
+     "The cited cloth paper supplies measured directional behavior and a woven-fiber model. Profile-specific roughness, sheen and weave controls here remain artist tuning, not measured coefficients for a named fabric sample."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "silk": {
+   "label": "Silk — satin weave",
+   "profile": {
+    "id": "silk",
+    "family": "fabric",
+    "subtype": "silk",
+    "variant": "satin_weave",
+    "diffuse_weight": 0.68,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.28,
+    "specular_weight": 0.52,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.38,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.28,
+    "anisotropy": 0.32,
+    "anisotropy_angle_degrees": 90,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Irawan & Marschner (2012) — Specular Reflection from Woven Cloth",
+      "url": "https://doi.org/10.1145/2077341.2077352",
+      "citation": "ACM Transactions on Graphics 31(1) (2012); measured woven-fabric reflectance and directional structure.",
+      "fields": [
+       "cloth model scope"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "anisotropy",
+     "sheen_weight",
+     "sheen_roughness",
+     "weave/pile geometry",
+     "micro_relief"
+    ],
+    "scopeNotes": [
+     "The cited cloth paper supplies measured directional behavior and a woven-fiber model. Profile-specific roughness, sheen and weave controls here remain artist tuning, not measured coefficients for a named fabric sample."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "velvet": {
+   "label": "Velvet — pile",
+   "profile": {
+    "id": "velvet",
+    "family": "fabric",
+    "subtype": "velvet",
+    "variant": "pile",
+    "diffuse_weight": 0.94,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.96,
+    "specular_weight": 0.12,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.42,
+    "surface_texture": "pile",
+    "sheen_weight": 0.72,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.88,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Irawan & Marschner (2012) — Specular Reflection from Woven Cloth",
+      "url": "https://doi.org/10.1145/2077341.2077352",
+      "citation": "ACM Transactions on Graphics 31(1) (2012); measured woven-fabric reflectance and directional structure.",
+      "fields": [
+       "cloth model scope"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "anisotropy",
+     "sheen_weight",
+     "sheen_roughness",
+     "weave/pile geometry",
+     "micro_relief"
+    ],
+    "scopeNotes": [
+     "The cited cloth paper supplies measured directional behavior and a woven-fiber model. Profile-specific roughness, sheen and weave controls here remain artist tuning, not measured coefficients for a named fabric sample."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "leather": {
+   "label": "Leather — matte",
+   "profile": {
+    "id": "leather",
+    "family": "fabric",
+    "subtype": "leather",
+    "variant": "matte",
+    "diffuse_weight": 0.92,
+    "diffuse_roughness": 0.25,
+    "roughness": 0.68,
+    "specular_weight": 0.28,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.24,
+    "surface_texture": "grain",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "marble": {
+   "label": "Marble — polished",
+   "profile": {
+    "id": "marble",
+    "family": "mineral",
+    "subtype": "marble",
+    "variant": "polished",
+    "diffuse_weight": 0.94,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.24,
+    "specular_weight": 0.35,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     0.92,
+     0.87,
+     0.8
+    ],
+    "mean_free_path_mm": 0.5,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": 0.8,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Jensen et al. (2001) — A Practical Model for Subsurface Light Transport",
+      "url": "https://graphics.stanford.edu/papers/bssrdf/",
+      "citation": "Proceedings of SIGGRAPH 2001; dipole diffusion approximation validated against measured milk, marble and skin.",
+      "fields": [
+       "subsurface model scope"
+      ]
+     },
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "subsurface_weight (disabled until sample data supplied)",
+     "thickness_mm",
+     "veining/texture"
+    ],
+    "scopeNotes": [
+     "Published dipole work validates marble as a translucent material, but it does not provide a single universal marble coefficient set. This generic preset therefore does not fabricate absorption/scattering values or enable SSS by default."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "stone": {
+   "label": "Stone — dry",
+   "profile": {
+    "id": "stone",
+    "family": "mineral",
+    "subtype": "stone",
+    "variant": "dry",
+    "diffuse_weight": 0.98,
+    "diffuse_roughness": 0.58,
+    "roughness": 0.9,
+    "specular_weight": 0.12,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.28,
+    "surface_texture": "granular",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "glass": {
+   "label": "Glass — clear (N-BK7 reference)",
+   "profile": {
+    "id": "glass",
+    "family": "transparent_translucent",
+    "subtype": "glass",
+    "variant": "clear",
+    "diffuse_weight": 0.04,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.06,
+    "specular_weight": 1,
+    "ior": 1.5185223876207927,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.94,
+    "transmission_color_linear": [
+     0.98,
+     0.995,
+     1
+    ],
+    "thickness_mm": 3.0,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ],
+    "ior_rgb": [
+     1.515908841813981,
+     1.5185223876207927,
+     1.5244334977011411
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "SCHOTT N-BK7 optical glass data / Sellmeier coefficients",
+      "url": "https://www.schott.com/en-gb/products/optical-glass",
+      "citation": "SCHOTT N-BK7 datasheet; three-term Sellmeier dispersion formula, 20 °C.",
+      "fields": [
+       "ior_rgb"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "SCHOTT N-BK7 manufacturer dispersion data / Sellmeier coefficients"
+    ],
+    "derivedFields": [
+     "ior_rgb_evaluated_from_Sellmeier_equation_at_610_550_460_nm",
+     "dielectric_Fresnel_from_wavelength_band_IOR"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "transmission_weight",
+     "thickness_mm",
+     "surface texture"
+    ],
+    "scopeNotes": [
+     "N-BK7 is an optical-glass reference, not a claim that all common glass has the same dispersion. Absorption was removed rather than inventing an unsourced coefficient. Refraction and caustics cannot be reconstructed from a flat palette."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "water": {
+   "label": "Water — clear",
+   "profile": {
+    "id": "water",
+    "family": "liquid",
+    "subtype": "water",
+    "variant": "clear",
+    "diffuse_weight": 0.02,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.035,
+    "specular_weight": 1,
+    "ior": 1.333,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": [
+     0.000261,
+     6.97e-05,
+     1.18e-05
+    ],
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.98,
+    "transmission_color_linear": [
+     0.96,
+     0.99,
+     1
+    ],
+    "thickness_mm": 5.0,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ],
+    "absorption_source_temperature_c": 25
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Sogandares & Fry (1997) — Absorption spectrum of pure water, Part I",
+      "url": "https://doi.org/10.1364/AO.36.008699",
+      "citation": "Applied Optics 36(33), 8699–8709 (1997); Table 1, 25 °C.",
+      "fields": [
+       "absorption_mm_inv"
+      ]
+     },
+     {
+      "label": "Daimon & Masumura (2007) — Refractive index of distilled water",
+      "url": "https://doi.org/10.1364/AO.46.003811",
+      "citation": "Applied Optics 46(18), 3811–3820 (2007); visible-range refractive-index measurements.",
+      "fields": [
+       "ior"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "pure_water_photothermal_absorption_spectrum_at_25C"
+    ],
+    "derivedFields": [
+     "absorption_unit_conversion_m-1_to_mm-1",
+     "Beer_Lambert_transmission_at_selected_artist_thickness"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "thickness_mm",
+     "transmission_weight",
+     "micro_surface"
+    ],
+    "scopeNotes": [
+     "Water absorption samples at 610/550/460 nm are from a 25 °C pure-water photothermal dataset. Natural water containing dissolved matter/particles differs. IOR is a scalar visible reference, not spectral dispersion."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "ceramic": {
+   "label": "Ceramic — glazed",
+   "profile": {
+    "id": "ceramic",
+    "family": "ceramic",
+    "subtype": "glazed_ceramic",
+    "variant": "gloss_glaze",
+    "diffuse_weight": 0.9,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.22,
+    "specular_weight": 0.44,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.45,
+    "coat_roughness": 0.12,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "paper": {
+   "label": "Paper — uncoated",
+   "profile": {
+    "id": "paper",
+    "family": "paper_coated",
+    "subtype": "paper",
+    "variant": "uncoated",
+    "diffuse_weight": 1,
+    "diffuse_roughness": 0.62,
+    "roughness": 0.94,
+    "specular_weight": 0.08,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.16,
+    "surface_texture": "fibrous",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "rubber": {
+   "label": "Rubber — matte",
+   "profile": {
+    "id": "rubber",
+    "family": "synthetic",
+    "subtype": "rubber",
+    "variant": "matte",
+    "diffuse_weight": 0.98,
+    "diffuse_roughness": 0.44,
+    "roughness": 0.93,
+    "specular_weight": 0.1,
+    "ior": 1.5,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.2,
+    "surface_texture": "microtexture",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.0,
+    "coat_roughness": 0.2,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "literature-referenced-artist-profile",
+    "sources": [
+     {
+      "label": "Matusik et al. (2003) — A Data-Driven Reflectance Model",
+      "url": "https://people.csail.mit.edu/wojciech/BRDFDatabase/",
+      "citation": "ACM Transactions on Graphics 22(3), 759–769 (2003); measured MERL BRDF database. Used as a behavior/validation reference, not as source for these artist finish values.",
+      "fields": [
+       "reflectance behavior reference"
+      ]
+     }
+    ],
+    "measuredFields": [],
+    "derivedFields": [],
+    "artistDefaultFields": [
+     "roughness",
+     "diffuse_roughness",
+     "specular_weight",
+     "micro_relief",
+     "texture",
+     "coating/sheens as enabled"
+    ],
+    "scopeNotes": [
+     "The reference source documents real measured reflectance behavior, but it does not supply the numeric artist preset values below. Finish and texture controls remain explicitly artist defaults."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  },
+  "plastic": {
+   "label": "Plastic — glossy (PMMA reference)",
+   "profile": {
+    "id": "plastic",
+    "family": "synthetic",
+    "subtype": "plastic",
+    "variant": "gloss",
+    "diffuse_weight": 0.72,
+    "diffuse_roughness": 0.0,
+    "roughness": 0.18,
+    "specular_weight": 0.55,
+    "ior": 1.4925878124522123,
+    "f0_linear": null,
+    "metalness": 0.0,
+    "conductor_n": null,
+    "conductor_k": null,
+    "absorption_mm_inv": null,
+    "scattering_mm_inv": null,
+    "subsurface_weight": 0.0,
+    "subsurface_color_linear": [
+     1.0,
+     0.55,
+     0.43
+    ],
+    "mean_free_path_mm": null,
+    "transmission_weight": 0.0,
+    "transmission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thickness_mm": null,
+    "micro_relief": 0.0,
+    "surface_texture": "smooth",
+    "sheen_weight": 0.0,
+    "sheen_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sheen_roughness": 0.5,
+    "anisotropy": 0.0,
+    "anisotropy_angle_degrees": 0.0,
+    "coat_weight": 0.16,
+    "coat_roughness": 0.12,
+    "coat_ior": 1.5,
+    "coat_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "emission_weight": 0.0,
+    "emission_color_linear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "thin_film_thickness_nm": null,
+    "optical_channel_wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "optical_channel_order": [
+     "R",
+     "G",
+     "B"
+    ],
+    "ior_rgb": [
+     1.4896174642529143,
+     1.4925878124522123,
+     1.4995527250588898
+    ]
+   },
+   "provenance": "Mixed provenance: see property-level source status and artist-default fields.",
+   "custom": false,
+   "provenanceDetails": {
+    "status": "measured-and-derived-optics",
+    "sources": [
+     {
+      "label": "Sultanova, Kasarova & Nikolov (2009) — Dispersion Properties of Optical Polymers",
+      "url": "https://doi.org/10.12693/APhysPolA.116.585",
+      "citation": "Acta Physica Polonica A 116, 585–587 (2009); PMMA dispersion fit at 20 °C.",
+      "fields": [
+       "ior_rgb"
+      ]
+     }
+    ],
+    "measuredFields": [
+     "PMMA refractive-index measurements reported in the cited optical-polymer study"
+    ],
+    "derivedFields": [
+     "ior_rgb_evaluated_from_PMMa_dispersion_fit_at_610_550_460_nm",
+     "dielectric_Fresnel_from_wavelength_band_IOR"
+    ],
+    "artistDefaultFields": [
+     "roughness",
+     "transmission_weight",
+     "diffuse_weight",
+     "coat_weight",
+     "surface finish"
+    ],
+    "scopeNotes": [
+     "The profile uses PMMA/acrylic dispersion, not a universal plastic IOR. Other polymers require their own optical data."
+    ],
+    "wavelengths_nm": [
+     610,
+     550,
+     460
+    ],
+    "channel_order": [
+     "R",
+     "G",
+     "B"
+    ]
+   }
+  }
+ },
+ "model_basis": {
+  "kind": "three-band linear-sRGB approximation",
+  "wavelengths_nm": [
+   610,
+   550,
+   460
+  ],
+  "channel_order": [
+   "R",
+   "G",
+   "B"
+  ],
+  "note": "These three wavelength samples are a practical RGB approximation, not a spectral renderer or a CIE color-matching integration."
+ },
+ "provenance_policy": {
+  "rule": "Every numeric property is classified as measured, derived, or artist_default in each profile provenanceDetails record.",
+  "measured": "Directly tabulated or manufacturer-reported source data; source and conditions are shown.",
+  "derived": "Calculated from cited measured values or a published equation; derivation is named.",
+  "artist_default": "Chosen for illustration behavior or canonical sample scaling; not measured material data.",
+  "spectral_model": "Three representative wavelength bands (610, 550, 460 nm) mapped to linear RGB channels. This is a coarse spectral approximation, not a standards-based spectral upsampling or full spectral integral."
+ }
+}
