@@ -77,6 +77,7 @@ class MainControls(FloatingSurface):
         self._moved_out_icons = set()
         self._mode_key = "mode"
         self._lasso_mode = None
+        self._lasso_baseline = None
         self.peer = toolbox
         if toolbox is not None:
             toolbox.peer = self
@@ -424,7 +425,47 @@ class MainControls(FloatingSurface):
         """
         current = self._lasso_state()
         self._lasso_mode = None if current == mode else mode
+        self._lasso_baseline = (self._lasso_context()
+                                if self._lasso_mode is not None else None)
         self._sync_lasso_button()
+
+    def _lasso_context(self):
+        """The active native tool id and brush preset name right now."""
+        tool_id = None
+        try:
+            for entries in self.toolbox._entries.values():
+                for tool in entries:
+                    if tool.checked():
+                        tool_id = tool.id
+                        break
+                if tool_id:
+                    break
+        except Exception:
+            pass
+        preset = None
+        try:
+            view = bridge.view()
+            resource = (view.currentBrushPreset()
+                        if view is not None else None)
+            preset = resource.name() if resource is not None else None
+        except Exception:
+            pass
+        return tool_id, preset
+
+    def _sync_lasso_mode(self):
+        """Turn the lasso off after the artist picks a tool or a preset."""
+        if self._lasso_state() is None:
+            return
+        base = getattr(self, "_lasso_baseline", None)
+        if not base:
+            return
+        tool_id, preset = self._lasso_context()
+        base_tool, base_preset = base
+        tool_changed = bool(base_tool and tool_id and tool_id != base_tool)
+        preset_changed = bool(base_preset and preset and preset != base_preset)
+        if tool_changed or preset_changed:
+            self._lasso_mode = None
+            self._lasso_baseline = None
 
     def _sync_lasso_button(self):
         """Lasso button checked state and tooltip follow the live mode."""
@@ -777,6 +818,7 @@ class MainControls(FloatingSurface):
         if mode is not None and mode != self.buttons["mode"].isChecked():
             self._set_mode_icon(mode)
         self._sync_reference_button()
+        self._sync_lasso_mode()
         self._sync_lasso_button()
         for key in ("fill", "transform"):
             tools = self.toolbox._entries.get(key, []) if self.toolbox else []

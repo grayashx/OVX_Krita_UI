@@ -2,88 +2,31 @@
 
 The Lasso Fill and Lasso Erase rows in the Lasso button switch this tool on.
 No brush preset is loaded or changed. A stroke closes on release and fills its
-inside with the foreground colour, or clears it to full transparency in erase
-mode. Both go through Krita's own selection fill and clear actions, so undo
-and layer rules work as usual.
+inside with the foreground colour, or erases it to full transparency in erase
+mode. Both draw the closed shape through Krita's scripted path painter, so
+the stroke is one undo step, obeys the layer and any active selection, and
+never leaves a selection mask behind.
 """
 
 import traceback
 
 try:
-    from PyQt6.QtCore import Qt, QObject, QPointF, QRect, QTimer, QEvent
-    from PyQt6.QtGui import (QPainter, QColor, QPen, QPainterPath, QImage,
-                             QPolygonF)
+    from PyQt6.QtCore import Qt, QObject, QPointF, QTimer, QEvent
+    from PyQt6.QtGui import QPainter, QColor, QPen, QPainterPath
     from PyQt6.QtWidgets import QWidget, QApplication
-    from krita import Selection
 except ImportError:  # Krita 5
-    from PyQt5.QtCore import Qt, QObject, QPointF, QRect, QTimer, QEvent
-    from PyQt5.QtGui import (QPainter, QColor, QPen, QPainterPath, QImage,
-                             QPolygonF)
+    from PyQt5.QtCore import Qt, QObject, QPointF, QTimer, QEvent
+    from PyQt5.QtGui import QPainter, QColor, QPen, QPainterPath
     from PyQt5.QtWidgets import QWidget, QApplication
-    from krita import Selection
 
 from ..core import bridge
 from ..core.log import log
 from ..core.surface import FloatingSurface
-from .shape import canvas_to_image, image_to_canvas, _foreground
+from .shape import canvas_to_image, _foreground
 
 _LEFT = getattr(Qt, "MouseButton", Qt).LeftButton
 _NO_PEN = getattr(getattr(Qt, "PenStyle", Qt), "NoPen")
-_NO_BRUSH = getattr(getattr(Qt, "BrushStyle", Qt), "NoBrush")
 _ANTIALIAS = getattr(getattr(QPainter, "RenderHint", QPainter), "Antialiasing")
-_FORMAT_ARGB = getattr(
-    QImage, "Format_ARGB32_Premultiplied",
-    getattr(getattr(QImage, "Format", QImage), "Format_ARGB32_Premultiplied"))
-_FORMAT_GRAY = getattr(
-    QImage, "Format_Grayscale8",
-    getattr(getattr(QImage, "Format", QImage), "Format_Grayscale8"))
-_WINDING = getattr(Qt, "WindingFill",
-                   getattr(getattr(Qt, "FillRule", Qt), "WindingFill"))
-
-
-def _image_bytes(image):
-    """Copy the pixels of a QImage to bytes (PyQt5 and PyQt6 safe)."""
-    ptr = image.constBits()
-    size = image.bytesPerLine() * image.height()
-    if hasattr(ptr, "asstring"):
-        try:
-            return ptr.asstring(size)
-        except Exception:
-            pass
-    try:
-        ptr.setsize(size)
-        return bytes(ptr)
-    except Exception:
-        pass
-    raw = bytes(ptr)
-    return raw[:size]
-
-
-def mask_from_path(path, box):
-    """Render a path as an 8-bit selection mask inside `box` (x, y, w, h)."""
-    x, y, width, height = box
-    image = QImage(width, height, _FORMAT_ARGB)
-    image.fill(0)
-    painter = QPainter(image)
-    painter.setRenderHint(_ANTIALIAS, True)
-    painter.translate(-x, -y)
-    painter.setPen(_NO_PEN)
-    painter.setBrush(QColor(255, 255, 255, 255))
-    closed = QPainterPath(path)
-    closed.setFillRule(_WINDING)
-    closed.closeSubpath()
-    painter.drawPath(closed)
-    painter.end()
-    gray = image.convertToFormat(_FORMAT_GRAY)
-    raw = _image_bytes(gray)
-    stride = gray.bytesPerLine()
-    if stride == width:
-        return bytes(raw)
-    rows = []
-    for row in range(height):
-        start = row * stride
-        rows.append(raw[start:start + width])
-    return b"".join(rows)
 
 
 class _LassoOverlay(QWidget):
@@ -299,11 +242,8 @@ class LassoFilter(QObject):
 
     def _commit(self, points, mode, context=None):
         doc = None
-        undo_done = False
-        selection = None
-        existing = None
-        action = None
-        was_enabled = None
+        view = None
+        old_blend = None
         try:
             if context is not None:
                 view = context.get("view")
@@ -334,81 +274,44 @@ class LassoFilter(QObject):
                 pass
             image_points = [canvas_to_image(view, QPointF(x, y))
                             for x, y in points]
+            if len(image_points) < 3:
+                self.last_fill = (False, mode)
+                return
             path = QPainterPath()
             path.moveTo(image_points[0])
             for point in image_points[1:]:
                 path.lineTo(point)
             path.closeSubpath()
-            bounds = path.boundingRect()
-            width, height = int(doc.width()), int(doc.height())
-            bx = max(0, int(bounds.left()) - 1)
-            by = max(0, int(bounds.top()) - 1)
-            right = min(width, int(bounds.right()) + 2)
-            bottom = min(height, int(bounds.bottom()) + 2)
-            bw, bh = right - bx, bottom - by
-            if bw <= 0 or bh <= 0:
-                self.last_fill = (False, mode)
-                return
-            mask = mask_from_path(path, (bx, by, bw, bh))
-            if not mask:
-                self.last_fill = (False, mode)
-                return
-            selection = doc.selection()
-            had_selection = selection is not None
-            if had_selection:
+            if mode == "erase":
+                # Paint the same solid shape with the erase blending mode.
+                # The mode is restored at once, before the stroke finishes,
+                # so the current brush and its blending mode do not change.
                 try:
-                    existing = selection.duplicate()
+                    old_blend = view.currentBlendingMode()
                 except Exception:
-                    existing = None
-                if existing is None:
-                    self.last_fill = (False, mode)
-                    return
-            if selection is None:
-                selection = Selection()
-                doc.setSelection(selection)
-                doc.waitForDone()
-            if selection is None:
-                self.last_fill = (False, mode)
-                return
-            action_id = ("clear" if mode == "erase"
-                         else "fill_selection_foreground_color")
-            action = bridge.action(action_id)
-            if action is not None:
+                    old_blend = None
                 try:
-                    was_enabled = action.isEnabled()
-                except Exception:
-                    was_enabled = None
-            selection.setPixelData(mask, bx, by, bw, bh)
+                    view.setCurrentBlendingMode("erase")
+                    node.paintPath(path, "None", "ForegroundColor")
+                finally:
+                    if old_blend:
+                        try:
+                            view.setCurrentBlendingMode(old_blend)
+                        except Exception:
+                            pass
+            else:
+                node.paintPath(path, "None", "ForegroundColor")
             doc.waitForDone()
-            if existing is not None:
-                selection.intersect(existing)
-                doc.waitForDone()
-            if action is not None and was_enabled is False:
-                action.setEnabled(True)
-            undo_done = bridge.trigger(action_id)
-            doc.waitForDone()
-            self.last_fill = (bool(undo_done), mode)
+            self.last_fill = (True, mode)
         except Exception:
-            self.last_fill = (False, mode)
-            log("lasso %s failed:\n%s" % (mode, traceback.format_exc()))
-        finally:
-            try:
-                if existing is not None:
-                    doc.setSelection(existing)
-                elif selection is not None:
-                    doc.setSelection(None)
-            except Exception:
-                pass
-            try:
-                if doc is not None:
-                    doc.waitForDone()
-            except Exception:
-                pass
-            if action is not None and was_enabled is False:
+            if old_blend:
                 try:
-                    action.setEnabled(False)
+                    if view is not None:
+                        view.setCurrentBlendingMode(old_blend)
                 except Exception:
                     pass
+            self.last_fill = (False, mode)
+            log("lasso %s failed:\n%s" % (mode, traceback.format_exc()))
 
 
 class _Types:

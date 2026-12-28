@@ -22,12 +22,12 @@ try:
     from PyQt6.QtCore import Qt, QObject, QPoint, QPointF, QRectF, QTimer
     from PyQt6.QtGui import QPainter, QColor, QPen, QPainterPath
     from PyQt6.QtWidgets import QWidget, QApplication
-    from krita import Krita, ManagedColor, Selection
+    from krita import Krita, ManagedColor
 except ImportError:  # Krita 5
     from PyQt5.QtCore import Qt, QObject, QPoint, QPointF, QRectF, QTimer
     from PyQt5.QtGui import QPainter, QColor, QPen, QPainterPath
     from PyQt5.QtWidgets import QWidget, QApplication
-    from krita import Krita, ManagedColor, Selection
+    from krita import Krita, ManagedColor
 
 from ..core import bridge
 from ..core.log import log
@@ -485,6 +485,38 @@ def flood_mask(data, width, height, sx, sy, threshold, channels=4):
     return mask
 
 
+def path_from_mask(mask, width, height):
+    """Turn a filled-area byte mask into a path of pixel-aligned row runs."""
+    path = QPainterPath()
+    try:
+        import numpy as np
+        grid = np.frombuffer(bytes(mask), dtype=np.uint8)
+        grid = grid.reshape(height, width) >= 128
+        padded = np.zeros((height, width + 2), dtype=np.int8)
+        padded[:, 1:-1] = grid
+        edges = np.diff(padded, axis=1)
+        ys, starts = np.nonzero(edges == 1)
+        _, ends = np.nonzero(edges == -1)
+        for y, x0, x1 in zip(ys.tolist(), starts.tolist(), ends.tolist()):
+            path.addRect(x0, y, x1 - x0, 1)
+        return path
+    except Exception:
+        pass
+    for y in range(height):
+        row = y * width
+        x = 0
+        while x < width:
+            if mask[row + x] >= 128:
+                start = x
+                x += 1
+                while x < width and mask[row + x] >= 128:
+                    x += 1
+                path.addRect(start, y, x - start, 1)
+            else:
+                x += 1
+    return path
+
+
 def pour(colour, canvas_point, threshold=THRESHOLD, view=None):
     """Fill the connected area at a canvas-widget point with `colour`."""
     try:
@@ -542,76 +574,30 @@ def pour(colour, canvas_point, threshold=THRESHOLD, view=None):
                 pass
         if mask is None:
             return False
-        selection = doc.selection()
-        had_selection = selection is not None
-        existing = None
-        if had_selection:
-            try:
-                existing = selection.duplicate()
-            except Exception:
-                log("color drop: could not copy the current selection; "
-                    "the fill was cancelled.\n" + traceback.format_exc())
-                return False
-            if existing is None:
-                return False
-        created = False
-        if selection is None:
-            selection = Selection()
-            doc.setSelection(selection)
-            doc.waitForDone()
-            created = True
-        if selection is None:
+        path = path_from_mask(mask, width, height)
+        if path.isEmpty():
             return False
-        action = bridge.action("fill_selection_foreground_color")
-        was_enabled = None
-        if action is not None:
-            try:
-                was_enabled = action.isEnabled()
-            except Exception:
-                was_enabled = None
         old = None
         ok = False
         try:
-            selection.setPixelData(
-                bytes(mask) if not isinstance(mask, bytes) else mask,
-                0, 0, width, height)
-            doc.waitForDone()
-            if existing is not None:
-                # The fill stays inside the selection the user already had.
-                selection.intersect(existing)
-                doc.waitForDone()
             try:
                 old = view.foregroundColor()
             except Exception:
                 old = None
             managed = ManagedColor.fromQColor(QColor(colour), view.canvas())
             view.setForeGroundColor(managed)
-            if action is not None and was_enabled is False:
-                action.setEnabled(True)
-            ok = bridge.trigger("fill_selection_foreground_color")
+            # Paint the area as one solid shape. Krita clips it to any active
+            # selection, keeps one undo step, and leaves no selection mask.
+            node.paintPath(path, "None", "ForegroundColor")
             doc.waitForDone()
+            ok = True
         except Exception:
             log("color drop fill failed:\n" + traceback.format_exc())
             ok = False
         finally:
-            try:
-                if existing is not None:
-                    doc.setSelection(existing)
-                else:
-                    # A fresh selection, or the user's one we could not copy:
-                    # never leave the fill mask behind.
-                    doc.setSelection(None)
-            except Exception:
-                pass
-            doc.waitForDone()
             if old is not None:
                 try:
                     view.setForeGroundColor(old)
-                except Exception:
-                    pass
-            if action is not None and was_enabled is False:
-                try:
-                    action.setEnabled(False)
                 except Exception:
                     pass
         return bool(ok)
